@@ -34,7 +34,7 @@
 
   --font-display: "General Sans", var(--font-inter), system-ui, sans-serif;
   --font-body: "Satoshi", var(--font-inter), system-ui, sans-serif;
-  --font-italic: var(--font-serif), Georgia, serif;
+  --font-italic: var(--font-script), Georgia, serif;
 
   --pad-x: 40px;
   --max: 1120px;
@@ -85,7 +85,7 @@ p {
 em {
   font-family: var(--font-italic);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.01em;
 }
 
@@ -115,7 +115,7 @@ em {
 }
 
 .display em {
-  font-size: 1.04em;
+  font-size: 1.12em;
   letter-spacing: -0.02em;
 }
 
@@ -488,8 +488,8 @@ em {
 .scroll-hero__title em {
   display: block;
   font-family: var(--font-italic);
-  font-weight: 400;
-  font-size: 1.08em;
+  font-weight: 500;
+  font-size: 1.12em;
   letter-spacing: -0.01em;
 }
 
@@ -1293,8 +1293,8 @@ html.is-locked {
 .reviews__top .heading em {
   display: block;
   font-family: var(--font-italic);
-  font-weight: 400;
-  font-size: 1.06em;
+  font-weight: 500;
+  font-size: 1.14em;
   letter-spacing: -0.01em;
 }
 
@@ -1851,7 +1851,7 @@ html.is-locked {
   gap: 18px;
   margin: 26px 0 16px;
   font-family: var(--font-italic);
-  font-size: clamp(26px, 2.6vw, 40px);
+  font-size: clamp(30px, 3vw, 46px);
   font-style: italic;
   line-height: 1.1;
   color: var(--black);
@@ -2002,9 +2002,9 @@ html.is-locked {
   padding-left: 22px;
   border-left: 1px solid rgba(255, 255, 255, 0.2);
   font-family: var(--font-italic);
-  font-size: clamp(22px, 2vw, 30px);
+  font-size: clamp(24px, 2.2vw, 34px);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.1;
   white-space: nowrap;
   color: var(--white);
@@ -2526,7 +2526,7 @@ html.is-locked {
   margin-bottom: 0.4em;
   font-family: var(--font-italic);
   font-style: italic;
-  font-size: clamp(28px, 4.2vw, 64px);
+  font-size: clamp(32px, 4.8vw, 72px);
   color: var(--muted);
   opacity: 0;
   visibility: hidden;

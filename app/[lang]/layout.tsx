@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Inter, Cormorant_Garamond } from "next/font/google";
 import { defaultLocale, getContent, hasLocale, htmlLang, locales, ogLocale, site } from "../content";
 import "../globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const serif = Instrument_Serif({
-  variable: "--font-serif",
+// Serifada fina e elegante (itálico de alto contraste), usada nos destaques
+const script = Cormorant_Garamond({
+  variable: "--font-script",
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  weight: ["500", "600"],
+  style: ["italic"],
 });
 
 // Gera /pt e /en como páginas estáticas
@@ -60,7 +61,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   return (
-    <html lang={htmlLang[hasLocale(lang) ? lang : defaultLocale]} className={`${inter.variable} ${serif.variable}`}>
+    <html lang={htmlLang[hasLocale(lang) ? lang : defaultLocale]} className={`${inter.variable} ${script.variable}`}>
       <head>
         {/* General Sans e Satoshi vêm do Fontshare (não estão no Google Fonts) */}
         <link rel="preconnect" href="https://api.fontshare.com" />
