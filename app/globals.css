@@ -1,0 +1,2584 @@
+/* Paleta e tipografia medidas do site original */
+/* Área escura (hero sobre foto): mesmas variáveis com valores claros */
+.hero {
+  --bg: var(--black);
+  --text: var(--white);
+  --muted: rgba(255, 255, 255, 0.72);
+  --faint: rgba(255, 255, 255, 0.45);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-2: rgba(255, 255, 255, 0.22);
+  --line-hover: rgba(255, 255, 255, 0.45);
+  color: var(--text);
+}
+
+:root {
+  /* Cores base da marca: branco, preto e verde */
+  --white: #ffffff;
+  --black: #0b0b0a;
+  --green: #8fe11a; /* verde-limão do cristal */
+  --green-hover: #a6f23a;
+
+  --bg: var(--white);
+  --bg-2: #f4f5f3;
+  --bg-3: #e9ebe8;
+  --bg-4: #eef0ed;
+  --text: var(--black);
+  --muted: rgba(11, 11, 10, 0.62);
+  --faint: rgba(11, 11, 10, 0.4);
+  --line: rgba(11, 11, 10, 0.08);
+  --line-2: rgba(11, 11, 10, 0.16);
+  --line-hover: rgba(11, 11, 10, 0.35);
+  --accent: var(--green);
+  --accent-hover: var(--green-hover);
+  --on-accent: var(--black); /* texto preto lê melhor sobre o limão */
+
+  --font-display: "General Sans", var(--font-inter), system-ui, sans-serif;
+  --font-body: "Satoshi", var(--font-inter), system-ui, sans-serif;
+  --font-italic: var(--font-serif), Georgia, serif;
+
+  --pad-x: 40px;
+  --max: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+/* Trava o scroll lateral: nada pode empurrar a página para os lados.
+   "clip" (e não "hidden") para não quebrar o position: sticky do vídeo. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+em {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+/* ---------- Typography ---------- */
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-size: 104px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+
+.display em {
+  font-size: 1.04em;
+  letter-spacing: -0.02em;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.heading em {
+  font-size: 1.08em;
+}
+
+.heading--narrow {
+  max-width: 480px;
+}
+
+
+.copy {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 26px 0 28px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.btn svg {
+  transition: transform 0.25s ease;
+}
+
+.btn:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn--primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn--secondary {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line-2);
+}
+
+.btn--secondary:hover {
+  border-color: var(--line-hover);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- Reveal animation ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .ticker__track {
+    animation: none !important;
+  }
+}
+
+/* ---------- Navigation ---------- */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.22em;
+}
+
+/* Logo: branca sobre áreas escuras, preta sobre áreas claras */
+.brand-logo {
+  display: grid;
+  align-items: center;
+}
+
+.brand-logo img {
+  grid-area: 1 / 1;
+  width: auto;
+  height: var(--logo-h, 48px);
+  transition: opacity 0.3s ease;
+}
+
+.brand-logo__light {
+  opacity: 0;
+}
+
+.logo--footer {
+  --logo-h: 64px;
+}
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  transition: background 0.3s ease;
+}
+
+.nav--scrolled,
+.nav--open {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.nav__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  padding: 0 var(--pad-x);
+}
+
+.nav__links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 40px;
+}
+
+.nav__links a {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.nav__links a:hover {
+  color: var(--text);
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Seletor de idioma PT | EN */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+}
+
+.lang-switch a {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: color 0.2s, background 0.2s;
+}
+
+.lang-switch a:hover {
+  color: var(--text);
+}
+
+.lang-switch a.is-active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.nav__toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.nav__toggle span {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 1.5px;
+  background: var(--text);
+  transition: transform 0.3s ease;
+}
+
+.nav__toggle span:first-child {
+  top: 18px;
+}
+.nav__toggle span:last-child {
+  top: 25px;
+}
+.nav--open .nav__toggle span:first-child {
+  transform: translateY(3.5px) rotate(45deg);
+}
+.nav--open .nav__toggle span:last-child {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+.nav__mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px var(--pad-x) 32px;
+}
+
+.nav__mobile[hidden] {
+  display: none;
+}
+
+.nav__mobile a:not(.btn) {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  padding: 6px 0;
+}
+
+.nav__mobile .btn {
+  margin-top: 16px;
+  align-self: flex-start;
+}
+
+/* ---------- Hero ---------- */
+/* Vídeo controlado pelo scroll: 500vh de rolagem com a tela "presa" (sticky).
+   Os últimos 20% são das boas-vindas com os cristais. */
+.scroll-hero {
+  position: relative;
+  height: 500vh;
+  background: #ffffff;
+}
+
+.scroll-hero__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* O fundo do vídeo já é branco puro; "contain" encaixa o vídeo inteiro sem cortar o cristal
+   e as sobras ficam brancas, então não aparece retângulo nenhum. Ancorado embaixo para a
+   camiseta encostar na borda da tela. A máscara suaviza laterais e topo por segurança. */
+.scroll-hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 2.5%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 3%, #000 97%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 2.5%);
+  mask-composite: intersect;
+}
+
+/* Textos laterais do vídeo (aparecem/somem com desfoque, controlados pelo scroll) */
+.scroll-hero__story {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%; /* "translate" separado: o GSAP anima o "transform" sem conflito */
+  width: min(340px, 30vw);
+  opacity: 0;
+  visibility: hidden;
+  filter: blur(14px);
+  will-change: opacity, filter, transform;
+}
+
+.scroll-hero__story--left {
+  left: max(var(--pad-x), calc(50% - 600px));
+}
+
+.scroll-hero__story--right {
+  right: max(var(--pad-x), calc(50% - 600px));
+  text-align: right;
+}
+
+.scroll-hero__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-hero__label span {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+}
+
+/* tracinho verde da marca entre o número e o rótulo */
+.scroll-hero__label span::after {
+  content: "";
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.scroll-hero__title {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.scroll-hero__title em {
+  display: block;
+  font-family: var(--font-italic);
+  font-weight: 400;
+  font-size: 1.08em;
+  letter-spacing: -0.01em;
+}
+
+.scroll-hero__copy {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+@media (max-width: 1100px) {
+  .scroll-hero__title {
+    font-size: 34px;
+  }
+  .scroll-hero__copy {
+    font-size: 14px;
+  }
+}
+
+/* Fade final para branco puro */
+.scroll-hero__white {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Telas em pé (celular): vídeo ocupa a parte de baixo, cortando só as laterais brancas */
+@media (max-aspect-ratio: 1/1) {
+  .scroll-hero__video {
+    top: auto;
+    height: 66%;
+    object-fit: cover;
+    /* no celular as laterais cortadas são a camiseta: sem esfumar */
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* No celular não há laterais livres: os textos ficam centralizados no espaço branco acima do vídeo */
+  .scroll-hero__story,
+  .scroll-hero__story--left,
+  .scroll-hero__story--right {
+    top: calc(64px + 3dvh);
+    left: var(--pad-x);
+    right: var(--pad-x);
+    width: auto;
+    translate: none;
+    text-align: center;
+  }
+  .scroll-hero__label {
+    margin-bottom: 10px;
+  }
+  .scroll-hero__title {
+    font-size: clamp(26px, 7.4vw, 34px);
+  }
+  .scroll-hero__copy {
+    margin: 10px auto 0;
+    max-width: 320px;
+    font-size: 14px;
+  }
+}
+
+/* Hero com a foto da barbearia ao fundo, sem degradê branco no topo (corte limpo).
+   Embaixo/à esquerda escurece para o texto branco ficar legível. */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: 200px var(--pad-x) 48px;
+  overflow: hidden;
+  background: var(--black);
+}
+
+.hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(11, 11, 10, 0.7) 0%, rgba(11, 11, 10, 0.25) 60%, rgba(11, 11, 10, 0) 100%),
+    linear-gradient(0deg, rgba(11, 11, 10, 0.94) 0%, rgba(11, 11, 10, 0.55) 45%, rgba(11, 11, 10, 0.1) 75%);
+}
+
+.hero__content {
+  position: relative;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.hero__row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-top: 32px;
+}
+
+.hero__intro {
+  max-width: 400px;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.hero__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 48px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-2);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.hero__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Ticker ---------- */
+.ticker {
+  overflow: hidden;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: ticker 40s linear infinite;
+}
+
+.ticker__group {
+  display: flex;
+}
+
+.ticker__group span {
+  display: inline-flex;
+  align-items: center;
+  gap: 40px;
+  padding-right: 40px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+
+.ticker__mark {
+  width: 11px;
+  height: auto;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Crystal divider (entre seções) ---------- */
+.crystal-seam {
+  position: relative;
+  height: 0;
+  z-index: 3;
+}
+
+.crystal-divider {
+  position: absolute;
+  inset: -60px 0 auto;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  max-width: calc(var(--max) + 2 * var(--pad-x));
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+  pointer-events: none;
+}
+
+.crystal-line {
+  flex: 1;
+  height: 1px;
+  transform: scaleX(0);
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.crystal-line--left {
+  background: linear-gradient(90deg, transparent, var(--line-2) 45%, rgba(143, 225, 26, 0.85));
+  transform-origin: right center;
+}
+
+.crystal-line--right {
+  background: linear-gradient(270deg, transparent, var(--line-2) 45%, rgba(143, 225, 26, 0.85));
+  transform-origin: left center;
+}
+
+.crystal-divider.is-visible .crystal-line {
+  transform: scaleX(1);
+}
+
+.crystal {
+  position: relative;
+  width: 52px;
+  height: 96px;
+  flex: none;
+}
+
+.crystal__canvas {
+  position: absolute;
+  inset: -22px -30px;
+}
+
+.crystal__canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* brilho verde discreto atrás do cristal */
+.crystal__glow {
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(124, 200, 40, 0.28), transparent);
+  animation: crystalGlow 4.5s ease-in-out infinite;
+}
+
+/* sombra no "chão" que acompanha a flutuação */
+.crystal__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 34px;
+  height: 6px;
+  margin-left: -17px;
+  border-radius: 50%;
+  background: rgba(11, 11, 10, 0.18);
+  filter: blur(3px);
+  animation: crystalShadow 4.5s ease-in-out infinite;
+}
+
+@keyframes crystalGlow {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes crystalShadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleX(0.7);
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crystal__glow,
+  .crystal__shadow {
+    animation: none;
+  }
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 136px var(--pad-x);
+}
+
+.section--alt {
+  background: var(--bg-2);
+}
+
+.section__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 56px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.stats strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.stats span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Services (lista + foto que segue o mouse) ---------- */
+.services {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.service {
+  border-bottom: 1px solid var(--line);
+}
+
+.service__row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: start;
+  gap: 24px;
+  padding: 30px 8px;
+  transition:
+    background 0.3s ease,
+    padding 0.4s ease;
+}
+
+.service__row:hover,
+.service__row.is-active {
+  background: rgba(11, 11, 10, 0.025);
+  padding-left: 20px;
+}
+
+.service__num {
+  padding-top: 8px;
+  font-size: 13px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Nome ......... preço (o pontilhado ocupa o espaço que sobrar) */
+.service__line {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.service__line h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  min-width: 0;
+}
+
+.service__dots {
+  flex: 1;
+  min-width: 24px;
+  height: 0;
+  border-bottom: 3px dotted var(--text);
+  translate: 0 -5px;
+}
+
+.service__price {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.service__info p {
+  max-width: 62ch;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* linha clicável: abre a marcação */
+.service__row {
+  cursor: pointer;
+}
+
+.service__row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.service__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: 0;
+  translate: -6px 0;
+  transition:
+    opacity 0.3s ease,
+    translate 0.3s ease;
+}
+
+.service__row:hover .service__cta,
+.service__row:focus-visible .service__cta {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .service__cta {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ---------- Janela de marcação (buk.pt) ---------- */
+html.is-locked {
+  overflow: hidden;
+}
+
+.booking {
+  width: min(560px, calc(100vw - 32px));
+  max-width: none;
+  height: min(860px, calc(100dvh - 48px));
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: var(--white);
+  color: var(--text);
+  box-shadow: 0 40px 100px -30px rgba(11, 11, 10, 0.6);
+}
+
+.booking::backdrop {
+  background: rgba(11, 11, 10, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.booking[open] {
+  animation: booking-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes booking-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+}
+
+.booking__box {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.booking__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 22px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.booking__head .eyebrow {
+  margin-bottom: 4px;
+}
+
+.booking__head h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.booking__hint {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.booking__close {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  background: var(--white);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.booking__close:hover {
+  background: var(--bg-2);
+}
+
+.booking__close span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 1.5px;
+  background: var(--text);
+  translate: -50% -50%;
+  rotate: 45deg;
+}
+
+.booking__close span + span {
+  rotate: -45deg;
+}
+
+.booking__frame {
+  position: relative;
+  flex: 1;
+  background: var(--bg-2);
+}
+
+.booking__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.booking__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.booking__newtab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.booking__newtab:hover {
+  color: var(--text);
+}
+
+@media (max-width: 809px) {
+  /* celular: ocupa a tela toda */
+  .booking {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .booking__head {
+    padding: 16px 16px 12px;
+  }
+  .booking__head h3 {
+    font-size: 19px;
+  }
+}
+
+/* Moldura com a foto: fica presa ao cursor e as fotos deslizam na vertical */
+.service-frame {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 240px;
+  aspect-ratio: 4 / 5;
+  translate: -50% -50%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--bg-3);
+  box-shadow: 0 30px 60px -30px rgba(11, 11, 10, 0.55);
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 0.3s ease,
+    scale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-frame.is-on {
+  opacity: 1;
+  scale: 1;
+}
+
+.service-frame__track {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.service-frame__slide {
+  position: relative;
+  height: 100%;
+}
+
+.service-frame__slide img {
+  object-fit: cover;
+}
+
+
+/* ---------- Gallery (cards com recorte invertido) ---------- */
+.cuts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.cut {
+  --cut-bg: var(--white); /* mesma cor do fundo da seção: cria a ilusão do recorte */
+  --cut-radius: 28px;
+  --notch-width: 70%;
+  --notch-height: 85px;
+
+  position: relative;
+  /* quase quadrado: corta o teto das fotos verticais e deixa o foco na pessoa */
+  aspect-ratio: 1 / 1.05;
+  isolation: isolate;
+}
+
+/* a foto fica numa moldura própria; o recorte branco passa um pouco para fora dela
+   e cobre a borda, sem deixar fio da foto aparecendo */
+.cut__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--cut-radius);
+}
+
+.cut__image {
+  object-fit: cover;
+  object-position: 50% 100%; /* mostra a parte de baixo da foto: corta o teto e o rosto fica acima do recorte branco */
+  transition: transform 0.7s ease;
+}
+
+.cut:hover .cut__image {
+  transform: scale(1.06);
+}
+
+/* gradiente discreto na base */
+.cut__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.55) 100%);
+  pointer-events: none;
+}
+
+/* recorte branco no canto inferior esquerdo */
+.cut__info {
+  position: absolute;
+  left: -2px; /* passa 2px para fora da foto: cobre a borda */
+  bottom: -2px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: calc(var(--notch-width) + 2px);
+  height: calc(var(--notch-height) + 2px);
+  padding: 12px 18px 14px 20px;
+  background: var(--cut-bg);
+  border-top-right-radius: var(--cut-radius);
+}
+
+/* curvas invertidas: um quadrado com gradiente radial — branco no canto de baixo à esquerda,
+   transparente num círculo centrado no canto de cima à direita */
+.cut__info::before,
+.cut__info::after {
+  content: "";
+  position: absolute;
+  width: var(--cut-radius);
+  height: var(--cut-radius);
+  background: radial-gradient(
+    circle at 100% 0,
+    transparent calc(var(--cut-radius) - 0.6px),
+    var(--cut-bg) var(--cut-radius)
+  );
+  pointer-events: none;
+}
+
+.cut__info::before {
+  top: calc(-1 * var(--cut-radius) + 0.5px);
+  left: 2px;
+}
+
+.cut__info::after {
+  bottom: 2px;
+  left: calc(100% - 0.5px);
+}
+
+/* texto acima das curvas */
+.cut__info > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cut__info h3 {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.5vw, 21px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--black);
+}
+
+.cut__info span {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* botão redondo verde */
+.cut__arrow {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  transition:
+    transform 0.3s ease,
+    background 0.2s;
+}
+
+.cut:hover .cut__arrow {
+  transform: rotate(12deg);
+  background: var(--accent-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cut__image,
+  .cut__arrow {
+    transition: none;
+  }
+}
+
+/* ---------- Reviews (Google) ---------- */
+.reviews__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.reviews__top .heading em {
+  display: block;
+  font-family: var(--font-italic);
+  font-weight: 400;
+  font-size: 1.06em;
+  letter-spacing: -0.01em;
+}
+
+/* Selo do Google */
+.gcard {
+  flex-shrink: 0;
+  width: 360px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 40px -24px rgba(11, 11, 10, 0.25);
+}
+
+.gcard__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: #5f6368;
+}
+
+.gcard__score {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 22px;
+}
+
+.gcard__score strong {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.gcard__score span {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gcard__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.gcard__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+/* Botão no estilo do Google: branco, borda cinza, logo colorido */
+.gbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 20px 0 16px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid #dadce0;
+  color: #3c4043;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.gbtn:hover {
+  background: #f8faff;
+  border-color: #d2e3fc;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.18);
+}
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--accent);
+}
+
+.stars--google {
+  color: #fbbc04;
+}
+
+.gcard__score .stars svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* Trechos em destaque */
+.highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.highlights li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  color: rgba(11, 11, 10, 0.82);
+}
+
+.highlights li span {
+  font-family: var(--font-italic);
+  font-size: 24px;
+  line-height: 0;
+  color: var(--accent);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border-radius: 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.review__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.review__avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.review__avatar--0 {
+  background: #4285f4;
+}
+.review__avatar--1 {
+  background: #34a853;
+}
+.review__avatar--2 {
+  background: #ea4335;
+}
+
+.review__who {
+  min-width: 0;
+}
+
+.review__who strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.review__who span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.review__g {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.review__rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.review p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(11, 11, 10, 0.82);
+}
+
+.review__note {
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.footer__phone {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+/* ---------- Instagram (perfil @thesanbarber) ---------- */
+.ig__copy {
+  max-width: 460px;
+}
+
+/* cabeçalho centralizado, alinhado com o perfil logo abaixo */
+.section__header--center {
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.section__header--center .eyebrow {
+  justify-content: center;
+}
+
+/* bloco no estilo do perfil do Instagram no desktop: cabeçalho em linha, grade embaixo */
+.ig {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.ig__header {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 6vw, 88px);
+  padding: 0 clamp(0px, 3vw, 40px) 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* anel com o degradê do Instagram */
+.ig__avatar {
+  flex-shrink: 0;
+  display: block;
+  width: 160px;
+  height: 160px;
+  padding: 5px;
+  border-radius: 50%;
+  background: conic-gradient(from 210deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75);
+  transition: transform 0.3s ease;
+}
+
+.ig__avatar:hover {
+  transform: scale(1.04);
+}
+
+.ig__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 5px solid var(--white);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--white);
+}
+
+.ig__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.ig__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.ig__handle {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.ig__follow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: #0095f6; /* azul do botão "Seguir" do Instagram */
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.ig__follow:hover {
+  background: #1877f2;
+}
+
+.ig__stats {
+  display: flex;
+  gap: 36px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.ig__stats strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.ig__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.ig__bio strong {
+  margin-bottom: 2px;
+  font-weight: 700;
+}
+
+/* grade 3 × 2 com fotos quadradas */
+.ig__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ig__grid a {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--bg-3);
+}
+
+.ig__grid img {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.ig__reel {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  color: var(--white);
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+}
+
+.ig__hover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(11, 11, 10, 0.45);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ig__grid a:hover img {
+  transform: scale(1.05);
+}
+
+.ig__grid a:hover .ig__hover,
+.ig__grid a:focus-visible .ig__hover {
+  opacity: 1;
+}
+
+.ig__more {
+  display: flex;
+  width: fit-content;
+  margin: 32px auto 0;
+}
+
+@media (max-width: 809px) {
+  /* celular: como no app — foto + números em linha, depois nome/bio e botão largo */
+  .ig__header {
+    display: grid;
+    grid-template-columns: 86px 1fr;
+    align-items: center;
+    gap: 16px 20px;
+    padding: 0 0 20px;
+  }
+  .ig__avatar {
+    width: 86px;
+    height: 86px;
+    padding: 3px;
+  }
+  .ig__avatar img {
+    border-width: 3px;
+  }
+  .ig__meta {
+    display: contents; /* filhos entram na grade do cabeçalho */
+  }
+  .ig__top {
+    grid-column: 2;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .ig__handle {
+    font-size: 19px;
+  }
+  .ig__stats {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-around;
+    gap: 8px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    text-align: center;
+  }
+  .ig__stats li {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .ig__stats strong {
+    font-size: 17px;
+  }
+  .ig__bio {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    font-size: 14px;
+  }
+  .ig__follow {
+    height: 34px;
+    padding: 0 18px;
+  }
+  .ig__grid {
+    gap: 3px;
+    margin: 3px calc(-1 * var(--pad-x)) 0; /* de borda a borda, como no app */
+  }
+  .ig__hover {
+    display: none;
+  }
+  .ig__more {
+    margin-top: 24px;
+  }
+}
+
+/* ---------- CTA (texto à esquerda, foto no painel escuro inclinado à direita) ---------- */
+.cta-wrap {
+  padding: 88px 0 72px;
+  overflow: hidden;
+}
+
+.cta {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+  align-items: center;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding-left: var(--pad-x);
+}
+
+.cta__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: 120px; /* espaço para a faixa "Visual limpo" */
+}
+
+/* ASSINATURA THE SAW ———— */
+.cta__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 26px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cta__eyebrow::after {
+  content: "";
+  width: clamp(120px, 16vw, 280px);
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), #5fae0e);
+}
+
+.cta__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(52px, 6.4vw, 108px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--black);
+}
+
+.cta__title span {
+  display: block;
+  padding-bottom: 0.08em;
+  background: linear-gradient(180deg, var(--accent) 10%, #5fae0e 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* barra verde inclinada + "Precisão no detalhe." */
+.cta__tagline {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 26px 0 16px;
+  font-family: var(--font-italic);
+  font-size: clamp(26px, 2.6vw, 40px);
+  font-style: italic;
+  line-height: 1.1;
+  color: var(--black);
+}
+
+.cta__tagline::before {
+  content: "";
+  flex-shrink: 0;
+  width: 12px;
+  height: 1.15em;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: skewX(-16deg);
+}
+
+.cta .copy {
+  max-width: 560px;
+  margin: 0 0 34px;
+  font-size: 17px;
+}
+
+.cta .btn-row {
+  justify-content: flex-start;
+}
+
+.btn--outline {
+  border: 1.5px solid var(--black);
+  background: transparent;
+  color: var(--black);
+}
+
+.btn--outline:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* foto original: painel escuro inclinado com a faixa verde; a cabeça sai por cima do painel */
+.cta__media {
+  position: relative;
+  margin-left: -2%;
+  container-type: inline-size;
+}
+
+.cta__visual {
+  position: relative;
+  aspect-ratio: 1964 / 1880;
+}
+
+.cta__visual img {
+  object-fit: cover;
+}
+
+/* destaques: recorte branco no canto superior direito do painel, com cantos invertidos
+   (um à esquerda, na borda de cima do painel; outro embaixo, na borda direita) */
+.cta__features {
+  --r: clamp(18px, 2.6cqw, 30px);
+  position: absolute;
+  z-index: 2;
+  top: calc(15% - 2px); /* topo do painel na foto (passa 2px para cobrir a borda) */
+  right: calc(1% - 1px); /* borda direita do painel na foto */
+  left: 70%;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 1.2cqw 2.4cqw 1.2cqw 2.6cqw;
+  list-style: none;
+  background: var(--white);
+  border-bottom-left-radius: var(--r);
+  color: var(--black);
+}
+
+.cta__features::before,
+.cta__features::after {
+  content: "";
+  position: absolute;
+  width: var(--r);
+  height: var(--r);
+  background: radial-gradient(circle at 0 100%, transparent calc(var(--r) - 0.6px), var(--white) var(--r));
+  pointer-events: none;
+}
+
+/* à esquerda, colado no topo: a borda de cima do painel faz a curva para dentro */
+.cta__features::before {
+  top: 2px;
+  right: calc(100% - 0.5px);
+}
+
+/* embaixo, colado na direita: a borda direita do painel volta com a mesma curva */
+.cta__features::after {
+  top: calc(100% - 0.5px);
+  right: 0;
+}
+
+.cta__features li {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  padding: 1.4cqw 0;
+  font-family: var(--font-display);
+  font-size: clamp(10px, 1.55cqw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.cta__features li + li {
+  border-top: 1px solid var(--line);
+}
+
+.cta__features svg {
+  flex-shrink: 0;
+  width: clamp(22px, 3.2cqw, 34px);
+  height: auto;
+  color: #5fae0e; /* verde da marca um tom abaixo, lê bem no branco */
+}
+
+/* faixa escura (botão) embaixo à esquerda, alinhada ao texto: abre o calendário */
+.cta__sign {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad-x);
+  bottom: 3.5%;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 20px 18px 28px;
+  border: 0;
+  border-radius: 18px;
+  background: #121411;
+  box-shadow: 0 18px 40px rgba(11, 11, 10, 0.18);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.cta__sign:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 44px rgba(11, 11, 10, 0.24);
+}
+
+.cta__sign svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.cta__sign strong {
+  padding-left: 22px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  font-family: var(--font-italic);
+  font-size: clamp(22px, 2vw, 30px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--white);
+}
+
+.cta__sign-go {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--black);
+}
+
+.cta__sign-go svg {
+  color: inherit;
+}
+
+@media (max-width: 1199px) {
+  .cta {
+    grid-template-columns: 1fr;
+    padding-right: var(--pad-x);
+  }
+  .cta__content {
+    padding-bottom: 32px;
+  }
+  .cta__media {
+    margin: 0 calc(-1 * var(--pad-x)) 0 calc(-1 * var(--pad-x));
+  }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding: 104px var(--pad-x) 36px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.footer__cols {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 0.7fr;
+  gap: 40px;
+}
+
+.footer__brand p {
+  max-width: 260px;
+  margin: 20px 0 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.socials {
+  display: flex;
+  gap: 8px;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.socials a:hover {
+  color: var(--text);
+  border-color: var(--line-hover);
+}
+
+.footer address {
+  display: flex;
+  flex-direction: column;
+  font-style: normal;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.underline {
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hours {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* dia e hora lado a lado (coluna do dia com largura fixa, hora logo em seguida) */
+.hours div {
+  display: grid;
+  grid-template-columns: 76px auto;
+  gap: 12px;
+  padding: 7px 0;
+}
+
+.hours dt {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.hours dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.explore {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+}
+
+.explore li {
+  padding: 5px 0;
+}
+
+.explore a {
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.explore a:hover {
+  color: var(--text);
+}
+
+/* "THE  ◆  SAN": as palavras ocupam a largura toda e deixam o meio livre
+   para o topo do diamante, que gira logo abaixo (a ponta de baixo sai da tela). */
+.footer__mark {
+  position: relative;
+  margin: 72px calc(-1 * var(--pad-x)) 20px;
+  font-size: 20.5vw;
+  user-select: none;
+}
+
+.footer__wordmark {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: 0.75em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+  color: var(--bg-4);
+}
+
+.footer__diamond {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 0.1em;
+  width: 0.72em;
+  aspect-ratio: 1 / 2;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+/* sombra suave embaixo + brilho verde atrás */
+.footer__diamond::before {
+  content: "";
+  position: absolute;
+  inset: 18% 8% 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(143, 225, 26, 0.28), transparent);
+  filter: blur(18px);
+}
+
+.footer__diamond-canvas {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0.06em 0.06em rgba(11, 11, 10, 0.28)) drop-shadow(0 0.02em 0.015em rgba(11, 11, 10, 0.2));
+}
+
+.footer__diamond-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* brilhos de 4 pontas piscando em volta da pedra */
+.sparkle {
+  position: absolute;
+  width: 0.07em;
+  aspect-ratio: 1;
+  background: #fff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  filter: drop-shadow(0 0 0.02em rgba(143, 225, 26, 0.9));
+  opacity: 0;
+  scale: 0.2;
+  animation: sparkle 2.8s ease-in-out infinite;
+}
+
+.sparkle--0 { left: 30%; top: 12%; animation-delay: 0s; }
+.sparkle--1 { left: 66%; top: 22%; width: 0.05em; animation-delay: 0.7s; }
+.sparkle--2 { left: 12%; top: 34%; width: 0.045em; animation-delay: 1.4s; }
+.sparkle--3 { left: 84%; top: 8%; width: 0.06em; animation-delay: 2.1s; }
+.sparkle--4 { left: 50%; top: 4%; width: 0.04em; animation-delay: 1s; }
+.sparkle--5 { left: 44%; top: 30%; width: 0.055em; animation-delay: 1.8s; }
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; scale: 0.2; rotate: 0deg; }
+  45% { opacity: 1; scale: 1; rotate: 45deg; }
+  70% { opacity: 0; scale: 0.3; rotate: 90deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle { animation: none; opacity: 0.8; scale: 0.7; }
+}
+
+.footer__bottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1199px) {
+  .cuts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .reviews__top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .display {
+    font-size: 76px;
+  }
+  .split {
+    gap: 48px;
+  }
+  .hero__row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 809px) {
+  :root {
+    --pad-x: 20px;
+  }
+
+  .nav__links,
+  .nav__book {
+    display: none;
+  }
+  .nav__toggle {
+    display: block;
+  }
+  .nav__bar {
+    height: 64px;
+  }
+
+  .hero {
+    padding-top: 180px;
+    padding-bottom: 32px;
+  }
+  .hero__image {
+    object-position: 60% center; /* recorte do celular: balcão com o logo à vista */
+  }
+  .display {
+    font-size: 56px;
+  }
+  .hero__meta {
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 32px;
+  }
+
+  .section {
+    padding: 88px var(--pad-x);
+  }
+  .section__header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 40px;
+  }
+  .heading {
+    font-size: 36px;
+  }
+  .split {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .stats strong {
+    font-size: 32px;
+  }
+
+  .service__row {
+    grid-template-columns: 1fr;
+    padding: 20px 0;
+  }
+  .service__row:hover,
+  .service__row.is-active {
+    padding-left: 0;
+    background: none;
+  }
+  .service__num {
+    display: none;
+  }
+  .service__line {
+    gap: 8px;
+  }
+  .service__line h3 {
+    font-size: 17px;
+  }
+  .service__dots {
+    min-width: 12px;
+    border-bottom-width: 2px;
+    translate: 0 -4px;
+  }
+  .service__price {
+    font-size: 18px;
+  }
+  .service__info p {
+    font-size: 13px;
+  }
+  .service-frame {
+    width: 128px;
+  }
+
+  .cuts {
+    grid-template-columns: 1fr; /* um card por linha */
+    gap: 16px;
+  }
+  .cut {
+    --cut-radius: 24px;
+    --notch-width: 68%;
+    --notch-height: 78px;
+    aspect-ratio: 1 / 1;
+  }
+  .cut__info h3 {
+    font-size: 19px;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .reviews__top {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .gcard {
+    width: auto;
+  }
+  .highlights li {
+    border-radius: 16px;
+  }
+
+  .cta-wrap {
+    padding: 64px 0 48px;
+  }
+  .cta__eyebrow {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+  .cta__eyebrow::after {
+    width: 64px;
+  }
+  .cta__title {
+    font-size: clamp(44px, 13vw, 58px);
+  }
+  .cta__tagline {
+    font-size: 26px;
+    margin-top: 20px;
+  }
+  .cta .copy {
+    font-size: 15px;
+  }
+  /* no celular os destaques saem da foto e viram uma lista simples embaixo dela */
+  .cta__features {
+    position: static;
+    margin: 8px 0 0;
+    padding: 0 4px;
+    background: transparent;
+    border-radius: 0;
+  }
+  .cta__features::before,
+  .cta__features::after {
+    display: none;
+  }
+  .cta__features li {
+    padding: 16px 0;
+    gap: 16px;
+    font-size: 12px;
+  }
+  .cta__features svg {
+    width: 26px;
+  }
+  .cta__sign {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    margin: 16px 0 0;
+    padding: 16px 16px 16px 20px;
+    gap: 16px;
+  }
+  .cta__sign strong {
+    flex: 1;
+    padding-left: 16px;
+    font-size: 21px;
+    white-space: normal;
+  }
+
+  /* no celular o copyright vem antes do THE SAN; o cristal sai pela borda de baixo */
+  .footer {
+    display: flex;
+    flex-direction: column;
+    padding-top: 72px;
+    padding-bottom: 0;
+  }
+  .footer__cols {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+  /* horários em linha inteira; Visite e Navegue lado a lado */
+  .footer__cols > div:nth-child(3) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  .footer__bottom {
+    order: 1;
+    width: 100%;
+    margin-top: 56px;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .footer__mark {
+    order: 2;
+    margin: 40px calc(-1 * var(--pad-x)) 0;
+    padding-bottom: 0.3em;
+  }
+}
+
+/* Link de WhatsApp no rodapé (mensagem já escrita) */
+.footer__whatsapp {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 8px;
+}
+.footer__whatsapp svg {
+  color: #25d366;
+}
+
+/* ---------- Fim do vídeo: boas-vindas + cristais ---------- */
+.scroll-hero__gems {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scroll-hero__gem {
+  position: absolute;
+  height: calc(var(--gem-s) * 1vmin);
+  aspect-ratio: 254 / 480;
+  translate: -50% -50%; /* GSAP anima o transform (subida, escala, giro) */
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* balanço contínuo e leve, independente do scroll */
+.scroll-hero__gem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: var(--gem-filter, none);
+  animation: gem-float 4.5s ease-in-out infinite alternate;
+}
+.scroll-hero__gem:nth-child(2n) img {
+  animation-duration: 5.5s;
+  animation-delay: -2s;
+}
+.scroll-hero__gem:nth-child(3n) img {
+  animation-duration: 3.8s;
+  animation-delay: -1s;
+}
+
+@keyframes gem-float {
+  from {
+    transform: translateY(-6%) rotate(-4deg);
+  }
+  to {
+    transform: translateY(6%) rotate(4deg);
+  }
+}
+
+.scroll-hero__welcome {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--pad-x);
+  text-align: center;
+  pointer-events: none;
+}
+
+.scroll-hero__welcome-kicker {
+  margin-bottom: 0.4em;
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: clamp(28px, 4.2vw, 64px);
+  color: var(--muted);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.scroll-hero__welcome-line {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(64px, 13vw, 210px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.88;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+/* segunda linha em verde (degradê do cristal, aplicado letra a letra por causa da animação) */
+.scroll-hero__welcome-line + .scroll-hero__welcome-line .scroll-hero__letter {
+  padding-bottom: 0.06em;
+  background: linear-gradient(180deg, var(--accent) 10%, #5fae0e 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.scroll-hero__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.scroll-hero__word + .scroll-hero__word {
+  margin-left: 0.22em;
+}
+
+.scroll-hero__letter {
+  display: inline-block;
+  opacity: 0;
+  visibility: hidden;
+  transform-origin: 50% 80%;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  /* no celular a tela é estreita: cristais um pouco maiores */
+  .scroll-hero__gem {
+    height: calc(var(--gem-s) * 1.45vmin);
+  }
+  .scroll-hero__welcome-line {
+    font-size: clamp(56px, 19vw, 120px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hero__gem img {
+    animation: none;
+  }
+}

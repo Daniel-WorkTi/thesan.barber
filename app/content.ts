@@ -1,0 +1,589 @@
+// Todo o conteúdo do site num só lugar, em português (pt) e inglês (en).
+// Troque textos, preços, fotos e links aqui. Links e imagens ficam em `site` e valem para os dois idiomas.
+
+export const locales = ["pt", "en"] as const;
+export type Locale = (typeof locales)[number];
+export const defaultLocale: Locale = "en";
+
+export const hasLocale = (value: string): value is Locale => (locales as readonly string[]).includes(value);
+
+// Atributo <html lang> e hreflang de cada idioma.
+// "pt" (sem país) vale para Portugal e Brasil: quem pesquisa em português nos dois países cai em /pt.
+export const htmlLang: Record<Locale, string> = { pt: "pt", en: "en" };
+// Formato do Open Graph (Instagram, WhatsApp, Facebook)
+export const ogLocale: Record<Locale, string> = { pt: "pt_PT", en: "en_GB" };
+
+// Mensagem que já vem escrita quando o cliente abre o WhatsApp
+const whatsapp = (text: string) => `https://wa.me/351933362928?text=${encodeURIComponent(text)}`;
+
+export const site = {
+  // Domínio do site, usado no SEO (canonical, sitemap, robots, Open Graph). Ordem:
+  // 1) NEXT_PUBLIC_SITE_URL (seu domínio próprio, ex.: https://thesanbarber.pt);
+  // 2) domínio de produção que a Vercel cria sozinha (projeto.vercel.app);
+  // 3) localhost, no computador.
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3100")
+  ).replace(/\/$/, ""),
+  name: "The San Barber",
+  brand: "THE SAN",
+  logoAlt: "The San Barber — barbearia brasileira em Lisboa",
+  barber: "San",
+  bookingUrl: "https://buk.pt/the-san-barber",
+  // Página de marcação do buk.pt aberta dentro do site (janela sobre a página). O buk.pt não aceita
+  // pré-selecionar serviço pelo link, então o cliente escolhe o serviço no 1º passo do calendário.
+  bookingEmbedUrl: "https://buk.pt/the-san-barber",
+  // Dados reais do Google Maps (The San barber, Lisboa)
+  phone: "+351 933 362 928",
+  phoneUrl: "tel:+351933362928",
+  instagramUrl: "https://www.instagram.com/thesanbarber/",
+  tiktokUrl: "https://www.tiktok.com/@thesanbarber",
+  mapsUrl: "https://maps.google.com/?cid=2542384317232191355",
+  // Abre direto a aba de avaliações no Google Maps (onde fica o botão "Escrever uma crítica")
+  reviewsUrl:
+    "https://www.google.com/maps/place/The+San+barber/@39.1942816,-9.7519391,9z/data=!4m12!1m2!2m1!1sthe+sam+barber!3m8!1s0xd193350ae112675:0x23485d10ff26177b!8m2!3d38.7541246!4d-9.1781124!9m1!1b1!15sCg50aGUgc2FtIGJhcmJlcloQIg50aGUgc2FtIGJhcmJlcpIBC2JhcmJlcl9zaG9wmgFEQ2k5RFFVbFJRVU52WkVOb2RIbGpSamx2VDI1S01WTkdjRkJTTURGUllrWkNURTVHU210WFJsWkdZVWRLYTA1SFl4QULgAQD6AQQIABAr!16s%2Fg%2F11zfmyz2dz?entry=ttu",
+  // Dados do negócio para o Google (dados estruturados / SEO local)
+  address: {
+    street: "Rua Francisco Baía 14C",
+    postalCode: "1500-279",
+    city: "Lisboa",
+    area: "São Domingos de Benfica",
+    country: "PT",
+  },
+  geo: { lat: 38.7541246, lng: -9.1781124 },
+  priceRange: "€3 – €25",
+  // Horários no formato do schema.org (iguais aos do rodapé)
+  openingHours: [
+    { days: ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:00", closes: "20:00" },
+    { days: ["Sunday"], opens: "10:00", closes: "15:00" },
+  ],
+  year: 2026,
+  // Perfil real do Instagram (dados de dezembro/2026). Fotos baixadas do perfil para /images/instagram.
+  instagram: {
+    handle: "thesanbarber",
+    name: "THE SAN BARBEARIA 💈",
+    avatar: "/images/instagram/avatar.webp",
+    posts: 77,
+    followers: 2245,
+    following: 506,
+    // Posts escolhidos pelo cliente (recortados em quadrado, 1200×1200)
+    feed: [
+      { href: "https://www.instagram.com/p/DDk6ltgOZU5/", image: "/images/instagram/feed-1.webp", video: false },
+      { href: "https://www.instagram.com/p/DezZ80EjQzI/?img_index=2", image: "/images/instagram/feed-2.webp", video: false },
+      { href: "https://www.instagram.com/p/DDiZlhSO6KX/?img_index=2", image: "/images/instagram/feed-3.webp", video: false },
+      { href: "https://www.instagram.com/p/DHmQQQLyrQn/", image: "/images/instagram/feed-4.webp", video: false },
+      { href: "https://www.instagram.com/p/DdbhEMOtHlH/", image: "/images/instagram/feed-5.webp", video: false },
+      { href: "https://www.instagram.com/p/DcgnogcjWY8/", image: "/images/instagram/feed-6.webp", video: false },
+    ],
+  },
+};
+
+const en = {
+  meta: {
+    title: "The San Barber · Brazilian Barbershop in Lisbon",
+    description:
+      "Brazilian barbershop in Lisbon with 10 years behind the chair. Sharp fades, hot towel beard and kids' cuts in São Domingos de Benfica. Rated 5.0 on Google — book online.",
+    keywords: [
+      "barbershop Lisbon",
+      "Brazilian barber Lisbon",
+      "barber near me Lisbon",
+      "fade haircut Lisbon",
+      "skin fade Lisbon",
+      "beard trim Lisbon",
+      "hot towel shave Lisbon",
+      "kids haircut Lisbon",
+      "hair system Lisbon",
+      "barber Benfica Lisbon",
+      "The San Barber",
+    ],
+    ogAlt: "Inside The San Barber, a Brazilian barbershop in Lisbon",
+  },
+
+  // Textos de botões, rótulos e acessibilidade usados em várias partes do site
+  ui: {
+    mainNav: "Main",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    language: "Language",
+    bookNow: "Book now",
+    booking: {
+      title: "Book online",
+      hint: "Pick “{service}” in the list to see the available times.",
+      newTab: "Open in a new tab",
+      close: "Close",
+      loading: "Loading the calendar…",
+    },
+    bookChair: "Book your chair",
+    seeServices: "See prices",
+    allServices: "Book your time",
+    viewGallery: "See the cuts",
+    moreOnInstagram: "More on Instagram",
+    whatsapp: "Message us on WhatsApp",
+    whatsappUrl: whatsapp("Hi San! I'd like to book a haircut at The San Barber."),
+    fiveStars: "5 stars",
+    onInstagram: "on Instagram",
+    visit: "Visit",
+    hours: "Hours",
+    explore: "Explore",
+    directions: "Get directions",
+    rights: "All rights reserved.",
+  },
+
+  // Mesma ordem das seções na página
+  nav: [
+    { label: "Our story", href: "#about" },
+    { label: "Prices", href: "#services" },
+    { label: "Cuts", href: "#gallery" },
+    { label: "Reviews", href: "#reviews" },
+  ],
+
+  hero: {
+    eyebrow: "Brazilian barbershop · Lisbon",
+    title: "Sharp cuts.",
+    titleItalic: "Brazilian soul.",
+    intro:
+      "Ten years behind the chair, a crisp fade, good music and a welcome that feels like home. Book online in under a minute.",
+    image: "/images/hero/shop.webp",
+    imageMobile: "/images/hero/shop-mobile.webp",
+    imageAlt: "Inside The San Barber, a Brazilian barbershop in Lisbon: black barber chairs, round mirrors and green walls",
+    meta: ["5.0 on Google · 83 reviews", "R. Francisco Baía 14C · Lisbon", "Tue–Sat 09:00–20:00 · Sun 10:00–15:00"],
+  },
+
+  // Textos que aparecem nas laterais durante o vídeo do topo (em ordem, alternando esquerda/direita).
+  // Contam a visita do cliente: chegada → conversa → corte → família.
+  story: [
+    { num: "01", label: "The welcome", title: "Walk in a client,", italic: "leave a friend.", copy: "A warm hello, good music and that easy Brazilian chat that makes anyone feel at home." },
+    { num: "02", label: "The talk", title: "First we listen,", italic: "then we cut.", copy: "Every cut begins with a real conversation about your face, your routine and your style." },
+    { num: "03", label: "The cut", title: "A crisp fade", italic: "that lasts for weeks.", copy: "Clipper, scissors and razor in hands with 10 years of practice." },
+    { num: "04", label: "Family", title: "The little ones", italic: "leave sharp too.", copy: "A car-shaped chair, cartoons on the TV and endless patience. Kids' cuts with no tears." },
+  ],
+
+  // Boas-vindas grandes no fim do vídeo do topo (letras entram uma a uma, estilo The Sims)
+  welcome: { kicker: "Welcome to", lines: ["The San", "Barber"] },
+
+  ticker: ["Fades", "Haircuts", "Beard therapy", "Kids' cuts", "Eyebrows", "Highlights & platinum", "Hair systems", "Brazilian vibe"],
+
+  intro: {
+    eyebrow: "Our story",
+    titleStart: "Ten years of craft,",
+    titleItalic: "Brazilian",
+    titleEnd: "at heart.",
+    copy:
+      "San has spent the last 10 years behind the chair, and he brought to Lisbon what the job taught him: a barbershop is about more than hair. It’s where you slow down, laugh, hear good music and look in the mirror standing a little taller. The San was born from that — the sharp technique of someone who cuts every day, and the Brazilian warmth of someone who welcomes you like family.",
+    stats: [
+      { value: "10", label: "Years behind the chair" },
+      { value: "5.0", label: "Google rating" },
+      { value: "83", label: "Google reviews" },
+    ],
+  },
+
+  // Serviços e preços reais (página de marcações da barbearia).
+  // tag: selo opcional na foto ("" = sem selo).
+  services: {
+    eyebrow: "Services & prices",
+    title: "You know the price before you sit down.",
+    items: [
+      {
+        name: "Cut + Therapeutic Beard",
+        description: "The full combo: a cut in your style and a beard lined up with a hot towel. Walk out ready for anything.",
+        price: "€25",
+        image: "/images/services/corte-barba.webp",
+        tag: "",
+      },
+      {
+        name: "Haircut",
+        description: "Clipper fade or scissor cut, shaped around your face and the way you wear your hair.",
+        price: "€15",
+        image: "/images/services/corte.webp",
+        tag: "",
+      },
+      {
+        name: "Therapeutic Beard",
+        description: "Hot towel, a relaxing massage and a razor-sharp line. A proper break in the middle of your week.",
+        price: "€12",
+        image: "/images/services/barba.webp",
+        tag: "",
+      },
+      {
+        name: "Eyebrows",
+        description: "Tidied with scissors and blade for a cleaner look that still feels natural.",
+        price: "€3",
+        image: "/images/services/sobrancelha.webp",
+        tag: "",
+      },
+      {
+        name: "Kids' Cut",
+        description: "Patience, a car-shaped chair and cartoons on the TV. Scissors or clippers, with a light finish for little ones.",
+        price: "€15",
+        image: "/images/services/corte-infantil.webp",
+        tag: "Kids",
+      },
+      {
+        name: "Simple Cut",
+        description: "All clipper, one guard. Quick, clean and easy for everyday life.",
+        price: "€12",
+        image: "/images/services/corte-simples.webp",
+        tag: "",
+      },
+      {
+        name: "Hair System Consultation",
+        description: "A free, no-strings chat to see whether a hair system is right for you.",
+        price: "Free",
+        image: "/images/services/protese.webp",
+        tag: "Free",
+      },
+      {
+        name: "Highlights or Platinum",
+        description: "Priced after an assessment: every head of hair needs its own technique, time and products.",
+        price: "On assessment",
+        image: "/images/services/luzes.webp",
+        tag: "",
+      },
+    ],
+  },
+
+  gallery: {
+    eyebrow: "The work",
+    title: "Every cut leaves with our signature.",
+    items: [
+      { tag: "Fade", name: "Skin Fade", alt: "Skin fade with a textured top at The San Barber, Lisbon", image: "/images/gallery/skin-fade.webp" },
+      { tag: "Texture", name: "Curls & Beard", alt: "Curly textured haircut with beard at The San Barber, Lisbon", image: "/images/gallery/cacheado-barba.webp" },
+      { tag: "Kids", name: "Curly Fade", alt: "Kid with a curly fade at The San Barber, Lisbon", image: "/images/gallery/infantil-cacheado.webp" },
+      { tag: "Kids", name: "Kids' Cut", alt: "Kid getting a haircut in the car-shaped chair at The San Barber, Lisbon", image: "/images/gallery/infantil-cadeira-carro.webp" },
+    ],
+  },
+
+  reviews: {
+    eyebrow: "What people say on Google",
+    title: "Sit in the chair once,",
+    titleItalic: "you’ll be back.",
+    score: "5.0",
+    countLabel: "83 reviews on Google",
+    rateCta: "Review us on Google",
+    allCta: "See all reviews",
+    // Trechos em destaque do resumo de críticas do Google
+    highlights: [
+      "An incredible experience. I’ll definitely be back!",
+      "Great experience, flawless service, nice vibe and good music. Top!",
+      "Excellent professional, pleasant place. Everything a 10.",
+    ],
+    items: [
+      {
+        author: "Angello Tavares",
+        meta: "Local Guide · 52 reviews",
+        date: "July 2026",
+        quote:
+          "I recently had my hair cut at The San Barber and left extremely happy with the whole experience. From the moment I walked in I was warmly welcomed by the team, who were friendly, polite and very professional.",
+        note: "Translated from Portuguese",
+      },
+      {
+        author: "Duarte Cruz",
+        meta: "2 reviews",
+        date: "November 2026",
+        quote: "Very good service, great atmosphere and excellent value for money. Highly recommended.",
+        note: "Translated from Portuguese",
+      },
+      {
+        author: "J.",
+        meta: "4 reviews",
+        date: "December 2026",
+        quote: "If I lived in Lisbon, this would be my favourite barbershop!!! San did a great job and left me with a flawless cut. 100% recommend!",
+        note: "",
+      },
+    ],
+  },
+
+  instagram: {
+    eyebrow: "Instagram",
+    title: "Fresh cuts, backstage",
+    titleItalic: "and good vibes.",
+    copy: "Follow @thesanbarber for this week’s before and afters, kids’ days and everyday life at the shop.",
+    postsLabel: "posts",
+    followersLabel: "followers",
+    followingLabel: "following",
+    bio: ["Your style starts here.", "Cuts · Beard · Kids · Hair prosthesis", "📍 Rua Francisco Baía 14C, Lisbon"],
+    follow: "Follow",
+    viewProfile: "View profile",
+    postAlt: "Haircut posted on Instagram by The San Barber, Lisbon",
+    openPost: "Open on Instagram",
+  },
+
+  cta: {
+    eyebrow: "The SAW signature",
+    title: "Your cut",
+    titleAccent: "speaks for you.",
+    tagline: "Precision in every detail.",
+    copy: "Your next cut is one click away. Pick a time, take a seat and leave the rest to San — from the fade to the final finish, made for your face, your style and your presence.",
+    features: ["Precise fade", "Premium finish", "Style made for you"],
+    sign: "Clean look. Strong impact.",
+    image: "/images/cta/fade.webp",
+    imageAlt: "Client with a short blond fade done at The San Barber, Lisbon",
+  },
+
+  footer: {
+    blurb: "Brazilian barbershop in Lisbon. Sharp cuts, hot towel beards and an hour that’s truly yours.",
+    address: ["R. Francisco Baía 14, Loja C", "1500-279 Lisboa, Portugal"],
+    hours: [
+      { day: "Monday", time: "Closed" },
+      { day: "Tue – Sat", time: "09:00 — 20:00" },
+      { day: "Sunday", time: "10:00 — 15:00" },
+    ],
+    home: "Home",
+  },
+};
+
+export type Content = typeof en;
+
+const pt: Content = {
+  meta: {
+    title: "The San Barber · Barbearia Brasileira em Lisboa",
+    description:
+      "Barbearia brasileira em Lisboa com 10 anos de experiência. Degradê na régua, barba com toalha quente e corte infantil em São Domingos de Benfica. Nota 5,0 no Google — agende online.",
+    keywords: [
+      "barbearia em Lisboa",
+      "barbearia brasileira Lisboa",
+      "barbeiro brasileiro Lisboa",
+      "barbearia perto de mim",
+      "degradê Lisboa",
+      "degradé Lisboa",
+      "corte masculino Lisboa",
+      "barba toalha quente Lisboa",
+      "corte infantil Lisboa",
+      "prótese capilar Lisboa",
+      "barbearia São Domingos de Benfica",
+      "barbearia Benfica",
+      "The San Barber",
+    ],
+    ogAlt: "Interior da The San Barber, barbearia brasileira em Lisboa",
+  },
+
+  ui: {
+    mainNav: "Principal",
+    openMenu: "Abrir menu",
+    closeMenu: "Fechar menu",
+    language: "Idioma",
+    bookNow: "Agendar",
+    booking: {
+      title: "Marcação online",
+      hint: "Escolha “{service}” na lista para ver os horários disponíveis.",
+      newTab: "Abrir numa nova aba",
+      close: "Fechar",
+      loading: "A carregar o calendário…",
+    },
+    bookChair: "Agendar horário",
+    seeServices: "Ver preços",
+    allServices: "Garantir meu horário",
+    viewGallery: "Ver os cortes",
+    moreOnInstagram: "Mais no Instagram",
+    whatsapp: "Falar no WhatsApp",
+    whatsappUrl: whatsapp("Olá, San! Quero agendar um horário na The San Barber."),
+    fiveStars: "5 estrelas",
+    onInstagram: "no Instagram",
+    visit: "Visite",
+    hours: "Horários",
+    explore: "Navegue",
+    directions: "Como chegar",
+    rights: "Todos os direitos reservados.",
+  },
+
+  nav: [
+    { label: "Nossa história", href: "#about" },
+    { label: "Preços", href: "#services" },
+    { label: "Cortes", href: "#gallery" },
+    { label: "Avaliações", href: "#reviews" },
+  ],
+
+  hero: {
+    eyebrow: "Barbearia brasileira · Lisboa",
+    title: "Corte na régua.",
+    titleItalic: "Vibe brasileira.",
+    intro:
+      "Dez anos de cadeira, degradê caprichado, música boa e aquele acolhimento que faz você se sentir em casa. Agende online em menos de um minuto.",
+    image: "/images/hero/shop.webp",
+    imageMobile: "/images/hero/shop-mobile.webp",
+    imageAlt: "Interior da The San Barber, barbearia brasileira em Lisboa: cadeiras pretas, espelhos redondos e paredes verdes",
+    meta: ["Nota 5,0 no Google · 83 avaliações", "R. Francisco Baía 14C · Lisboa", "Ter–Sáb 09:00–20:00 · Dom 10:00–15:00"],
+  },
+
+  story: [
+    { num: "01", label: "A chegada", title: "Entra como cliente,", italic: "sai como amigo.", copy: "Recepção calorosa, música boa e aquele papo brasileiro que deixa qualquer um à vontade." },
+    { num: "02", label: "A conversa", title: "Primeiro a gente escuta,", italic: "depois corta.", copy: "Todo corte começa com uma conversa sobre o seu rosto, a sua rotina e o estilo que você quer." },
+    { num: "03", label: "O corte", title: "Degradê na régua,", italic: "que dura semanas.", copy: "Máquina, tesoura e navalha nas mãos de quem corta há 10 anos." },
+    { num: "04", label: "Família", title: "Os pequenos", italic: "também saem na régua.", copy: "Cadeira-carro, desenho na TV e paciência de sobra. Corte infantil sem choro e sem pressa." },
+  ],
+
+  welcome: { kicker: "Bem-vindo à", lines: ["The San", "Barber"] },
+
+  ticker: ["Degradê", "Cortes", "Barba terapêutica", "Corte infantil", "Sobrancelha", "Luzes e platinado", "Prótese capilar", "Vibe brasileira"],
+
+  intro: {
+    eyebrow: "Nossa história",
+    titleStart: "Dez anos de cadeira,",
+    titleItalic: "coração",
+    titleEnd: "brasileiro.",
+    copy:
+      "Há 10 anos o San vive atrás da cadeira, e trouxe para Lisboa o que o ofício ensinou: barbearia não é só cabelo. É o lugar onde você desacelera, conversa, ouve uma boa música e se olha no espelho com outra postura. A The San nasceu disso — a técnica afiada de quem corta todos os dias e o acolhimento brasileiro de quem recebe você como se fosse de casa.",
+    stats: [
+      { value: "10", label: "Anos de experiência" },
+      { value: "5,0", label: "Nota no Google" },
+      { value: "83", label: "Avaliações no Google" },
+    ],
+  },
+
+  services: {
+    eyebrow: "Serviços e preços",
+    title: "Você sabe o preço antes de sentar.",
+    items: [
+      {
+        name: "Corte + Barba Terapêutica",
+        description: "O combo completo: corte no seu estilo e barba alinhada com toalha quente. Você sai pronto para tudo.",
+        price: "25 €",
+        image: "/images/services/corte-barba.webp",
+        tag: "",
+      },
+      {
+        name: "Corte",
+        description: "Degradê na máquina ou corte na tesoura, desenhado para o formato do seu rosto e o seu jeito.",
+        price: "15 €",
+        image: "/images/services/corte.webp",
+        tag: "",
+      },
+      {
+        name: "Barba Terapêutica",
+        description: "Toalha quente, massagem relaxante e contorno na navalha. Um respiro no meio da semana.",
+        price: "12 €",
+        image: "/images/services/barba.webp",
+        tag: "",
+      },
+      {
+        name: "Sobrancelha",
+        description: "Limpeza com tesoura e lâmina para um olhar mais definido, sem perder a naturalidade.",
+        price: "3 €",
+        image: "/images/services/sobrancelha.webp",
+        tag: "",
+      },
+      {
+        name: "Corte Infantil",
+        description: "Paciência, cadeira-carro e desenho na TV. Tesoura ou máquina, com acabamento leve para os pequenos.",
+        price: "15 €",
+        image: "/images/services/corte-infantil.webp",
+        tag: "Crianças",
+      },
+      {
+        name: "Corte Simples",
+        description: "Tudo à máquina, com um só pente. Rápido, limpo e prático para o dia a dia.",
+        price: "12 €",
+        image: "/images/services/corte-simples.webp",
+        tag: "",
+      },
+      {
+        name: "Avaliação Prótese Capilar",
+        description: "Uma conversa 100% gratuita e sem compromisso para ver se a prótese capilar é para você.",
+        price: "Grátis",
+        image: "/images/services/protese.webp",
+        tag: "Grátis",
+      },
+      {
+        name: "Luzes ou Platinado",
+        description: "Valor definido após avaliação: cada cabelo pede uma técnica, um tempo e produtos diferentes.",
+        price: "Sob avaliação",
+        image: "/images/services/luzes.webp",
+        tag: "",
+      },
+    ],
+  },
+
+  gallery: {
+    eyebrow: "Nosso trabalho",
+    title: "Cada corte sai com a nossa assinatura.",
+    items: [
+      { tag: "Degradê", name: "Skin Fade", alt: "Degradê navalhado com topo texturizado na The San Barber, Lisboa", image: "/images/gallery/skin-fade.webp" },
+      { tag: "Textura", name: "Cacheado & Barba", alt: "Corte cacheado texturizado com barba na The San Barber, Lisboa", image: "/images/gallery/cacheado-barba.webp" },
+      { tag: "Infantil", name: "Degradê Cacheado", alt: "Criança com degradê cacheado na The San Barber, Lisboa", image: "/images/gallery/infantil-cacheado.webp" },
+      { tag: "Infantil", name: "Corte Infantil", alt: "Criança cortando o cabelo na cadeira-carro da The San Barber, Lisboa", image: "/images/gallery/infantil-cadeira-carro.webp" },
+    ],
+  },
+
+  reviews: {
+    eyebrow: "O que dizem no Google",
+    title: "Quem senta uma vez",
+    titleItalic: "volta sempre.",
+    score: "5,0",
+    countLabel: "83 avaliações no Google",
+    rateCta: "Avaliar no Google",
+    allCta: "Ver todas as avaliações",
+    highlights: [
+      "No fundo foi uma experiência incrível e de certeza que volto lá outra vez!",
+      "Experiência ótima, atendimento impecável, ambiente agradável, música boa. Top!!!",
+      "Excelente profissional, ambiente agradável, tudo nota 10.",
+    ],
+    items: [
+      {
+        author: "Angello Tavares",
+        meta: "Guia local · 52 avaliações",
+        date: "julho de 2026",
+        quote:
+          "Recentemente fui cortar o cabelo na The San Barber e saí extremamente satisfeito com toda a experiência. Desde o momento em que entrei, fui muito bem recebido pela equipe, que foi simpática, educada e bastante profissional.",
+        note: "",
+      },
+      {
+        author: "Duarte Cruz",
+        meta: "2 avaliações",
+        date: "novembro de 2026",
+        quote: "Atendimento muito bom, ambiente e uma grande relação qualidade/preço. Recomendo bastante.",
+        note: "",
+      },
+      {
+        author: "J.",
+        meta: "4 avaliações",
+        date: "dezembro de 2026",
+        quote: "Se eu morasse em Lisboa, esta seria a minha barbearia preferida!!! O San fez um ótimo trabalho e me deixou com um corte impecável! Recomendo 100%!",
+        note: "Traduzido do inglês pelo Google",
+      },
+    ],
+  },
+
+  instagram: {
+    eyebrow: "Instagram",
+    title: "Cortes novos, bastidores",
+    titleItalic: "e muita vibe.",
+    copy: "Siga @thesanbarber e acompanhe os antes e depois da semana, o dia dos pequenos e o dia a dia da barbearia.",
+    postsLabel: "publicações",
+    followersLabel: "seguidores",
+    followingLabel: "a seguir",
+    bio: ["O teu estilo começa aqui.", "Cortes · Barba · Kids · Prótese capilar", "📍 Rua Francisco Baía 14C, Lisboa"],
+    follow: "Seguir",
+    viewProfile: "Ver perfil",
+    postAlt: "Corte publicado no Instagram da The San Barber, Lisboa",
+    openPost: "Abrir no Instagram",
+  },
+
+  cta: {
+    eyebrow: "Assinatura The SAW",
+    title: "O corte",
+    titleAccent: "fala por você.",
+    tagline: "Precisão no detalhe.",
+    copy: "O seu próximo corte está a um clique. Escolha o horário, sente na cadeira e deixe o resto com o San — do degradê ao acabamento final, pensado para o seu rosto, o seu estilo e a sua presença.",
+    features: ["Degradê preciso", "Acabamento premium", "Estilo à sua medida"],
+    sign: "Visual limpo. Impacto forte.",
+    image: "/images/cta/fade.webp",
+    imageAlt: "Cliente com degradê curto loiro feito na The San Barber, Lisboa",
+  },
+
+  footer: {
+    blurb: "Barbearia brasileira em Lisboa. Corte na régua, barba com toalha quente e uma hora que é realmente sua.",
+    address: ["R. Francisco Baía 14, Loja C", "1500-279 Lisboa, Portugal"],
+    hours: [
+      { day: "Segunda", time: "Fechado" },
+      { day: "Ter – Sáb", time: "09:00 — 20:00" },
+      { day: "Domingo", time: "10:00 — 15:00" },
+    ],
+    home: "Início",
+  },
+};
+
+const content: Record<Locale, Content> = { en, pt };
+
+export const getContent = (locale: Locale): Content => content[locale];
