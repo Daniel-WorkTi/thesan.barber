@@ -26,22 +26,6 @@ function Stars({ label, google = false }: { label: string; google?: boolean }) {
   );
 }
 
-// Faíscas do cristal do rodapé: a = ângulo (0 = para cima), d = distância, t = duração
-const SPARKS = [
-  { a: -78, d: 0.71, t: 1.6, delay: 0 },
-  { a: -52, d: 0.85, t: 1.9, delay: 0.5 },
-  { a: -30, d: 0.61, t: 1.4, delay: 1.1 },
-  { a: -12, d: 0.94, t: 2.1, delay: 0.25 },
-  { a: 8, d: 0.82, t: 1.7, delay: 1.5 },
-  { a: 26, d: 0.68, t: 1.5, delay: 0.8 },
-  { a: 44, d: 0.99, t: 2, delay: 0.1 },
-  { a: 66, d: 0.65, t: 1.6, delay: 1.3 },
-  { a: 88, d: 0.78, t: 1.8, delay: 0.65 },
-  { a: -96, d: 0.58, t: 1.5, delay: 1.8 },
-  { a: 104, d: 0.54, t: 1.4, delay: 2.1 },
-  { a: -4, d: 1.19, t: 2.4, delay: 1.9 },
-];
-
 // No celular a foto cobre a altura da tela; a largura renderizada fica ~1,5× a da tela
 const HERO_MOBILE_SIZES = "150vw";
 
@@ -479,14 +463,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <Crystal3D className="footer__diamond-canvas" />
             {[0, 1, 2, 3, 4, 5].map((i) => (
               <span key={i} className={`sparkle sparkle--${i}`} />
-            ))}
-            {/* faíscas disparadas do centro da pedra (ângulo, distância e atraso fixos por faísca) */}
-            {SPARKS.map((sp, i) => (
-              <span
-                key={i}
-                className="spark"
-                style={{ "--a": `${sp.a}deg`, "--d": `${sp.d}em`, "--t": `${sp.t}s`, animationDelay: `${sp.delay}s` } as React.CSSProperties}
-              />
             ))}
           </div>
         </div>

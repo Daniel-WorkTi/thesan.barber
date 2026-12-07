@@ -2225,40 +2225,6 @@ html.is-locked {
   .sparkle { animation: none; opacity: 0.8; scale: 0.7; }
 }
 
-/* ---------- Faíscas saindo do cristal ---------- */
-.spark {
-  position: absolute;
-  left: 50%;
-  top: 30%;
-  width: 0.016em;
-  height: 0.1em;
-  margin-left: -0.008em;
-  border-radius: 999px;
-  background: linear-gradient(to top, rgba(95, 174, 14, 0), #5fae0e 35%, #8fe11a 70%, #e4ffb0);
-  box-shadow: 0 0 0.012em rgba(95, 174, 14, 0.9), 0 0 0.04em rgba(143, 225, 26, 0.7);
-  transform-origin: 50% 100%;
-  opacity: 0;
-  animation: spark var(--t) cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
-}
-
-@keyframes spark {
-  0% {
-    opacity: 0;
-    transform: rotate(var(--a)) translateY(0) scaleY(0.3);
-  }
-  12% {
-    opacity: 1;
-    transform: rotate(var(--a)) translateY(calc(var(--d) * -0.15)) scaleY(1.2);
-  }
-  70% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scaleY(0.2);
-  }
-}
-
 /* ---------- THE SAN: reflexo de prisma + fumaça ---------- */
 /* faixa de arco-íris (prisma) que atravessa as letras pretas de tempos em tempos */
 .footer__wordmark span {
@@ -2323,7 +2289,6 @@ html.is-locked {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spark,
   .smoke,
   .footer__wordmark span {
     animation: none;
