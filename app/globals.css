@@ -2159,7 +2159,7 @@ html.is-locked {
   white-space: nowrap;
   letter-spacing: -0.04em;
   line-height: 0.85;
-  color: var(--bg-4);
+  color: var(--text); /* THE SAN em preto, como o logo */
 }
 
 .footer__diamond {
@@ -2223,6 +2223,111 @@ html.is-locked {
 
 @media (prefers-reduced-motion: reduce) {
   .sparkle { animation: none; opacity: 0.8; scale: 0.7; }
+}
+
+/* ---------- Faíscas saindo do cristal ---------- */
+.spark {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 0.016em;
+  height: 0.1em;
+  margin-left: -0.008em;
+  border-radius: 999px;
+  background: linear-gradient(to top, rgba(95, 174, 14, 0), #5fae0e 35%, #8fe11a 70%, #e4ffb0);
+  box-shadow: 0 0 0.012em rgba(95, 174, 14, 0.9), 0 0 0.04em rgba(143, 225, 26, 0.7);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  animation: spark var(--t) cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+
+@keyframes spark {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(0) scaleY(0.3);
+  }
+  12% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateY(calc(var(--d) * -0.15)) scaleY(1.2);
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scaleY(0.2);
+  }
+}
+
+/* ---------- THE SAN: reflexo de prisma + fumaça ---------- */
+/* faixa de arco-íris (prisma) que atravessa as letras pretas de tempos em tempos */
+.footer__wordmark span {
+  background: linear-gradient(
+      105deg,
+      transparent 0 42%,
+      rgba(143, 225, 26, 0.95) 45%,
+      #7af7ff 48%,
+      #c08bff 51%,
+      #ffe27a 54%,
+      transparent 58% 100%
+    ),
+    linear-gradient(var(--text), var(--text));
+  background-size: 320% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 110% 0, 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: prism 7s ease-in-out infinite;
+}
+.footer__wordmark span + span {
+  animation-delay: 0.35s;
+}
+
+@keyframes prism {
+  0%, 35% { background-position: 110% 0, 0 0; }
+  75%, 100% { background-position: -10% 0, 0 0; }
+}
+
+/* fumaça: manchas grandes que flutuam devagar e desfocam o que está por baixo */
+.footer__smoke {
+  position: absolute;
+  inset: -0.1em 0 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.smoke {
+  position: absolute;
+  width: 1.1em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.35), rgba(240, 243, 238, 0.12) 60%, transparent);
+  -webkit-backdrop-filter: blur(0.035em);
+  backdrop-filter: blur(0.035em);
+  -webkit-mask-image: radial-gradient(closest-side, #000 25%, transparent);
+  mask-image: radial-gradient(closest-side, #000 25%, transparent);
+  animation: smoke 18s ease-in-out infinite alternate;
+}
+
+.smoke--0 { left: -10%; top: 10%; }
+.smoke--1 { left: 60%; top: 30%; width: 0.9em; animation-duration: 22s; animation-delay: -6s; }
+.smoke--2 { left: 25%; top: 45%; width: 1.3em; animation-duration: 26s; animation-delay: -12s; }
+.smoke--3 { left: 80%; top: 0; width: 0.8em; animation-duration: 20s; animation-delay: -3s; }
+
+@keyframes smoke {
+  0% { transform: translate(0, 0.05em) scale(0.9); opacity: 0.6; }
+  50% { transform: translate(0.6em, -0.08em) scale(1.15); opacity: 1; }
+  100% { transform: translate(1.2em, 0.04em) scale(0.95); opacity: 0.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spark,
+  .smoke,
+  .footer__wordmark span {
+    animation: none;
+  }
 }
 
 .footer__bottom {
@@ -2458,7 +2563,8 @@ html.is-locked {
 
 /* Link de WhatsApp no rodapé (mensagem já escrita) */
 .footer__whatsapp {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   white-space: nowrap;
   align-items: center;
   gap: 8px;
