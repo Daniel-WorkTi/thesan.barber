@@ -1,9 +1,28 @@
 import type { Metadata } from "next";
-import { Inter, Cormorant_Garamond } from "next/font/google";
+import { Cormorant_Garamond } from "next/font/google";
+import localFont from "next/font/local";
+import Preloader from "@/components/Preloader";
 import { defaultLocale, getContent, hasLocale, htmlLang, locales, ogLocale, site } from "../content";
 import "../globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+// General Sans (títulos) e Satoshi (textos), servidas pelo próprio site: sem esperar servidor externo
+const display = localFont({
+  variable: "--font-general",
+  display: "swap",
+  src: [
+    { path: "../fonts/general-sans-500.woff2", weight: "500" },
+    { path: "../fonts/general-sans-600.woff2", weight: "600" },
+  ],
+});
+const body = localFont({
+  variable: "--font-satoshi",
+  display: "swap",
+  src: [
+    { path: "../fonts/satoshi-400.woff2", weight: "400" },
+    { path: "../fonts/satoshi-500.woff2", weight: "500" },
+    { path: "../fonts/satoshi-700.woff2", weight: "700" },
+  ],
+});
 // Serifada fina e elegante (itálico de alto contraste), usada nos destaques
 const script = Cormorant_Garamond({
   variable: "--font-script",
@@ -61,16 +80,11 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   return (
-    <html lang={htmlLang[hasLocale(lang) ? lang : defaultLocale]} className={`${inter.variable} ${script.variable}`}>
-      <head>
-        {/* General Sans e Satoshi vêm do Fontshare (não estão no Google Fonts) */}
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link
-          rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600&f[]=satoshi@400,500,700&display=swap"
-        />
-      </head>
-      <body>{children}</body>
+    <html lang={htmlLang[hasLocale(lang) ? lang : defaultLocale]} className={`${display.variable} ${body.variable} ${script.variable}`}>
+      <body>
+        <Preloader label={lang === "en" ? "Loading the site" : "A carregar o site"} />
+        {children}
+      </body>
     </html>
   );
 }

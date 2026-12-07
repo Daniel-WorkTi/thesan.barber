@@ -1,0 +1,84 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+// Tela de abertura: fica na frente até carregar tudo o que aparece no início
+// (os 100 quadros do vídeo do topo, as fontes e as imagens da página) e então revela o site.
+// Peso de cada parte no número mostrado: quadros 80%, página 15%, fontes 5%.
+const MIN_MS = 700; // não "pisca" quando tudo já está em cache
+const MAX_MS = 12000; // conexão muito lenta: abre o site mesmo assim
+
+export default function Preloader({ label }: { label: string }) {
+  const [progress, setProgress] = useState(0);
+  const [state, setState] = useState<"loading" | "leaving" | "gone">("loading");
+  const startRef = useRef(0);
+
+  useEffect(() => {
+    startRef.current = performance.now();
+    let hero = document.querySelector(".scroll-hero") ? (window.__heroProgress ?? 0) : 1;
+    let page = document.readyState === "complete" ? 1 : 0;
+    let fonts = 0;
+    let finished = false;
+    let leaveTimer = 0;
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      setProgress(1);
+      const wait = Math.max(0, MIN_MS - (performance.now() - startRef.current));
+      leaveTimer = window.setTimeout(() => {
+        setState("leaving");
+        leaveTimer = window.setTimeout(() => setState("gone"), 700);
+      }, wait + 250);
+    };
+
+    const update = () => {
+      const p = hero * 0.8 + page * 0.15 + fonts * 0.05;
+      setProgress((prev) => Math.max(prev, p));
+      if (hero >= 1 && page && fonts) finish();
+    };
+
+    const onHero = (e: Event) => {
+      hero = (e as CustomEvent<number>).detail;
+      update();
+    };
+    const onLoad = () => {
+      page = 1;
+      update();
+    };
+    window.addEventListener("hero:progress", onHero);
+    window.addEventListener("load", onLoad);
+    document.fonts.ready.then(() => {
+      fonts = 1;
+      update();
+    });
+    const maxTimer = window.setTimeout(finish, MAX_MS);
+    update();
+
+    return () => {
+      window.removeEventListener("hero:progress", onHero);
+      window.removeEventListener("load", onLoad);
+      window.clearTimeout(maxTimer);
+      window.clearTimeout(leaveTimer);
+    };
+  }, []);
+
+  if (state === "gone") return null;
+
+  const pct = Math.round(progress * 100);
+  return (
+    <div className={`preloader${state === "leaving" ? " is-leaving" : ""}`} role="status" aria-live="polite" aria-label={label}>
+      <div className="preloader__inner">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="preloader__crystal" src="/images/brand/crystal.webp" alt="" width={254} height={480} />
+        <p className="preloader__brand">The San Barber</p>
+        <div className="preloader__bar" aria-hidden>
+          <span style={{ transform: `scaleX(${progress})` }} />
+        </div>
+        <p className="preloader__pct" aria-hidden>
+          {pct}%
+        </p>
+      </div>
+    </div>
+  );
+}

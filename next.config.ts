@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   images: {
     // 85 = foto do hero (precisa de mais nitidez ao ocupar a tela toda)
     qualities: [75, 85],
+    // sem 3840: a foto do hero passava de 240 KB; 2560 já é nítido numa tela 2× de notebook
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2560],
   },
 };
 

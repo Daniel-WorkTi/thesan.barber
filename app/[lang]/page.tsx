@@ -6,6 +6,7 @@ import CrystalDivider from "@/components/CrystalDivider";
 import Crystal3D from "@/components/Crystal3D";
 import CtaSign from "@/components/CtaSign";
 import ScrollVideoHero from "@/components/ScrollVideoHero";
+import PauseOffscreen from "@/components/PauseOffscreen";
 import ServicesList from "@/components/ServicesList";
 import { Arrow, Clipper, Crown, Diamond, GoogleG, ImageIcon, Instagram, ReelIcon, Star, Tiktok, Whatsapp } from "@/components/Icons";
 import { notFound } from "next/navigation";
@@ -52,6 +53,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       {/* SEO local: dados da barbearia para o Google (endereço, horários, preços, redes) */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(businessJsonLd(lang)) }} />
       <Nav lang={lang} nav={nav} ui={ui} />
+      <PauseOffscreen />
       <main id="top">
         {/* VÍDEO CONTROLADO PELO SCROLL */}
         <ScrollVideoHero story={story} welcome={welcome} />
@@ -453,7 +455,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <span key={w}>{w}</span>
             ))}
           </div>
-          {/* fumaça: manchas que desfocam o texto por onde passam */}
+          {/* prisma: faixa de arco-íris que só aparece em cima das letras pretas (modo "screen") */}
+          <div className="footer__prism">
+            <span />
+          </div>
+          {/* fumaça: névoa branca que passa devagar por cima das letras */}
           <div className="footer__smoke">
             {[0, 1, 2, 3].map((i) => (
               <span key={i} className={`smoke smoke--${i}`} />
