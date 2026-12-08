@@ -75,6 +75,7 @@ export default function HeroVideo({ label }: { label: string }) {
   const rootRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const typeRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -154,15 +155,33 @@ export default function HeroVideo({ label }: { label: string }) {
     };
   }, []);
 
+  // ajusta o tamanho da letra de cada linha para ela ocupar a largura toda
+  useEffect(() => {
+    const box = typeRef.current;
+    if (!box) return;
+    const fit = () => {
+      const target = box.clientWidth * 0.96;
+      box.querySelectorAll<HTMLElement>(".hero-video__line").forEach((el) => {
+        el.style.fontSize = "100px";
+        const w = el.scrollWidth;
+        if (w) el.style.fontSize = `${(100 * target) / w}px`;
+      });
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(box);
+    document.fonts?.ready.then(fit);
+    return () => ro.disconnect();
+  }, []);
+
   return (
     <section ref={rootRef} className="hero-video" aria-label={label}>
       <div className="hero-video__stage">
-        {/* texto gigante, atrás do rapaz */}
-        <p className="hero-video__type">
+        {/* texto gigante atrás do rapaz: WELCOME na altura da testa, THE SAN BARBER no queixo.
+            Cada linha é ajustada para ocupar a largura toda da tela. */}
+        <p ref={typeRef} className="hero-video__type">
           <span className="hero-video__line hero-video__line--1">Welcome</span>{" "}
-          <span className="hero-video__line hero-video__line--2">
-            <span>The San</span> <span>Barber</span>
-          </span>
+          <span className="hero-video__line hero-video__line--2">The San Barber</span>
         </p>
 
         {/* diamantes iguais ao que está em cima da cabeça dele */}

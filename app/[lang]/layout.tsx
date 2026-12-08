@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond } from "next/font/google";
+import { Archivo, Cormorant_Garamond } from "next/font/google";
 import localFont from "next/font/local";
 import Preloader from "@/components/Preloader";
 import { defaultLocale, getContent, hasLocale, htmlLang, locales, ogLocale, site } from "../content";
 import "../globals.css";
-
-// quadros da animação do topo baixados logo no início (= a parte que a tela de abertura espera)
 
 // General Sans (títulos) e Satoshi (textos), servidas pelo próprio site: sem esperar servidor externo
 const display = localFont({
@@ -31,6 +29,15 @@ const script = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["500", "600"],
   style: ["italic"],
+});
+
+// Letra larga e bem grossa (estilo "Druk Wide", que é paga): só no texto gigante do topo
+const wide = Archivo({
+  variable: "--font-wide",
+  subsets: ["latin"],
+  weight: "variable",
+  axes: ["wdth"],
+  display: "swap",
 });
 
 // Gera /pt e /en como páginas estáticas
@@ -82,7 +89,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   return (
-    <html lang={htmlLang[hasLocale(lang) ? lang : defaultLocale]} className={`${display.variable} ${body.variable} ${script.variable}`}
+    <html lang={htmlLang[hasLocale(lang) ? lang : defaultLocale]} className={`${display.variable} ${body.variable} ${script.variable} ${wide.variable}`}
       suppressHydrationWarning // a classe "intro-seen" é adicionada pelo script abaixo, antes do React
     >
       <body>
