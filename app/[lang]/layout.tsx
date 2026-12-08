@@ -6,7 +6,6 @@ import { defaultLocale, getContent, hasLocale, htmlLang, locales, ogLocale, site
 import "../globals.css";
 
 // quadros da animação do topo baixados logo no início (= a parte que a tela de abertura espera)
-const HERO_PREFETCH = 48;
 
 // General Sans (títulos) e Satoshi (textos), servidas pelo próprio site: sem esperar servidor externo
 const display = localFont({
@@ -88,18 +87,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     >
       <body>
         {/* 1) Já viu a abertura nesta sessão (troca de idioma, voltar à página)? Esconde a tela
-               de abertura antes da 1ª pintura: os arquivos já estão no cache do navegador.
-            2) Começa JÁ a baixar o início da animação do topo (no celular lento o React demora
-               segundos a "ligar"; sem isto os quadros só começavam a ser pedidos depois disso).
-               Prioridade baixa: não disputa com CSS, JS e fontes. O motor (ScrollVideoHero)
-               aproveita estes downloads em vez de pedir de novo. */}
+               de abertura antes da 1ª pintura: os arquivos já estão no cache do navegador. */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(sessionStorage.getItem('tsb-intro'))document.documentElement.classList.add('intro-seen')}catch(e){}" +
-              "try{var s=matchMedia('(max-aspect-ratio: 1/1)').matches?'mobile':'desktop',b={};" +
-              "for(var i=1;i<" + HERO_PREFETCH + ";i++)b[i]=fetch('/hero-frames/v3/'+s+'/'+String(i+1).padStart(3,'0')+'.webp',{priority:'low'})" +
-              ".then(function(r){if(!r.ok)throw 0;return r.blob()});b[0]=null;window.__heroPrefetch={set:s,blobs:b}}catch(e){}",
+              "try{if(sessionStorage.getItem('tsb-intro'))document.documentElement.classList.add('intro-seen')}catch(e){}",
           }}
         />
         <Preloader label={lang === "en" ? "Loading the site" : "A carregar o site"} />

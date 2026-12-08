@@ -5,7 +5,7 @@ import Logo from "@/components/Logo";
 import CrystalDivider from "@/components/CrystalDivider";
 import Crystal3D from "@/components/Crystal3D";
 import CtaSign from "@/components/CtaSign";
-import ScrollVideoHero from "@/components/ScrollVideoHero";
+import HeroVideo from "@/components/HeroVideo";
 import PauseOffscreen from "@/components/PauseOffscreen";
 import ServicesList from "@/components/ServicesList";
 import Carousel from "@/components/Carousel";
@@ -34,7 +34,7 @@ const HERO_MOBILE_SIZES = "150vw";
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const { ui, nav, hero, story, welcome, ticker, intro, services, gallery, reviews, instagram, cta, footer } = getContent(lang);
+  const { ui, nav, hero, ticker, intro, services, gallery, reviews, instagram, cta, footer } = getContent(lang);
   const ig = site.instagram;
 
   // Foto do hero com versões diferentes (art direction): no celular, um recorte vertical
@@ -56,8 +56,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Nav lang={lang} nav={nav} ui={ui} />
       <PauseOffscreen />
       <main id="top">
-        {/* VÍDEO CONTROLADO PELO SCROLL */}
-        <ScrollVideoHero story={story} welcome={welcome} />
+        {/* VÍDEO DO TOPO (toca sozinho, sem som, em repetição) */}
+        <HeroVideo label={hero.imageAlt} />
 
         {/* HERO (texto, logo depois do vídeo) */}
         <section className="hero">
@@ -172,31 +172,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 {ui.moreOnInstagram} <Arrow />
               </a>
             </Reveal>
-            {/* carrossel: os 4 cards com nome + as fotos de cortes reais (botão leva ao Instagram) */}
+            {/* carrossel com as fotos de cortes reais (botão leva ao Instagram) */}
             <Reveal>
             <Carousel label={services.photosLabel}>
-              {gallery.items.map((g) => (
-                <article key={g.name} className="cut">
-                  <div className="cut__media">
-                    <Image src={g.image} alt={g.alt} fill sizes="(max-width: 809px) 80vw, (max-width: 1199px) 44vw, 25vw" className="cut__image" />
-                  </div>
-                  {/* recorte branco com cantos invertidos (pseudo-elementos no CSS) */}
-                  <div className="cut__info">
-                    <h3>{g.name}</h3>
-                    <span>{g.tag}</span>
-                  </div>
-                  <a
-                    href={site.bookingUrl}
-                    className="cut__arrow"
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${ui.bookNow}: ${g.name}`}
-                  >
-                    <Arrow size={18} />
-                  </a>
-                </article>
-              ))}
-              {services.photos.map((p) => (
+              {/* todos os cards iguais: foto + o mesmo botão do Instagram no canto */}
+              {[...gallery.items.map((g) => ({ image: g.image, alt: g.alt })), ...services.photos].map((p) => (
                 <article key={p.image} className="cut cut--photo">
                   <div className="cut__media">
                     <Image src={p.image} alt={p.alt} fill sizes="(max-width: 809px) 80vw, (max-width: 1199px) 44vw, 25vw" className="cut__image" />
