@@ -123,7 +123,6 @@ const en = {
     whatsapp: "Message us on WhatsApp",
     whatsappUrl: whatsapp("Hi San! I'd like to book a haircut at The San Barber."),
     fiveStars: "5 stars",
-    onInstagram: "on Instagram",
     visit: "Visit",
     hours: "Hours",
     explore: "Explore",
@@ -151,16 +150,8 @@ const en = {
     meta: ["5.0 on Google · 83 reviews", "R. Francisco Baía 14C · Lisbon", "Tue–Sat 09:00–20:00 · Sun 10:00–15:00"],
   },
 
-  // Textos que aparecem nas laterais durante o vídeo do topo (em ordem, alternando esquerda/direita).
-  // Contam a visita do cliente: chegada → conversa → corte → família.
-  story: [
-    { num: "01", label: "The welcome", title: "Walk in a client,", italic: "leave a friend.", copy: "A warm hello, good music and that easy Brazilian chat that makes anyone feel at home." },
-    { num: "02", label: "The talk", title: "First we listen,", italic: "then we cut.", copy: "Every cut begins with a real conversation about your face, your routine and your style." },
-    { num: "03", label: "The cut", title: "A crisp fade", italic: "that lasts for weeks.", copy: "Clipper, scissors and razor in hands with 10 years of practice." },
-    { num: "04", label: "Family", title: "The little ones", italic: "leave sharp too.", copy: "A car-shaped chair, cartoons on the TV and endless patience. Kids' cuts with no tears." },
-  ],
 
-  // Boas-vindas grandes no fim do vídeo do topo (letras entram uma a uma, estilo The Sims)
+  // Boas-vindas grandes no topo (letras entram uma a uma, com cristais subindo)
   welcome: { kicker: "Welcome to", lines: ["The San", "Barber"] },
 
   // Secção "FADE." (avatar com o cristal, entre a galeria e o Instagram)
@@ -411,7 +402,6 @@ const pt: Content = {
     whatsapp: "Falar no WhatsApp",
     whatsappUrl: whatsapp("Olá, San! Quero agendar um horário na The San Barber."),
     fiveStars: "5 estrelas",
-    onInstagram: "no Instagram",
     visit: "Visite",
     hours: "Horários",
     explore: "Navegue",
@@ -438,12 +428,6 @@ const pt: Content = {
     meta: ["Nota 5,0 no Google · 83 avaliações", "R. Francisco Baía 14C · Lisboa", "Ter–Sáb 09:00–20:00 · Dom 10:00–15:00"],
   },
 
-  story: [
-    { num: "01", label: "A chegada", title: "Entra como cliente,", italic: "sai como amigo.", copy: "Recepção calorosa, música boa e aquele papo brasileiro que deixa qualquer um à vontade." },
-    { num: "02", label: "A conversa", title: "Primeiro a gente escuta,", italic: "depois corta.", copy: "Todo corte começa com uma conversa sobre o seu rosto, a sua rotina e o estilo que você quer." },
-    { num: "03", label: "O corte", title: "Degradê na régua,", italic: "que dura semanas.", copy: "Máquina, tesoura e navalha nas mãos de quem corta há 10 anos." },
-    { num: "04", label: "Família", title: "Os pequenos", italic: "também saem na régua.", copy: "Cadeira-carro, desenho na TV e paciência de sobra. Corte infantil sem choro e sem pressa." },
-  ],
 
   welcome: { kicker: "Bem-vindo à", lines: ["The San", "Barber"] },
 

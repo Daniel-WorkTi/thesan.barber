@@ -21,7 +21,6 @@
   --bg: var(--white);
   --bg-2: #f4f5f3;
   --bg-3: #e9ebe8;
-  --bg-4: #eef0ed;
   --text: var(--black);
   --muted: rgba(11, 11, 10, 0.62);
   --faint: rgba(11, 11, 10, 0.4);
@@ -1452,8 +1451,6 @@ html.is-locked {
 .cut {
   --cut-bg: var(--white); /* mesma cor do fundo da seção: cria a ilusão do recorte */
   --cut-radius: 28px;
-  --notch-width: 70%;
-  --notch-height: 85px;
 
   position: relative;
   /* quase quadrado: corta o teto das fotos verticais e deixa o foco na pessoa */
@@ -1490,99 +1487,8 @@ html.is-locked {
   pointer-events: none;
 }
 
-/* recorte branco no canto inferior esquerdo */
-.cut__info {
-  position: absolute;
-  left: -2px; /* passa 2px para fora da foto: cobre a borda */
-  bottom: -2px;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: calc(var(--notch-width) + 2px);
-  height: calc(var(--notch-height) + 2px);
-  padding: 12px 18px 14px 20px;
-  background: var(--cut-bg);
-  border-top-right-radius: var(--cut-radius);
-}
-
-/* curvas invertidas: um quadrado com gradiente radial — branco no canto de baixo à esquerda,
-   transparente num círculo centrado no canto de cima à direita */
-.cut__info::before,
-.cut__info::after {
-  content: "";
-  position: absolute;
-  width: var(--cut-radius);
-  height: var(--cut-radius);
-  background: radial-gradient(
-    circle at 100% 0,
-    transparent calc(var(--cut-radius) - 0.6px),
-    var(--cut-bg) var(--cut-radius)
-  );
-  pointer-events: none;
-}
-
-.cut__info::before {
-  top: calc(-1 * var(--cut-radius) + 0.5px);
-  left: 2px;
-}
-
-.cut__info::after {
-  bottom: 2px;
-  left: calc(100% - 0.5px);
-}
-
-/* texto acima das curvas */
-.cut__info > * {
-  position: relative;
-  z-index: 1;
-}
-
-.cut__info h3 {
-  font-family: var(--font-display);
-  font-size: clamp(16px, 1.5vw, 21px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  color: var(--black);
-}
-
-.cut__info span {
-  margin-top: 6px;
-  font-family: var(--font-display);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--faint);
-}
-
-/* botão redondo verde */
-.cut__arrow {
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  z-index: 4;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--on-accent);
-  transition:
-    transform 0.3s ease,
-    background 0.2s;
-}
-
-.cut:hover .cut__arrow {
-  transform: rotate(12deg);
-  background: var(--accent-hover);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .cut__image,
-  .cut__arrow {
+  .cut__image {
     transition: none;
   }
 }
@@ -2752,14 +2658,8 @@ html.is-locked {
   }
   .cut {
     --cut-radius: 24px;
-    --notch-width: 68%;
-    --notch-height: 78px;
     aspect-ratio: 1 / 1;
   }
-  .cut__info h3 {
-    font-size: 19px;
-  }
-
   .grid-3 {
     grid-template-columns: 1fr;
   }
@@ -3052,8 +2952,8 @@ html:not(.intro-seen):has(.preloader:not(.is-leaving)) {
   background: var(--accent);
 }
 
-/* recorte no canto inferior direito com os dois cantos invertidos (mesma técnica do
-   .cut__info): quadrados com gradiente radial, transparentes num círculo no canto */
+/* recorte no canto inferior direito com os dois cantos invertidos (técnica de
+   cantos invertidos): quadrados com gradiente radial, transparentes num círculo no canto */
 .cut__notch {
   position: absolute;
   right: -2px;
