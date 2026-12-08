@@ -22,8 +22,6 @@ function Gem({ className }: { className: string }) {
           </span>
         </span>
       </span>
-      <span className="fade__ring" />
-      <span className="fade__ring fade__ring--2" />
     </span>
   );
 }
