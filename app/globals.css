@@ -2103,6 +2103,9 @@ html.is-locked {
 }
 
 .underline {
+  display: inline-block;
+  padding-block: 6px; /* área de toque ≥ 24 px... */
+  margin-block: -6px; /* ...sem mudar o espaçamento da página */
   font-size: 13px;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -2139,10 +2142,12 @@ html.is-locked {
 }
 
 .explore li {
-  padding: 5px 0;
+  padding: 0;
 }
 
 .explore a {
+  display: inline-block;
+  padding-block: 5px; /* o espaço que era do <li> agora é área de toque do link */
   color: var(--muted);
   transition: color 0.2s;
 }
