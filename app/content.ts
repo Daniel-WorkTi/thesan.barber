@@ -163,6 +163,16 @@ const en = {
   // Boas-vindas grandes no fim do vídeo do topo (letras entram uma a uma, estilo The Sims)
   welcome: { kicker: "Welcome to", lines: ["The San", "Barber"] },
 
+  // Secção "FADE." (avatar com o cristal, entre a galeria e o Instagram)
+  fade: {
+    kicker: "The art of barbering — 01",
+    brand: "The San",
+    title: "Fade",
+    tagline: "Precision is everything.",
+    points: ["Natural texture", "Precise fade", "Sharp line-up"],
+    imageAlt: "Young man in profile with a short textured cut and a skin fade on the sides",
+  },
+
   ticker: ["Fades", "Haircuts", "Beard therapy", "Kids' cuts", "Eyebrows", "Highlights & platinum", "Hair systems", "Brazilian vibe"],
 
   intro: {
@@ -436,6 +446,15 @@ const pt: Content = {
   ],
 
   welcome: { kicker: "Bem-vindo à", lines: ["The San", "Barber"] },
+
+  fade: {
+    kicker: "The art of barbering — 01",
+    brand: "The San",
+    title: "Fade",
+    tagline: "Precision is everything.",
+    points: ["Textura natural", "Degradê preciso", "Contorno definido"],
+    imageAlt: "Jovem de perfil com corte curto texturizado e degradê rente nas laterais",
+  },
 
   ticker: ["Degradê", "Cortes", "Barba terapêutica", "Corte infantil", "Sobrancelha", "Luzes e platinado", "Prótese capilar", "Vibe brasileira"],
 

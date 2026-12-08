@@ -6,7 +6,7 @@ import CrystalDivider from "@/components/CrystalDivider";
 import Crystal3D from "@/components/Crystal3D";
 import CtaSign from "@/components/CtaSign";
 import WelcomeHero from "@/components/WelcomeHero";
-import FeatureVideo from "@/components/FeatureVideo";
+import FadeFeature from "@/components/FadeFeature";
 import PauseOffscreen from "@/components/PauseOffscreen";
 import ServicesList from "@/components/ServicesList";
 import Carousel from "@/components/Carousel";
@@ -35,7 +35,7 @@ const HERO_MOBILE_SIZES = "150vw";
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const { ui, nav, hero, welcome, ticker, intro, services, gallery, reviews, instagram, cta, footer } = getContent(lang);
+  const { ui, nav, hero, welcome, fade, ticker, intro, services, gallery, reviews, instagram, cta, footer } = getContent(lang);
   const ig = site.instagram;
 
   // Foto do hero com versões diferentes (art direction): no celular, um recorte vertical
@@ -195,8 +195,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
         </section>
 
-        {/* VÍDEO (só o vídeo, tocando sozinho) */}
-        <FeatureVideo label={hero.imageAlt} />
+        {/* FADE. (avatar com o cristal + os 3 pontos do corte) */}
+        <FadeFeature fade={fade} />
 
         <CrystalDivider />
 

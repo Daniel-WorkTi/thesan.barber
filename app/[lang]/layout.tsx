@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Anton } from "next/font/google";
 import localFont from "next/font/local";
 import Preloader from "@/components/Preloader";
 import { defaultLocale, getContent, hasLocale, htmlLang, locales, ogLocale, site } from "../content";
@@ -21,6 +22,14 @@ const body = localFont({
     { path: "../fonts/satoshi-500.woff2", weight: "500" },
     { path: "../fonts/satoshi-700.woff2", weight: "700" },
   ],
+});
+
+// Letra estreita e bem grossa, só no título gigante "FADE."
+const condensed = Anton({
+  variable: "--font-condensed",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
 });
 
 // Gera /pt e /en como páginas estáticas
@@ -72,7 +81,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   return (
-    <html lang={htmlLang[hasLocale(lang) ? lang : defaultLocale]} className={`${display.variable} ${body.variable}`}
+    <html lang={htmlLang[hasLocale(lang) ? lang : defaultLocale]} className={`${display.variable} ${body.variable} ${condensed.variable}`}
       suppressHydrationWarning // a classe "intro-seen" é adicionada pelo script abaixo, antes do React
     >
       <body>

@@ -553,29 +553,280 @@ em {
   }
 }
 
-/* Vídeo do rapaz com o cristal: só o vídeo, centrado numa secção branca */
-.feature-video {
+/* ---------- Secção "FADE." (avatar com o cristal) ---------- */
+/* Cartão branco com contorno fino e um "recorte" em U no meio do topo, onde o cristal flutua.
+   O recorte é desenhado com 3 peças: o fundo branco que apaga a linha do topo, o "U" (::before)
+   e as duas curvas que ligam a linha do topo ao U (::after, dois degradês circulares). */
+.fade-sec {
+  --fl: #d6d8d5; /* cor da linha do cartão */
+  --fbg: var(--white);
+  --R: 36px; /* curva entre o topo e o recorte */
+  --nw: 190px; /* largura do recorte */
+  --nh: 86px; /* profundidade do recorte */
+  padding: clamp(56px, 7vw, 110px) var(--pad-x) clamp(40px, 5vw, 80px);
+  background: var(--fbg);
+}
+
+.fade {
+  position: relative;
+  max-width: 1600px;
+  height: clamp(540px, 50vw, 820px);
+  margin: 0 auto;
+  border: 1px solid var(--fl);
+  border-radius: 32px;
+}
+
+.fade__notch {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  z-index: 1;
+  width: var(--nw);
+  height: var(--nh);
+  transform: translateX(-50%);
+  background: var(--fbg);
+}
+.fade__notch::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--R) - 1px) 0 0;
+  border: 1px solid var(--fl);
+  border-top: 0;
+  border-radius: 0 0 calc(var(--nw) / 2) calc(var(--nw) / 2) / 0 0 calc(var(--nh) - var(--R)) calc(var(--nh) - var(--R));
+}
+.fade__notch::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--R));
+  right: calc(-1 * var(--R));
+  height: var(--R);
+  background:
+    radial-gradient(circle at 0 100%, var(--fbg) calc(var(--R) - 1px), var(--fl) calc(var(--R) - 1px), var(--fl) var(--R), var(--fbg) calc(var(--R) + 0.5px)) left top / var(--R) var(--R) no-repeat,
+    radial-gradient(circle at 100% 100%, var(--fbg) calc(var(--R) - 1px), var(--fl) calc(var(--R) - 1px), var(--fl) var(--R), var(--fbg) calc(var(--R) + 0.5px)) right top / var(--R) var(--R) no-repeat;
+}
+
+/* cristal com os anéis de luz */
+.fade__gem {
+  position: absolute;
+  z-index: 3;
   display: flex;
-  justify-content: center;
-  padding: clamp(24px, 4vw, 64px) 0;
-  background: #ffffff;
+  flex-direction: column;
+  align-items: center;
+  width: 64px;
+  pointer-events: none;
+}
+.fade__gem img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 18px rgba(124, 220, 30, 0.55));
+  animation: fade-float 3.2s ease-in-out infinite alternate;
+}
+.fade__ring {
+  width: 86%;
+  height: 10px;
+  margin-top: 8px;
+  border: 1.5px solid rgba(124, 220, 30, 0.75);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(124, 220, 30, 0.45);
+  animation: fade-ring 3.2s ease-in-out infinite alternate;
+}
+.fade__ring--2 {
+  width: 58%;
+  height: 7px;
+  margin-top: 4px;
+  opacity: 0.7;
+}
+.fade__gem--notch {
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.fade__gem--head {
+  display: none;
+}
+@keyframes fade-float {
+  from { transform: translateY(-5px); }
+  to { transform: translateY(5px); }
+}
+@keyframes fade-ring {
+  from { transform: scaleX(0.9); opacity: 0.6; }
+  to { transform: scaleX(1.05); opacity: 1; }
 }
 
-.feature-video__video {
-  display: block;
-  width: min(100%, 1280px);
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  background: #ffffff;
+.fade__kicker,
+.fade__brand,
+.fade__tagline {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.fade__kicker {
+  position: absolute;
+  top: 56px;
+  left: 4.5%;
+  z-index: 2;
+}
+.fade__brand {
+  position: absolute;
+  top: 56px;
+  right: 4.5%;
+  z-index: 2;
+  font-weight: 700;
+  letter-spacing: 0.42em;
 }
 
-@media (max-aspect-ratio: 1/1) {
-  .feature-video {
-    padding: 16px 0;
+.fade__left {
+  position: absolute;
+  top: 50%;
+  left: 4.5%;
+  z-index: 2;
+  transform: translateY(-50%);
+}
+.fade__title {
+  display: flex;
+  align-items: flex-end;
+  margin: 0;
+  font-family: var(--font-condensed), var(--font-display);
+  font-weight: 400;
+  font-size: clamp(96px, 11.5vw, 200px);
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+.fade__dot {
+  display: inline-block;
+  width: 0.17em;
+  height: 0.17em;
+  margin: 0 0 0.02em 0.06em;
+  background: var(--accent);
+}
+.fade__tagline {
+  margin-top: clamp(20px, 2.4vw, 36px);
+  letter-spacing: 0.38em;
+}
+
+.fade__list {
+  position: absolute;
+  top: 50%;
+  right: 4.5%;
+  z-index: 2;
+  width: min(26%, 400px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translateY(-50%);
+}
+.fade__list li {
+  padding: clamp(14px, 1.6vw, 24px) 0;
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.55vw, 24px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.fade__list li + li {
+  border-top: 1px solid var(--fl);
+}
+.fade__num {
+  margin-right: 0.35em;
+  color: var(--accent);
+}
+
+/* avatar: encostado embaixo, a camiseta passa por cima da linha do cartão */
+.fade__media {
+  position: absolute;
+  bottom: -1px;
+  left: 53%;
+  z-index: 1;
+  height: 90%;
+  aspect-ratio: 1263 / 1246;
+  transform: translateX(-50%);
+}
+.fade__image {
+  object-fit: contain;
+  object-position: 50% 100%;
+  /* a foto termina reta à direita (no ombro): esse corte some suavemente */
+  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade__gem img,
+  .fade__ring {
+    animation: none;
   }
-  .feature-video__video {
+}
+
+/* Celular e tablet: tudo empilhado — topo, título, pontos e o avatar embaixo
+   com o cristal em cima da cabeça */
+@media (max-width: 1023px) {
+  .fade-sec {
+    padding-inline: 16px;
+  }
+  .fade {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    padding: 28px 22px 0;
+    border-radius: 24px;
+  }
+  .fade__notch,
+  .fade__gem--notch {
+    display: none;
+  }
+  .fade__kicker,
+  .fade__brand,
+  .fade__left,
+  .fade__list,
+  .fade__media {
+    position: static;
+    transform: none;
+  }
+  .fade__kicker {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+  }
+  .fade__brand {
+    order: -1;
+    margin-bottom: 14px;
+    font-size: 11px;
+  }
+  .fade__left {
+    margin-top: 28px;
+  }
+  .fade__title {
+    font-size: clamp(88px, 30vw, 200px);
+  }
+  .fade__tagline {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+  }
+  .fade__list {
     width: 100%;
-    aspect-ratio: 3 / 4;
+    margin-top: 22px;
+  }
+  .fade__list li {
+    font-size: 17px;
+  }
+  .fade__media {
+    position: relative;
+    left: auto;
+    width: calc(100% + 44px);
+    height: auto;
+    margin: 104px -22px -1px; /* espaço para o cristal sobre a cabeça */
+  }
+  .fade__gem--head {
+    display: flex;
+    top: 0;
+    left: 52%;
+    width: 44px;
+    transform: translate(-50%, -78%);
   }
 }
 
