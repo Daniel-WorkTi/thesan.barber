@@ -763,6 +763,7 @@ em {
 @media (max-width: 1023px) {
   .fade-sec {
     padding-inline: 16px;
+    padding-bottom: 92px; /* espaço para o cristal do divisor não encostar no cartão */
   }
   .fade {
     display: flex;
