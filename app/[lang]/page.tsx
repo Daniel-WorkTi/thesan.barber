@@ -8,7 +8,7 @@ import CtaSign from "@/components/CtaSign";
 import ScrollVideoHero from "@/components/ScrollVideoHero";
 import PauseOffscreen from "@/components/PauseOffscreen";
 import ServicesList from "@/components/ServicesList";
-import ServicesCarousel from "@/components/ServicesCarousel";
+import Carousel from "@/components/Carousel";
 import { Arrow, Clipper, Crown, Diamond, GoogleG, ImageIcon, Instagram, ReelIcon, Star, Tiktok, Whatsapp } from "@/components/Icons";
 import { notFound } from "next/navigation";
 import { getContent, hasLocale, site } from "../content";
@@ -156,7 +156,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 {ui.allServices} <Arrow />
               </a>
             </Reveal>
-            <ServicesCarousel photos={services.photos} label={services.photosLabel} />
             <ServicesList items={services.items} booking={ui.booking} cta={ui.bookNow} />
           </div>
         </section>
@@ -173,11 +172,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 {ui.moreOnInstagram} <Arrow />
               </a>
             </Reveal>
-            <div className="cuts">
-              {gallery.items.map((g, i) => (
-                <Reveal as="article" key={g.name} delay={i * 80} className="cut">
+            {/* carrossel: os 4 cards com nome + as fotos de cortes reais (botão leva ao Instagram) */}
+            <Reveal>
+            <Carousel label={services.photosLabel}>
+              {gallery.items.map((g) => (
+                <article key={g.name} className="cut">
                   <div className="cut__media">
-                    <Image src={g.image} alt={g.alt} fill sizes="(max-width: 809px) 100vw, (max-width: 1199px) 50vw, 25vw" className="cut__image" />
+                    <Image src={g.image} alt={g.alt} fill sizes="(max-width: 809px) 80vw, (max-width: 1199px) 44vw, 25vw" className="cut__image" />
                   </div>
                   {/* recorte branco com cantos invertidos (pseudo-elementos no CSS) */}
                   <div className="cut__info">
@@ -193,9 +194,23 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                   >
                     <Arrow size={18} />
                   </a>
-                </Reveal>
+                </article>
               ))}
-            </div>
+              {services.photos.map((p) => (
+                <article key={p.image} className="cut cut--photo">
+                  <div className="cut__media">
+                    <Image src={p.image} alt={p.alt} fill sizes="(max-width: 809px) 80vw, (max-width: 1199px) 44vw, 25vw" className="cut__image" />
+                  </div>
+                  {/* recorte no canto com cantos invertidos (CSS) e botão para o Instagram */}
+                  <span className="cut__notch">
+                    <a href={site.instagramUrl} className="cut__ig" target="_blank" rel="noreferrer" aria-label={instagram.openPost}>
+                      <Instagram size={20} />
+                    </a>
+                  </span>
+                </article>
+              ))}
+            </Carousel>
+            </Reveal>
           </div>
         </section>
 

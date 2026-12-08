@@ -1,19 +1,16 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { Children, useEffect, useRef, useState, type ReactNode } from "react";
 
-type Photo = { image: string; alt: string };
-
-// Carrossel de fotos de cortes reais na seção de preços.
-// Usa a rolagem nativa (arrastar com o dedo, "encaixa" em cada foto) e avança sozinho
-// devagar; para quando a pessoa toca/passa o rato, quando sai da tela ou com
-// "reduzir movimento". As fotos só baixam quando chegam perto da tela.
+// Carrossel da galeria "Nosso trabalho". Usa a rolagem nativa (arrastar com o dedo,
+// "encaixa" em cada card) e avança sozinho devagar; para quando a pessoa toca/passa o
+// rato, quando sai da tela ou com "reduzir movimento". As fotos só baixam perto da tela.
 const AUTO_MS = 3500;
 
-export default function ServicesCarousel({ photos, label }: { photos: Photo[]; label: string }) {
+export default function Carousel({ label, children }: { label: string; children: ReactNode }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  const count = Children.count(children);
 
   // foto em destaque (para os pontinhos) = a mais perto da borda esquerda
   useEffect(() => {
@@ -26,7 +23,7 @@ export default function ServicesCarousel({ photos, label }: { photos: Photo[]; l
         const first = track.children[0] as HTMLElement | undefined;
         if (!first) return;
         const step = first.offsetWidth + parseFloat(getComputedStyle(track).columnGap || "0");
-        setActive(Math.min(photos.length - 1, Math.round(track.scrollLeft / step)));
+        setActive(Math.min(count - 1, Math.round(track.scrollLeft / step)));
       });
     };
     track.addEventListener("scroll", onScroll, { passive: true });
@@ -34,7 +31,7 @@ export default function ServicesCarousel({ photos, label }: { photos: Photo[]; l
       track.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(raf);
     };
-  }, [photos.length]);
+  }, [count]);
 
   // avanço automático
   useEffect(() => {
@@ -87,30 +84,13 @@ export default function ServicesCarousel({ photos, label }: { photos: Photo[]; l
   };
 
   return (
-    <div className="svc-carousel" role="region" aria-roledescription="carrossel" aria-label={label}>
-      <div className="svc-carousel__track" ref={trackRef} tabIndex={0}>
-        {photos.map((p) => (
-          <figure className="svc-carousel__item" key={p.image}>
-            <Image
-              src={p.image}
-              alt={p.alt}
-              width={960}
-              height={1280}
-              sizes="(max-width: 809px) 72vw, (max-width: 1199px) 34vw, 280px"
-              loading="lazy"
-            />
-          </figure>
-        ))}
+    <div className="carousel" role="region" aria-roledescription="carrossel" aria-label={label}>
+      <div className="carousel__track" ref={trackRef} tabIndex={0}>
+        {children}
       </div>
-      <div className="svc-carousel__dots" aria-hidden>
-        {photos.map((p, i) => (
-          <button
-            type="button"
-            tabIndex={-1}
-            key={p.image}
-            className={i === active ? "is-active" : undefined}
-            onClick={() => go(i)}
-          />
+      <div className="carousel__dots" aria-hidden>
+        {Array.from({ length: count }, (_, i) => (
+          <button type="button" tabIndex={-1} key={i} className={i === active ? "is-active" : undefined} onClick={() => go(i)} />
         ))}
       </div>
     </div>

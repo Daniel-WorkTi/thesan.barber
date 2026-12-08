@@ -2821,57 +2821,47 @@ html:not(.intro-seen):has(.preloader:not(.is-leaving)) {
   animation-play-state: paused !important;
 }
 
-/* ———— CARROSSEL DE FOTOS NA SEÇÃO DE PREÇOS ———— */
-/* rolagem nativa com "encaixe" em cada foto; no celular a próxima foto aparece na borda */
-.svc-carousel {
-  margin: 0 0 clamp(32px, 5vw, 56px);
-}
-
-.svc-carousel__track {
+/* ———— CARROSSEL DA GALERIA "NOSSO TRABALHO" ———— */
+/* rolagem nativa com "encaixe" em cada card; no PC mostra 4 de cada vez (como a grade
+   antiga), no celular 1 card centrado com as pontas dos vizinhos à vista */
+.carousel__track {
   display: flex;
-  column-gap: 12px;
+  column-gap: 20px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 2px;
 }
 
-.svc-carousel__track::-webkit-scrollbar {
+.carousel__track::-webkit-scrollbar {
   display: none;
 }
 
-.svc-carousel__track:focus-visible {
+.carousel__track:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
-.svc-carousel__item {
-  flex: 0 0 clamp(220px, 24vw, 280px);
-  margin: 0;
+.carousel__track > .cut {
+  flex: 0 0 calc((100% - 3 * 20px) / 4);
   scroll-snap-align: start;
-  border-radius: 18px;
-  overflow: hidden;
-  background: var(--bg-3);
-  aspect-ratio: 3 / 4;
 }
 
-.svc-carousel__item img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* fotos novas: mostra o rosto (as fotos são em pé) */
+.cut--photo .cut__image {
+  object-position: 50% 35%;
 }
 
-.svc-carousel__dots {
+.carousel__dots {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 6px;
-  margin-top: 16px;
+  margin-top: 22px;
 }
 
-.svc-carousel__dots button {
+.carousel__dots button {
   width: 6px;
   height: 6px;
   padding: 0;
@@ -2882,21 +2872,77 @@ html:not(.intro-seen):has(.preloader:not(.is-leaving)) {
   transition: width 0.3s ease, background-color 0.3s ease;
 }
 
-.svc-carousel__dots button.is-active {
+.carousel__dots button.is-active {
   width: 20px;
   background: var(--accent);
 }
 
+/* recorte no canto inferior direito com os dois cantos invertidos (mesma técnica do
+   .cut__info): quadrados com gradiente radial, transparentes num círculo no canto */
+.cut__notch {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  z-index: 3;
+  padding: 10px 12px 12px 10px;
+  background: var(--cut-bg);
+  border-top-left-radius: var(--cut-radius);
+}
+
+.cut__notch::before,
+.cut__notch::after {
+  content: "";
+  position: absolute;
+  width: var(--cut-radius);
+  height: var(--cut-radius);
+  background: radial-gradient(circle at 0 0, transparent calc(var(--cut-radius) - 0.6px), var(--cut-bg) var(--cut-radius));
+  pointer-events: none;
+}
+
+/* passam 1px para fora da borda do card: cobrem o fio de antisserrilhado no celular */
+.cut__notch::before {
+  top: calc(-1 * var(--cut-radius) + 1px);
+  right: 1px;
+}
+
+.cut__notch::after {
+  bottom: 1px;
+  left: calc(-1 * var(--cut-radius) + 1px);
+}
+
+.cut__ig {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  transition: transform 0.3s ease, background-color 0.2s;
+}
+
+.cut:hover .cut__ig {
+  transform: rotate(-8deg);
+  background: var(--accent-hover);
+}
+
+@media (max-width: 1199px) {
+  .carousel__track > .cut {
+    flex-basis: calc((100% - 20px) / 2.3);
+  }
+}
+
 @media (max-width: 809px) {
-  /* a faixa vai até às bordas da tela; a 1ª foto alinha com o texto */
-  .svc-carousel__track {
+  /* a faixa vai até às bordas da tela */
+  .carousel__track {
+    column-gap: 14px;
     margin-inline: calc(-1 * var(--pad-x));
     padding-inline: var(--pad-x);
     scroll-padding-inline: var(--pad-x);
   }
 
-  .svc-carousel__item {
-    flex-basis: 74vw;
+  .carousel__track > .cut {
+    flex-basis: 80vw;
     scroll-snap-align: center;
   }
 }
