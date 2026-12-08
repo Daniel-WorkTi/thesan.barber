@@ -2820,3 +2820,83 @@ html:not(.intro-seen):has(.preloader:not(.is-leaving)) {
 .is-paused * {
   animation-play-state: paused !important;
 }
+
+/* ———— CARROSSEL DE FOTOS NA SEÇÃO DE PREÇOS ———— */
+/* rolagem nativa com "encaixe" em cada foto; no celular a próxima foto aparece na borda */
+.svc-carousel {
+  margin: 0 0 clamp(32px, 5vw, 56px);
+}
+
+.svc-carousel__track {
+  display: flex;
+  column-gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+
+.svc-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.svc-carousel__track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.svc-carousel__item {
+  flex: 0 0 clamp(220px, 24vw, 280px);
+  margin: 0;
+  scroll-snap-align: start;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--bg-3);
+  aspect-ratio: 3 / 4;
+}
+
+.svc-carousel__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.svc-carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.svc-carousel__dots button {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--line-2);
+  cursor: pointer;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.svc-carousel__dots button.is-active {
+  width: 20px;
+  background: var(--accent);
+}
+
+@media (max-width: 809px) {
+  /* a faixa vai até às bordas da tela; a 1ª foto alinha com o texto */
+  .svc-carousel__track {
+    margin-inline: calc(-1 * var(--pad-x));
+    padding-inline: var(--pad-x);
+    scroll-padding-inline: var(--pad-x);
+  }
+
+  .svc-carousel__item {
+    flex-basis: 74vw;
+    scroll-snap-align: center;
+  }
+}

@@ -8,6 +8,7 @@ import CtaSign from "@/components/CtaSign";
 import ScrollVideoHero from "@/components/ScrollVideoHero";
 import PauseOffscreen from "@/components/PauseOffscreen";
 import ServicesList from "@/components/ServicesList";
+import ServicesCarousel from "@/components/ServicesCarousel";
 import { Arrow, Clipper, Crown, Diamond, GoogleG, ImageIcon, Instagram, ReelIcon, Star, Tiktok, Whatsapp } from "@/components/Icons";
 import { notFound } from "next/navigation";
 import { getContent, hasLocale, site } from "../content";
@@ -155,6 +156,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 {ui.allServices} <Arrow />
               </a>
             </Reveal>
+            <ServicesCarousel photos={services.photos} label={services.photosLabel} />
             <ServicesList items={services.items} booking={ui.booking} cta={ui.bookNow} />
           </div>
         </section>
