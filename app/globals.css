@@ -2219,6 +2219,23 @@ html.is-locked {
   object-position: center top;
 }
 
+/* celular: o mesmo cristal em folha de quadros (ver Crystal3D), girando no ritmo do 3D */
+.crystal3d-sprite {
+  position: absolute;
+  left: -30%;
+  width: 160%;
+  top: 0;
+  aspect-ratio: 224 / 280;
+}
+
+.crystal3d-sprite .crystal__row {
+  animation-duration: 3s;
+}
+
+.crystal3d-sprite .crystal__row img {
+  animation-duration: 1.5s;
+}
+
 /* brilhos de 4 pontas piscando em volta da pedra */
 .sparkle {
   position: absolute;

@@ -98,6 +98,20 @@ export default function Crystal3D({ className }: { className?: string }) {
     };
 
     // Cria a cena só quando o rodapé estiver a ~800px de aparecer (three.js também só baixa aí)
+    // Celular/tablet (toque): o mesmo cristal em animação pré-renderizada (folha de quadros do
+    // próprio 3D). Preparar o 3D na placa de vídeo de um celular trava o scroll por uns
+    // instantes quando o rodapé se aproxima; a folha de quadros não custa nada.
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      host.classList.add("is-sprite");
+      host.innerHTML =
+        '<span class="crystal3d-sprite"><span class="crystal__sprite"><span class="crystal__row">' +
+        '<img src="/images/brand/crystal-spin.webp" alt="" width="4032" height="560" loading="lazy" decoding="async">' +
+        "</span></span></span>";
+      return () => {
+        host.innerHTML = "";
+      };
+    }
+
     const near = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
@@ -132,13 +146,12 @@ export default function Crystal3D({ className }: { className?: string }) {
       host.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
-      // Reflexo de ambiente gerado uma única vez; o gerador e a cena auxiliar são liberados já
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      const room = new RoomEnvironment();
-      const envTex = pmrem.fromScene(room, 0.03).texture;
-      scene.environment = envTex;
-      pmrem.dispose();
-      room.dispose();
+      // O arranque pesado (reflexo de ambiente + preparar os shaders da GPU) é feito em etapas,
+      // nos momentos livres do navegador, para não travar o scroll quando o rodapé se aproxima.
+      let dead = false;
+      let envTex: ThreeNS.Texture | null = null;
+      const idle = (fn: () => void) =>
+        "requestIdleCallback" in window ? window.requestIdleCallback(fn, { timeout: 600 }) : setTimeout(fn, 60);
 
       const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
       camera.position.set(0, 0.35, 8.2);
@@ -212,17 +225,37 @@ export default function Crystal3D({ className }: { className?: string }) {
         raf = 0;
       };
 
-      if (reduced) {
-        crystal.rotation.y = 0.5;
-        renderer.render(scene, camera);
-      }
-
       const io = new IntersectionObserver(([e]) => {
         visible = e.isIntersecting;
         if (visible && !document.hidden) start();
         else stop();
       });
-      io.observe(host);
+
+      // etapa 1: reflexo de ambiente (gerado uma vez; o gerador e a cena auxiliar são liberados já)
+      idle(() => {
+        if (dead) return;
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const room = new RoomEnvironment();
+        envTex = pmrem.fromScene(room, 0.03).texture;
+        scene.environment = envTex;
+        pmrem.dispose();
+        room.dispose();
+        // etapa 2: prepara os shaders sem bloquear (compilação paralela quando o navegador suporta)
+        idle(() => {
+          if (dead) return;
+          renderer
+            .compileAsync(scene, camera)
+            .catch(() => {})
+            .then(() => {
+              if (dead) return;
+              if (reduced) {
+                crystal.rotation.y = 0.5;
+                renderer.render(scene, camera);
+              }
+              io.observe(host); // só agora começa a animar
+            });
+        });
+      });
 
       const onVisibility = () => (document.hidden || !visible ? stop() : start());
       document.addEventListener("visibilitychange", onVisibility);
@@ -244,6 +277,7 @@ export default function Crystal3D({ className }: { className?: string }) {
       canvas.addEventListener("webglcontextrestored", onRestored);
 
       return () => {
+        dead = true;
         stop();
         io.disconnect();
         ro.disconnect();
@@ -256,7 +290,7 @@ export default function Crystal3D({ className }: { className?: string }) {
             (o.material as ThreeNS.Material).dispose();
           }
         });
-        envTex.dispose();
+        envTex?.dispose();
         renderer.dispose();
         renderer.forceContextLoss(); // devolve o contexto ao navegador na hora
         canvas.remove();
