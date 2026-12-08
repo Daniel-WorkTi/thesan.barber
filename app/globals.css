@@ -408,13 +408,31 @@ em {
 
 /* Canvas da sequência de imagens. O enquadramento ("contain" embaixo no PC, "cover" no
    celular) e o esfumado das bordas são feitos no próprio desenho (ScrollVideoHero.tsx). */
-.scroll-hero__video {
+.scroll-hero__video,
+.scroll-hero__poster {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+
+/* o canvas só aparece depois de desenhar o 1º quadro; até lá (ou se falhar) fica o pôster */
+.scroll-hero__video {
+  opacity: 0;
+}
+.scroll-hero__video.is-ready {
+  opacity: 1;
+}
+
+/* pôster com o mesmo enquadramento do canvas: PC "contain" embaixo, celular "cover" */
+.scroll-hero__poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 /* Textos laterais do vídeo (aparecem/somem subindo, controlados pelo scroll) */
@@ -509,7 +527,11 @@ em {
 
 /* Telas em pé (celular): vídeo ocupa a parte de baixo, cortando só as laterais brancas */
 @media (max-aspect-ratio: 1/1) {
-  .scroll-hero__video {
+  .scroll-hero__poster img {
+    object-fit: cover;
+  }
+  .scroll-hero__video,
+  .scroll-hero__poster {
     top: auto;
     height: 66%;
   }
@@ -2658,7 +2680,11 @@ html.is-locked {
 
 /* ---------- Tela de abertura (carregamento) ---------- */
 /* Trava o scroll enquanto a tela de abertura está visível */
-html:has(.preloader:not(.is-leaving)) {
+.intro-seen .preloader {
+  display: none;
+}
+
+html:not(.intro-seen):has(.preloader:not(.is-leaving)) {
   overflow: hidden;
 }
 

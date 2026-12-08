@@ -38,13 +38,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   // Foto do hero com versões diferentes (art direction): no celular, um recorte vertical
   // do lado direito (balcão com o logo) em alta resolução; no desktop, a foto inteira em 2x.
-  // eager: baixa durante o vídeo, para já estar pronta quando a seção aparecer.
+  // lazy: não é essencial na abertura (só aparece depois da animação do topo); o navegador
+  // começa a baixar quando a pessoa se aproxima, bem antes de a seção chegar.
   const {
     props: { srcSet: heroMobile },
   } = getImageProps({ src: hero.imageMobile, alt: "", width: 1440, height: 2258, sizes: HERO_MOBILE_SIZES, quality: 85 });
   const {
     props: { alt: _heroAlt, ...heroImg },
-  } = getImageProps({ src: hero.image, alt: "", width: 3200, height: 1801, sizes: "100vw", quality: 85, loading: "eager" });
+  } = getImageProps({ src: hero.image, alt: "", width: 3200, height: 1801, sizes: "100vw", quality: 85, loading: "lazy" });
   // 2245 → "2.245" (pt) / "2,245" (en)
   const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "pt" ? "." : ",");
 

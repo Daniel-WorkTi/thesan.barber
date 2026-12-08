@@ -8,11 +8,21 @@ import type { Content } from "@/app/content";
 // O "vídeo" do topo é uma sequência de 100 imagens WebP desenhadas num <canvas>
 // (técnica das páginas de produto da Apple): desenhar uma imagem pronta é muito mais leve
 // do que pedir para o navegador pular de um ponto a outro de um vídeo a cada quadro de scroll.
-// - PC: 1280 px de largura, vídeo inteiro (public/hero-frames/desktop)
-// - Celular: recorte central 540×720 em pé (public/hero-frames/mobile)
+// - PC: 1280 px de largura, vídeo inteiro (public/hero-frames/v1/desktop)
+// - Celular: recorte central 540×720 em pé (public/hero-frames/v1/mobile)
 const FRAMES = 100;
-const framePath = (set: "desktop" | "mobile", i: number) =>
-  `/hero-frames/${set}/${String(i + 1).padStart(3, "0")}.webp`;
+type FrameSet = "desktop" | "mobile";
+type Drawable = ImageBitmap | HTMLImageElement;
+const framePath = (set: FrameSet, i: number) =>
+  `/hero-frames/v1/${set}/${String(i + 1).padStart(3, "0")}.webp`;
+
+// Memória: quantos quadros ficam descomprimidos ao mesmo tempo (janela em volta do scroll).
+// Celular: 20 × 540×720×4 bytes ≈ 31 MB. PC: 16 × 1280×720×4 bytes ≈ 59 MB.
+// (A pasta "v1" muda quando os quadros mudarem: permite cache longo no navegador/CDN.)
+const CACHE = { mobile: 20, desktop: 16 };
+// Resolução máxima do canvas (os quadros têm 540/1280 px; mais do que isso só gasta)
+const DPR_MAX = { mobile: 1.5, desktop: 1 };
+const FETCH_CONCURRENCY = 4;
 
 // Linha do tempo do scroll (0 a 1):
 // 0 → VIDEO_END: sequência; FADE_START → VIDEO_END: fade para branco;
@@ -67,78 +77,193 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const portrait = window.matchMedia("(max-aspect-ratio: 1/1)").matches;
-    const set = portrait ? "mobile" : "desktop";
-    const images: (HTMLImageElement | null)[] = new Array(FRAMES).fill(null);
+    // ---------- Motor da sequência ----------
+    // 1. Baixa os arquivos (comprimidos, ~10 KB cada) começando pelos quadros mais perto da
+    //    posição atual do scroll, 4 de cada vez. Os arquivos ficam guardados (100 × ~10 KB).
+    // 2. Só DESCOMPRIME (imagem pronta para desenhar, ~1,5–3,5 MB cada) uma janela de quadros
+    //    em volta da posição atual; os que se afastam são liberados da memória.
+    // 3. Desenha só quando o quadro muda. Enquanto nenhum quadro está pronto, o pôster
+    //    (1º quadro, em <img>) fica visível por baixo: a tela nunca fica vazia.
+    const mq = window.matchMedia("(max-aspect-ratio: 1/1)");
+    let portrait = mq.matches;
+    let set: FrameSet = portrait ? "mobile" : "desktop";
+    let abort = new AbortController();
+    let blobs: (Blob | null)[] = [];
+    let failed = new Set<number>();
+    let fetching = new Set<number>();
+    let decoding = new Set<number>();
+    const bitmaps = new Map<number, Drawable>();
     let cancelled = false;
     let current = 0; // quadro pedido pelo scroll
-    let drawn = -1; // quadro desenhado no canvas
-    let dirty = true;
+    let direction = 1; // sentido do scroll (prioriza os quadros "à frente")
+    let drawn = -1;
+    let dirty = true; // algo mudou (scroll, quadro novo pronto, tamanho)
+    let resized = true; // o canvas mudou de tamanho: redesenha mesmo se o quadro for igual
+    let ready = false;
 
-    // ---------- Carregamento: 1º quadro antes, depois o resto em paralelo (6 por vez) ----------
-    let loaded = 0;
-    const load = (i: number) =>
-      new Promise<void>((resolve) => {
-        const img = new Image();
-        img.decoding = "async";
-        img.src = framePath(set, i);
-        const done = () => {
-          if (cancelled) return resolve();
-          images[i] = img;
-          loaded++;
-          report(loaded / FRAMES);
-          dirty = true;
-          resolve();
-        };
-        img
-          .decode()
-          .then(done)
+    const cacheSize = () => (portrait ? CACHE.mobile : CACHE.desktop);
+    // distância "ponderada": quadros à frente no sentido do scroll vêm antes dos de trás
+    const distance = (i: number) => {
+      const d = i - current;
+      return d * direction >= 0 ? Math.abs(d) : Math.abs(d) * 1.6;
+    };
+    const byDistance = (list: number[]) => list.sort((a, b) => distance(a) - distance(b));
+
+    // Progresso real para a tela de abertura: arquivos de quadros já baixados (ou que
+    // falharam — não travam a entrada) + o 1º quadro já descomprimido e desenhado.
+    // A descompressão dos demais acontece sob demanda, em volta da posição do scroll.
+    const reportReady = () => {
+      let n = 0;
+      for (let i = 0; i < FRAMES; i++) if (blobs[i] || failed.has(i)) n++;
+      report(Math.min(1, (n + (ready ? 1 : 0)) / (FRAMES + 1)));
+    };
+
+    const pumpFetch = () => {
+      if (cancelled) return;
+      const todo: number[] = [];
+      for (let i = 0; i < FRAMES; i++) if (!blobs[i] && !failed.has(i) && !fetching.has(i)) todo.push(i);
+      for (const i of byDistance(todo).slice(0, FETCH_CONCURRENCY - fetching.size)) {
+        fetching.add(i);
+        const mySet = set;
+        const signal = abort.signal;
+        fetch(framePath(set, i), { signal })
+          .then((r) => {
+            if (!r.ok) throw new Error(String(r.status));
+            return r.blob();
+          })
+          .then((b) => {
+            if (mySet !== set) return;
+            blobs[i] = b;
+          })
           .catch(() => {
-            // imagem com erro: conta como carregada para não travar a abertura
-            loaded++;
-            report(loaded / FRAMES);
-            resolve();
+            if (mySet === set && !signal.aborted) failed.add(i); // não trava: segue sem esse quadro
+            if (i === 0 && mySet === set && !signal.aborted) ready = true; // sem 1º quadro: fica o pôster
+          })
+          .finally(() => {
+            if (mySet !== set) return;
+            fetching.delete(i);
+            reportReady();
+            pumpDecode();
+            pumpFetch();
           });
-      });
+      }
+    };
 
-    report(0);
-    load(0).then(() => {
-      let next = 1;
-      const worker = async () => {
-        while (!cancelled && next < FRAMES) await load(next++);
-      };
-      for (let k = 0; k < 6; k++) worker();
-    });
+    const decode = (b: Blob): Promise<Drawable> =>
+      typeof createImageBitmap === "function"
+        ? createImageBitmap(b)
+        : new Promise((res, rej) => {
+            // navegadores antigos: <img> a partir do arquivo em memória
+            const url = URL.createObjectURL(b);
+            const img = new Image();
+            img.onload = () => {
+              URL.revokeObjectURL(url);
+              res(img);
+            };
+            img.onerror = rej;
+            img.src = url;
+          });
+
+    const release = (d: Drawable) => {
+      if ("close" in d) d.close();
+    };
+
+    // mantém na memória só os quadros mais próximos da posição atual
+    const evict = () => {
+      const max = cacheSize();
+      if (bitmaps.size <= max) return;
+      const far = [...bitmaps.keys()].sort((a, b) => distance(b) - distance(a));
+      for (const i of far.slice(0, bitmaps.size - max)) {
+        if (i === drawn) continue; // o que está na tela fica
+        release(bitmaps.get(i)!);
+        bitmaps.delete(i);
+      }
+    };
+
+    const pumpDecode = () => {
+      if (cancelled) return;
+      const half = Math.floor(cacheSize() / 2);
+      const todo: number[] = [];
+      for (let i = Math.max(0, current - half); i <= Math.min(FRAMES - 1, current + half); i++)
+        if (blobs[i] && !bitmaps.has(i) && !decoding.has(i)) todo.push(i);
+      for (const i of byDistance(todo).slice(0, 2 - decoding.size)) {
+        decoding.add(i);
+        const mySet = set;
+        decode(blobs[i]!)
+          .then((d) => {
+            if (cancelled || mySet !== set) return release(d);
+            bitmaps.set(i, d);
+            dirty = true;
+            evict();
+          })
+          .catch(() => {})
+          .finally(() => {
+            if (mySet !== set) return;
+            decoding.delete(i);
+            pumpDecode();
+          });
+      }
+    };
+
+    const setCurrent = (f: number) => {
+      if (f === current) return;
+      direction = f > current ? 1 : -1;
+      current = f;
+      dirty = true;
+      pumpDecode();
+      pumpFetch();
+    };
+
+    // começa (ou recomeça, ao girar o celular) com o conjunto certo de quadros
+    const start = () => {
+      abort.abort();
+      abort = new AbortController();
+      bitmaps.forEach(release);
+      bitmaps.clear();
+      blobs = new Array(FRAMES).fill(null);
+      failed = new Set();
+      fetching = new Set();
+      decoding = new Set();
+      drawn = -1;
+      dirty = true;
+      reportReady();
+      pumpFetch();
+    };
 
     // ---------- Desenho ----------
-    // Usa o quadro carregado mais próximo do pedido (caso o scroll chegue antes do arquivo)
+    // Usa o quadro pronto mais próximo do pedido (se o scroll chegar antes do arquivo)
     const nearest = (i: number) => {
       for (let d = 0; d < FRAMES; d++) {
-        if (images[i - d]) return i - d;
-        if (images[i + d]) return i + d;
+        if (bitmaps.has(i - d)) return i - d;
+        if (bitmaps.has(i + d)) return i + d;
       }
       return -1;
     };
 
     const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, portrait ? 2 : 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, portrait ? DPR_MAX.mobile : DPR_MAX.desktop);
       const w = Math.round(canvas.clientWidth * dpr);
       const h = Math.round(canvas.clientHeight * dpr);
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
       }
+      resized = true;
       dirty = true;
     };
 
     const draw = () => {
+      if (!dirty) return;
+      dirty = false;
       const idx = nearest(current);
-      if (idx < 0 || (!dirty && idx === drawn)) return;
-      const img = images[idx]!;
+      if (idx < 0) return; // nada pronto ainda: o pôster continua visível
+      if (idx === drawn && !resized) return;
+      resized = false;
+      const img = bitmaps.get(idx)!;
       const W = canvas.width;
       const H = canvas.height;
-      const iw = img.naturalWidth;
-      const ih = img.naturalHeight;
+      const iw = img.width;
+      const ih = img.height;
       // PC: "contain" ancorado embaixo (a camiseta encosta na borda). Celular: "cover".
       const scale = portrait ? Math.max(W / iw, H / ih) : Math.min(W / iw, H / ih);
       const dw = iw * scale;
@@ -149,8 +274,7 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
       c.fillRect(0, 0, W, H);
       c.drawImage(img, dx, dy, dw, dh);
 
-      // No PC: esfuma as laterais e o topo para o branco (antes era uma máscara CSS,
-      // que custava recalcular a cada quadro). O fundo do vídeo já é branco.
+      // No PC: esfuma as laterais e o topo para o branco. O fundo do vídeo já é branco.
       if (!portrait) {
         const fx = dw * 0.03;
         const left = c.createLinearGradient(dx, 0, dx + fx, 0);
@@ -171,13 +295,44 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
         c.fillRect(0, dy, W, fy);
       }
       drawn = idx;
-      dirty = false;
+      if (!ready) {
+        ready = true;
+        canvas.classList.add("is-ready"); // o canvas cobre o pôster
+        reportReady();
+      }
     };
 
+    // girar o celular: troca de conjunto de quadros (só nesse momento baixa o outro)
+    const onOrientation = () => {
+      portrait = mq.matches;
+      const next: FrameSet = portrait ? "mobile" : "desktop";
+      size();
+      if (next !== set) {
+        set = next;
+        start();
+      }
+    };
+    mq.addEventListener("change", onOrientation);
+
     size();
+    start();
     const ro = new ResizeObserver(size);
     ro.observe(canvas);
-    gsap.ticker.add(draw);
+
+    // só desenha enquanto o topo está na tela (o gsap.ticker já usa requestAnimationFrame
+    // e o navegador pausa sozinho quando a aba fica em segundo plano)
+    let ticking = false;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !ticking) {
+        gsap.ticker.add(draw);
+        ticking = true;
+        resized = dirty = true;
+      } else if (!e.isIntersecting && ticking) {
+        gsap.ticker.remove(draw);
+        ticking = false;
+      }
+    });
+    io.observe(section);
 
     const ctx = gsap.context(() => {
       const state = { f: 0 };
@@ -196,13 +351,7 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
         {
           f: FRAMES - 1,
           duration: VIDEO_END,
-          onUpdate: () => {
-            const f = Math.round(state.f);
-            if (f !== current) {
-              current = f;
-              dirty = true;
-            }
-          },
+          onUpdate: () => setCurrent(Math.round(state.f)),
         },
         0,
       )
@@ -247,8 +396,13 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
 
     return () => {
       cancelled = true;
+      abort.abort();
       ro.disconnect();
+      io.disconnect();
+      mq.removeEventListener("change", onOrientation);
       gsap.ticker.remove(draw);
+      bitmaps.forEach(release);
+      bitmaps.clear();
       ctx.revert();
     };
   }, []);
@@ -256,6 +410,12 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
   return (
     <section ref={sectionRef} className="scroll-hero">
       <div className="scroll-hero__sticky">
+        {/* Pôster: 1º quadro, visível na hora (e se algo falhar). Só baixa a versão da tela. */}
+        <picture className="scroll-hero__poster" aria-hidden>
+          <source media="(max-aspect-ratio: 1/1)" srcSet={framePath("mobile", 0)} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={framePath("desktop", 0)} alt="" fetchPriority="high" decoding="async" />
+        </picture>
         <canvas ref={canvasRef} className="scroll-hero__video" aria-hidden />
 
         {story.map((s, i) => (

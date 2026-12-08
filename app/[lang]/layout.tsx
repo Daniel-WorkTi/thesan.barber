@@ -80,8 +80,17 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   return (
-    <html lang={htmlLang[hasLocale(lang) ? lang : defaultLocale]} className={`${display.variable} ${body.variable} ${script.variable}`}>
+    <html lang={htmlLang[hasLocale(lang) ? lang : defaultLocale]} className={`${display.variable} ${body.variable} ${script.variable}`}
+      suppressHydrationWarning // a classe "intro-seen" é adicionada pelo script abaixo, antes do React
+    >
       <body>
+        {/* Já viu a abertura nesta sessão (troca de idioma, voltar à página)? Esconde a tela
+            de abertura antes da 1ª pintura: os arquivos já estão no cache do navegador. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(sessionStorage.getItem('tsb-intro'))document.documentElement.classList.add('intro-seen')}catch(e){}",
+          }}
+        />
         <Preloader label={lang === "en" ? "Loading the site" : "A carregar o site"} />
         {children}
       </body>

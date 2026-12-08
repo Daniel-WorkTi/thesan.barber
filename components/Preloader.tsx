@@ -2,11 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Tela de abertura: fica na frente até carregar tudo o que aparece no início
-// (os 100 quadros do vídeo do topo, as fontes e as imagens da página) e então revela o site.
-// Peso de cada parte no número mostrado: quadros 80%, página 15%, fontes 5%.
+// Tela de abertura: prepara a experiência antes de mostrar o site. Espera os recursos
+// essenciais — os 100 arquivos da animação do topo (+ o 1º quadro pronto na tela), as
+// fontes e a primeira tela — e mostra o progresso REAL deles. O que não é essencial
+// (foto do topo, galeria, Instagram, cristal 3D do rodapé) carrega depois, sob demanda.
+// Peso no número mostrado: animação 85%, página 10%, fontes 5%.
+// Nunca fica presa: um arquivo que falha conta como resolvido, cada parte tem um limite
+// de tempo e, no pior caso, o site abre em MAX_MS (o pôster da animação já está na tela).
 const MIN_MS = 700; // não "pisca" quando tudo já está em cache
-const MAX_MS = 12000; // conexão muito lenta: abre o site mesmo assim
+const PAGE_MAX_MS = 4000; // não depende só do evento "load" (pode demorar por um recurso lento)
+const MAX_MS = 12000; // rede muito lenta: entra no site mesmo assim
 
 export default function Preloader({ label }: { label: string }) {
   const [progress, setProgress] = useState(0);
@@ -15,6 +20,11 @@ export default function Preloader({ label }: { label: string }) {
 
   useEffect(() => {
     startRef.current = performance.now();
+    // abertura já vista nesta sessão: não repete (ver script no layout)
+    if (document.documentElement.classList.contains("intro-seen")) {
+      setState("gone");
+      return;
+    }
     let hero = document.querySelector(".scroll-hero") ? (window.__heroProgress ?? 0) : 1;
     let page = document.readyState === "complete" ? 1 : 0;
     let fonts = 0;
@@ -25,6 +35,9 @@ export default function Preloader({ label }: { label: string }) {
       if (finished) return;
       finished = true;
       setProgress(1);
+      try {
+        sessionStorage.setItem("tsb-intro", "1");
+      } catch {}
       const wait = Math.max(0, MIN_MS - (performance.now() - startRef.current));
       leaveTimer = window.setTimeout(() => {
         setState("leaving");
@@ -33,7 +46,7 @@ export default function Preloader({ label }: { label: string }) {
     };
 
     const update = () => {
-      const p = hero * 0.8 + page * 0.15 + fonts * 0.05;
+      const p = hero * 0.85 + page * 0.1 + fonts * 0.05;
       setProgress((prev) => Math.max(prev, p));
       if (hero >= 1 && page && fonts) finish();
     };
@@ -52,12 +65,14 @@ export default function Preloader({ label }: { label: string }) {
       fonts = 1;
       update();
     });
+    const pageTimer = window.setTimeout(onLoad, PAGE_MAX_MS);
     const maxTimer = window.setTimeout(finish, MAX_MS);
     update();
 
     return () => {
       window.removeEventListener("hero:progress", onHero);
       window.removeEventListener("load", onLoad);
+      window.clearTimeout(pageTimer);
       window.clearTimeout(maxTimer);
       window.clearTimeout(leaveTimer);
     };
