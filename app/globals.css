@@ -389,7 +389,8 @@ em {
 }
 
 /* ---------- Hero ---------- */
-/* Vídeo do topo: toca sozinho, sem som, em repetição, centrado numa tela branca. */
+/* Vídeo do topo: toca sozinho, sem som, em repetição, centrado numa tela branca.
+   Nas laterais brancas: "WELCOME / THE SAN BARBER" grande em preto + diamantes verdes. */
 .hero-video {
   position: relative;
   height: 100vh;
@@ -399,12 +400,15 @@ em {
   overflow: hidden;
 }
 
+.hero-video__stage {
+  position: absolute;
+  inset: 76px 0 0; /* abaixo do menu do topo */
+}
+
 .hero-video__poster,
 .hero-video__video {
   position: absolute;
-  inset: 76px 0 0; /* abaixo do menu do topo */
-  width: 100%;
-  height: 100%;
+  inset: 0;
 }
 
 .hero-video__poster img,
@@ -424,12 +428,124 @@ em {
   opacity: 1;
 }
 
-/* Celular: vídeo em pé (3:4) ocupa a largura toda e fica no meio da tela */
+/* texto: à esquerda "WELCOME", à direita "THE SAN / BARBER" */
+.hero-video__welcome {
+  position: absolute;
+  inset: 76px 0 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3.5vw;
+  margin: 0;
+  pointer-events: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(40px, 5.4vw, 124px);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #0b0b0a;
+}
+
+.hero-video__side {
+  display: flex;
+  flex-direction: column;
+  animation: hv-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero-video__side--left {
+  animation-name: hv-in-left;
+}
+.hero-video__side--right {
+  align-items: flex-end;
+  text-align: right;
+  animation-delay: 0.15s;
+}
+
+@keyframes hv-in-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hv-in {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* diamantes */
+.hero-video__gems {
+  position: absolute;
+  inset: 76px 0 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-video__gem {
+  position: absolute;
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgba(40, 120, 30, 0.22));
+  animation: hv-float 4.2s ease-in-out infinite alternate;
+}
+.hero-video__gem--1 { left: 9%; top: 22%; width: clamp(26px, 3vw, 56px); }
+.hero-video__gem--2 { left: 27%; top: 64%; width: clamp(20px, 2.2vw, 40px); animation-delay: -1.4s; }
+.hero-video__gem--3 { left: 13%; top: 74%; width: clamp(32px, 3.8vw, 70px); animation-delay: -2.6s; }
+.hero-video__gem--4 { right: 11%; top: 20%; width: clamp(32px, 3.8vw, 70px); animation-delay: -0.7s; }
+.hero-video__gem--5 { right: 30%; top: 30%; width: clamp(18px, 1.8vw, 34px); animation-delay: -2s; }
+.hero-video__gem--6 { right: 8%; top: 72%; width: clamp(24px, 2.6vw, 48px); animation-delay: -3.1s; }
+
+@keyframes hv-float {
+  from { transform: translateY(-10px) rotate(-6deg); }
+  to { transform: translateY(10px) rotate(6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-video__side,
+  .hero-video__gem {
+    animation: none;
+  }
+}
+
+/* Celular: vídeo em pé (3:4) na largura toda; as boas-vindas ficam logo abaixo */
 @media (max-aspect-ratio: 1/1) {
   .hero-video {
-    height: calc(100vw * 4 / 3 + 76px);
+    height: auto;
     min-height: 0;
+    padding-top: 76px;
   }
+
+  .hero-video__stage {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .hero-video__welcome {
+    position: relative;
+    inset: auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.08em;
+    padding: 64px var(--pad-x) 64px;
+    font-size: 15.5vw;
+    text-align: center;
+  }
+
+  .hero-video__side--right {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* diamantes em volta do texto */
+  .hero-video__gems {
+    inset: auto 0 0;
+    height: calc(15.5vw * 2.9 + 128px); /* mesma altura do bloco de texto */
+  }
+  /* em cima e embaixo do texto (no espaço livre), e ao lado da linha mais curta */
+  .hero-video__gem--1 { left: 8%; top: 12px; width: 24px; }
+  .hero-video__gem--4 { right: 9%; top: 6px; width: 30px; }
+  .hero-video__gem--2 { left: 2.5%; top: 47%; width: 20px; }
+  .hero-video__gem--5 { right: 2.5%; top: 44%; width: 22px; }
+  .hero-video__gem--3 { left: 14%; top: auto; bottom: 8px; width: 28px; }
+  .hero-video__gem--6 { right: 16%; top: auto; bottom: 14px; width: 22px; }
 }
 
 /* Hero com a foto da barbearia ao fundo, sem degradê branco no topo (corte limpo).
