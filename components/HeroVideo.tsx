@@ -31,8 +31,15 @@ function report(p: number) {
 }
 
 const VERT = `attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}`;
-// branco (claro e sem cor) -> transparente; nas bordas, tira o "véu" branco da cor
-const FRAG = `precision mediump float;uniform sampler2D t;varying vec2 uv;void main(){vec3 c=texture2D(t,uv).rgb;float mn=min(min(c.r,c.g),c.b);float mx=max(max(c.r,c.g),c.b);float w=smoothstep(.86,.975,mn)*(1.-smoothstep(.05,.12,mx-mn));float a=1.-w;vec3 f=a>.02?clamp((c-(1.-a))/a,0.,1.):vec3(0.);gl_FragColor=vec4(f*a,a);}`;
+// 1) branco (claro e sem cor) -> transparente
+// 2) a borda do recorte é "apertada" ~2 pixels para dentro e suavizada: tira o contorno
+//    cinza-claro (mistura de cabelo/pele com o fundo branco) que aparecia sobre o texto preto
+// 3) nos pixels da borda que sobram, tira o "véu" branco da cor
+const FRAG = `precision mediump float;uniform sampler2D t;uniform vec2 px;varying vec2 uv;
+float al(vec2 p){vec3 c=texture2D(t,p).rgb;float mn=min(min(c.r,c.g),c.b);float mx=max(max(c.r,c.g),c.b);return 1.-smoothstep(.84,.97,mn)*(1.-smoothstep(.05,.12,mx-mn));}
+void main(){vec3 c=texture2D(t,uv).rgb;float a0=al(uv);vec2 d=px*2.;
+float s=a0+al(uv+vec2(d.x,0.))+al(uv-vec2(d.x,0.))+al(uv+vec2(0.,d.y))+al(uv-vec2(0.,d.y))+al(uv+d)+al(uv-d)+al(uv+vec2(d.x,-d.y))+al(uv+vec2(-d.x,d.y));
+float a=a0*smoothstep(.62,1.,s/9.);vec3 f=clamp((c-(1.-max(a,.02)))/max(a,.02),0.,1.);gl_FragColor=vec4(f*a,a);}`;
 
 function setupGL(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false });
@@ -94,13 +101,30 @@ export default function HeroVideo({ label }: { label: string }) {
     let raf = 0;
     let vfc = 0;
     let running = false;
+    // o canvas é desenhado no tamanho real da tela (não no do vídeo): borda do recorte lisa
+    const fitCanvas = () => {
+      const vw = v.videoWidth;
+      const vh = v.videoHeight;
+      if (!gl || !vw) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5); // limite: poupa a placa de vídeo
+      const scale = Math.min(canvas.clientWidth / vw, canvas.clientHeight / vh) * dpr;
+      const w = Math.max(1, Math.round(vw * scale));
+      const h = Math.max(1, Math.round(vh * scale));
+      if (canvas.width === w && canvas.height === h) return;
+      canvas.width = w;
+      canvas.height = h;
+      gl.viewport(0, 0, w, h);
+      // raio do "aperto" da borda medido em pixels do vídeo
+      gl.uniform2f(gl.getUniformLocation(gl.getParameter(gl.CURRENT_PROGRAM), "px"), 1 / vw, 1 / vh);
+    };
+    const ro = new ResizeObserver(() => {
+      fitCanvas();
+      draw();
+    });
+    ro.observe(canvas);
     const draw = () => {
       if (!gl || v.readyState < 2) return;
-      if (canvas.width !== v.videoWidth) {
-        canvas.width = v.videoWidth;
-        canvas.height = v.videoHeight;
-        gl.viewport(0, 0, canvas.width, canvas.height);
-      }
+      fitCanvas();
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     };
@@ -148,6 +172,7 @@ export default function HeroVideo({ label }: { label: string }) {
     tryPlay();
     return () => {
       stopLoop();
+      ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
       v.removeEventListener("playing", startLoop);
