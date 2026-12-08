@@ -2205,6 +2205,15 @@ html.is-locked {
   height: 100% !important;
 }
 
+/* sem WebGL: o mesmo cristal em imagem, no mesmo lugar */
+.crystal3d-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+}
+
 /* brilhos de 4 pontas piscando em volta da pedra */
 .sparkle {
   position: absolute;

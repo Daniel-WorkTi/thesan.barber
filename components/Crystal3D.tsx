@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import type * as ThreeNS from "three";
 
 type Three = typeof ThreeNS;
+type RoomEnvCtor = typeof import("three/addons/environments/RoomEnvironment.js").RoomEnvironment;
 
 // Cristal 3D de verdade (WebGL) do rodapé: bipirâmide facetada com reflexos de ambiente,
 // núcleo verde luminoso e arestas finas. Gira, flutua e pausa fora da tela.
@@ -65,14 +66,46 @@ export default function Crystal3D({ className }: { className?: string }) {
     let cleanup: (() => void) | undefined;
     let disposed = false;
 
-    // Cria a cena só quando o rodapé estiver a ~800px de aparecer
+    // Sem WebGL (navegador antigo, modo de economia, contexto perdido): mostra o cristal em imagem
+    const fallback = () => {
+      if (host.querySelector(".crystal3d-fallback")) return;
+      const img = document.createElement("img");
+      img.src = "/images/brand/crystal.webp";
+      img.alt = "";
+      img.className = "crystal3d-fallback";
+      host.appendChild(img);
+    };
+    const hasWebGL = () => {
+      try {
+        const c = document.createElement("canvas");
+        return !!(c.getContext("webgl2") || c.getContext("webgl"));
+      } catch {
+        return false;
+      }
+    };
+
+    let mod: [Three, RoomEnvCtor] | null = null;
+    const boot = () => {
+      if (disposed || !mod) return;
+      try {
+        cleanup = mount(mod[0], mod[1]);
+      } catch {
+        fallback();
+      }
+    };
+
+    // Cria a cena só quando o rodapé estiver a ~800px de aparecer (three.js também só baixa aí)
     const near = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
         near.disconnect();
-        Promise.all([import("three"), import("three/addons/environments/RoomEnvironment.js")]).then(([THREE, { RoomEnvironment }]) => {
-          if (!disposed) cleanup = mount(THREE, RoomEnvironment);
-        });
+        if (!hasWebGL()) return fallback();
+        Promise.all([import("three"), import("three/addons/environments/RoomEnvironment.js")])
+          .then(([THREE, { RoomEnvironment }]) => {
+            mod = [THREE, RoomEnvironment];
+            boot();
+          })
+          .catch(fallback);
       },
       { rootMargin: "800px 0px" },
     );
@@ -84,22 +117,25 @@ export default function Crystal3D({ className }: { className?: string }) {
       cleanup?.();
     };
 
-    function mount(
-      THREE: Three,
-      RoomEnvironment: typeof import("three/addons/environments/RoomEnvironment.js").RoomEnvironment,
-    ) {
+    function mount(THREE: Three, RoomEnvironment: RoomEnvCtor) {
       const host = hostRef.current!;
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      // celular: resolução 1× (tela pequena, economiza GPU); PC: até 1,5×
+      const coarse = window.matchMedia("(pointer: coarse)").matches;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, coarse ? 1 : 1.5));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.NeutralToneMapping; // mantém o verde saturado
       renderer.toneMappingExposure = 1;
       host.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
+      // Reflexo de ambiente gerado uma única vez; o gerador e a cena auxiliar são liberados já
       const pmrem = new THREE.PMREMGenerator(renderer);
-      const envTex = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+      const room = new RoomEnvironment();
+      const envTex = pmrem.fromScene(room, 0.03).texture;
       scene.environment = envTex;
+      pmrem.dispose();
+      room.dispose();
 
       const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
       camera.position.set(0, 0.35, 8.2);
@@ -188,11 +224,29 @@ export default function Crystal3D({ className }: { className?: string }) {
       const onVisibility = () => (document.hidden || !visible ? stop() : start());
       document.addEventListener("visibilitychange", onVisibility);
 
+      // Contexto WebGL perdido (GPU reiniciada, muitas abas): para e mostra a imagem; se o
+      // navegador devolver o contexto, recria a cena do zero.
+      const canvas = renderer.domElement;
+      const onLost = (e: Event) => {
+        e.preventDefault();
+        stop();
+        fallback();
+      };
+      const onRestored = () => {
+        host.querySelector(".crystal3d-fallback")?.remove();
+        cleanup?.();
+        boot();
+      };
+      canvas.addEventListener("webglcontextlost", onLost);
+      canvas.addEventListener("webglcontextrestored", onRestored);
+
       return () => {
         stop();
         io.disconnect();
         ro.disconnect();
         document.removeEventListener("visibilitychange", onVisibility);
+        canvas.removeEventListener("webglcontextlost", onLost);
+        canvas.removeEventListener("webglcontextrestored", onRestored);
         scene.traverse((o) => {
           if (o instanceof THREE.Mesh || o instanceof THREE.LineSegments) {
             o.geometry.dispose();
@@ -200,9 +254,9 @@ export default function Crystal3D({ className }: { className?: string }) {
           }
         });
         envTex.dispose();
-        pmrem.dispose();
         renderer.dispose();
-        renderer.domElement.remove();
+        renderer.forceContextLoss(); // devolve o contexto ao navegador na hora
+        canvas.remove();
       };
     }
   }, []);
