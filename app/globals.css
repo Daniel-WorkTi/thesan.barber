@@ -616,11 +616,10 @@ em {
   width: 64px;
   pointer-events: none;
 }
-.fade__gem img {
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 0 18px rgba(124, 220, 30, 0.55));
-  animation: fade-float 3.2s ease-in-out infinite alternate;
+.fade__crystal {
+  transform: scale(1.2);
+  transform-origin: 50% 100%;
+  margin-top: 19px; /* compensa a escala para cima */
 }
 .fade__ring {
   width: 86%;
@@ -644,10 +643,6 @@ em {
 }
 .fade__gem--head {
   display: none;
-}
-@keyframes fade-float {
-  from { transform: translateY(-5px); }
-  to { transform: translateY(5px); }
 }
 @keyframes fade-ring {
   from { transform: scaleX(0.9); opacity: 0.6; }
@@ -757,7 +752,6 @@ em {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fade__gem img,
   .fade__ring {
     animation: none;
   }
@@ -825,8 +819,11 @@ em {
     display: flex;
     top: 0;
     left: 52%;
-    width: 44px;
-    transform: translate(-50%, -78%);
+    transform: translate(-50%, -82%);
+  }
+  .fade__gem--head .fade__crystal {
+    transform: scale(0.9);
+    margin-top: 0;
   }
 }
 

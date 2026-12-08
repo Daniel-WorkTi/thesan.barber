@@ -2,15 +2,25 @@ import Image from "next/image";
 import type { Content } from "@/app/content";
 
 // Secção "FADE.": cartão branco com contorno fino, um "recorte" em cima com o cristal verde
-// a flutuar sobre a cabeça do avatar, o título gigante à esquerda e os 3 pontos do corte à
+// (o mesmo cristal girando do resto do site) a flutuar sobre a cabeça do avatar, o título gigante à esquerda e os 3 pontos do corte à
 // direita. No celular fica tudo empilhado e o cristal vai para cima da cabeça.
 // Só HTML + CSS (sem JavaScript).
 
 function Gem({ className }: { className: string }) {
   return (
     <span className={`fade__gem ${className}`} aria-hidden="true">
-      {/* eslint-disable-next-line @next/next/no-img-element -- imagem pequena, já otimizada */}
-      <img src="/images/brand/crystal.webp" alt="" width={254} height={480} loading="lazy" />
+      {/* o mesmo cristal girando dos divisores e do rodapé (folha de quadros pré-renderizada) */}
+      <span className="crystal fade__crystal">
+        <span className="crystal__glow" />
+        <span className="crystal__float">
+          <span className="crystal__sprite">
+            <span className="crystal__row">
+              {/* eslint-disable-next-line @next/next/no-img-element -- folha de quadros, já otimizada */}
+              <img src="/images/brand/crystal-spin.webp" alt="" width={4032} height={560} loading="lazy" decoding="async" />
+            </span>
+          </span>
+        </span>
+      </span>
       <span className="fade__ring" />
       <span className="fade__ring fade__ring--2" />
     </span>
