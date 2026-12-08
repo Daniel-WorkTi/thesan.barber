@@ -21,10 +21,8 @@ export default function Preloader({ label }: { label: string }) {
   useEffect(() => {
     startRef.current = performance.now();
     // abertura já vista nesta sessão: não repete (ver script no layout)
-    if (document.documentElement.classList.contains("intro-seen")) {
-      setState("gone");
-      return;
-    }
+    // (o CSS já a esconde com .intro-seen; nada a fazer aqui)
+    if (document.documentElement.classList.contains("intro-seen")) return;
     let hero = document.querySelector(".scroll-hero") ? (window.__heroProgress ?? 0) : 1;
     let page = document.readyState === "complete" ? 1 : 0;
     let fonts = 0;

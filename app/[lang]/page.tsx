@@ -43,9 +43,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const {
     props: { srcSet: heroMobile },
   } = getImageProps({ src: hero.imageMobile, alt: "", width: 1440, height: 2258, sizes: HERO_MOBILE_SIZES, quality: 85 });
-  const {
-    props: { alt: _heroAlt, ...heroImg },
-  } = getImageProps({ src: hero.image, alt: "", width: 3200, height: 1801, sizes: "100vw", quality: 85, loading: "lazy" });
+  // o alt vem logo depois do spread, no <img> (o de getImageProps é ignorado)
+  const { props: heroImg } = getImageProps({ src: hero.image, alt: "", width: 3200, height: 1801, sizes: "100vw", quality: 85, loading: "lazy" });
   // 2245 → "2.245" (pt) / "2,245" (en)
   const fmt = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "pt" ? "." : ",");
 
@@ -171,7 +170,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               {gallery.items.map((g, i) => (
                 <Reveal as="article" key={g.name} delay={i * 80} className="cut">
                   <div className="cut__media">
-                    <Image src={g.image} alt={g.alt} fill sizes="(max-width: 809px) 100vw, 25vw" className="cut__image" />
+                    <Image src={g.image} alt={g.alt} fill sizes="(max-width: 809px) 100vw, (max-width: 1199px) 50vw, 25vw" className="cut__image" />
                   </div>
                   {/* recorte branco com cantos invertidos (pseudo-elementos no CSS) */}
                   <div className="cut__info">
