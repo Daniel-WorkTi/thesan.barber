@@ -389,175 +389,193 @@ em {
 }
 
 /* ---------- Hero ---------- */
-/* Topo: vídeo do rapaz (recortado, fundo transparente) por cima de um texto gigante.
-   Camadas: texto (1) < diamantes (2) < rapaz (3). */
-.hero-video {
+/* Abertura: "Bem-vindo à THE SAN BARBER" com cristais subindo (alguns desfocados, mais perto).
+   Começa quando a tela de carregamento sai (classe .is-in); ao rolar, os cristais sobem mais. */
+.welcome-hero {
+  --scroll: 0;
   position: relative;
   height: 100vh;
   height: 100svh;
-  min-height: 460px;
+  min-height: 480px;
   background: #ffffff;
   overflow: hidden;
 }
 
-.hero-video__stage {
-  position: absolute;
-  inset: 76px 0 0; /* abaixo do menu do topo */
-}
-
-.hero-video__poster,
-.hero-video__canvas,
-.hero-video__video {
+.welcome-hero__gems {
   position: absolute;
   inset: 0;
-  z-index: 3;
-  /* a camiseta some suavemente no branco: sem corte reto (linha preta) embaixo */
-  -webkit-mask-image: linear-gradient(to bottom, #000 87%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 87%, transparent 100%);
+  pointer-events: none;
 }
 
-.hero-video__poster img,
-.hero-video__canvas,
-.hero-video__video {
+/* 1) posição + subida extra ao rolar (cada um na sua velocidade) */
+.welcome-hero__gem {
+  position: absolute;
+  height: calc(var(--s) * 1vmin);
+  aspect-ratio: 254 / 480;
+  translate: -50% -50%;
+  transform: translateY(calc(var(--scroll) * var(--d) * -40vh));
+  will-change: transform;
+}
+
+/* 2) entrada: sobe de baixo, cresce e gira até à posição */
+.welcome-hero__gem-in {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: 50% 100%;
-}
-
-/* o <video> só serve de fonte para o canvas (fica invisível) */
-.hero-video__video {
-  z-index: 0;
   opacity: 0;
-  pointer-events: none;
+  transform: translateY(calc(var(--d) * 55vh)) scale(0.55) rotate(var(--r0));
 }
-.hero-video__canvas {
-  opacity: 0;
-  transition: opacity 0.3s ease;
+.welcome-hero.is-in .welcome-hero__gem-in {
+  animation: wh-gem-in 1.6s cubic-bezier(0.16, 0.8, 0.3, 1) forwards;
+  animation-delay: calc(var(--i) * 70ms);
 }
-.hero-video.is-ready .hero-video__canvas {
-  opacity: 1;
-}
-.hero-video.is-ready .hero-video__poster {
-  visibility: hidden;
-}
-
-/* sem WebGL: vídeo normal visível, texto por cima */
-.hero-video.is-plain .hero-video__canvas {
-  display: none;
-}
-.hero-video.is-plain.is-ready .hero-video__video {
-  z-index: 3;
-  opacity: 1;
-}
-.hero-video.is-plain .hero-video__type {
-  z-index: 4;
+@keyframes wh-gem-in {
+  0% { opacity: 0; transform: translateY(calc(var(--d) * 55vh)) scale(0.55) rotate(var(--r0)); }
+  25% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scale(calc(1 + 0.12 * var(--d))) rotate(var(--r)); }
 }
 
-/* ---- texto gigante ---- */
-/* ocupa a mesma altura do vídeo na tela (ele fica encostado embaixo), para as linhas
-   caírem sempre na testa e no queixo do rapaz */
-.hero-video__type {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: min(100%, 56.25vw);
-  z-index: 1;
-  margin: 0;
-  pointer-events: none;
-  font-family: var(--font-wide), var(--font-display);
-  font-weight: 900;
-  font-stretch: 125%;
-  font-variation-settings: "wdth" 125;
-  line-height: 0.86;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: #0b0b0a;
-  white-space: nowrap;
+/* 3) balanço contínuo e leve */
+.welcome-hero__gem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: wh-float 4.5s ease-in-out infinite alternate;
+}
+.welcome-hero__gem:nth-child(2n) img { animation-duration: 5.5s; animation-delay: -2s; }
+.welcome-hero__gem:nth-child(3n) img { animation-duration: 3.8s; animation-delay: -1s; }
+.welcome-hero.is-paused .welcome-hero__gem img { animation-play-state: paused; }
+@keyframes wh-float {
+  from { transform: translateY(-6%) rotate(-4deg); }
+  to { transform: translateY(6%) rotate(4deg); }
 }
 
-.hero-video__line {
-  position: absolute;
-  left: 50%;
-  font-size: 13vw; /* valor inicial; o script ajusta para a largura toda */
-  transform: translate(-50%, -50%);
-  animation: hv-rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.hero-video__line--1 {
-  top: 40%; /* testa */
-}
-.hero-video__line--2 {
-  top: 69%; /* queixo */
-  animation-delay: 0.12s;
-}
-
-@keyframes hv-rise {
-  from { opacity: 0; transform: translate(-50%, -30%); }
-  to { opacity: 1; transform: translate(-50%, -50%); }
-}
-
-/* ---- diamantes (iguais ao de cima da cabeça) ---- */
-.hero-video__gems {
+/* texto */
+.welcome-hero__text {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 var(--pad-x);
+  text-align: center;
   pointer-events: none;
 }
 
-.hero-video__gem {
-  position: absolute;
-  height: auto;
-  animation: hv-float 4.4s ease-in-out infinite alternate;
+.welcome-hero__kicker {
+  margin-bottom: 0.4em;
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(32px, 4.8vw, 72px);
+  line-height: 1;
+  color: var(--muted);
+  opacity: 0;
 }
-.hero-video__gem--1 { left: 6%; top: 8%; width: clamp(26px, 2.8vw, 54px); }
-.hero-video__gem--2 { left: 27%; top: 74%; width: clamp(18px, 1.7vw, 32px); animation-delay: -1.5s; }
-.hero-video__gem--3 { left: 11%; top: 80%; width: clamp(24px, 2.4vw, 46px); animation-delay: -2.7s; }
-.hero-video__gem--4 { right: 7%; top: 10%; width: clamp(28px, 3vw, 58px); animation-delay: -0.8s; }
-.hero-video__gem--5 { right: 13%; top: 76%; width: clamp(20px, 2vw, 38px); animation-delay: -3.2s; }
+.welcome-hero.is-in .welcome-hero__kicker {
+  animation: wh-up 0.7s ease-out 0.25s forwards;
+}
+@keyframes wh-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
 
-@keyframes hv-float {
-  from { transform: translateY(-8px) rotate(-5deg); }
-  to { transform: translateY(8px) rotate(5deg); }
+.welcome-hero__line {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(64px, 13vw, 210px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 0.88;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+/* segunda linha em verde (degradê do cristal, letra a letra por causa da animação) */
+.welcome-hero__line + .welcome-hero__line .welcome-hero__letter {
+  padding-bottom: 0.06em;
+  background: linear-gradient(180deg, var(--accent) 10%, #5fae0e 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.welcome-hero__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.welcome-hero__word + .welcome-hero__word {
+  margin-left: 0.22em;
+}
+
+/* letras "pulam" uma a uma (escala com elástico, leve giro), como os textos do The Sims */
+.welcome-hero__letter {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: 50% 80%;
+}
+.welcome-hero.is-in .welcome-hero__letter {
+  animation: wh-pop 0.6s cubic-bezier(0.34, 1.9, 0.5, 1) forwards;
+  animation-delay: calc(0.45s + var(--i) * 45ms);
+}
+.welcome-hero__letter:nth-child(2n) { --tilt: 14deg; }
+@keyframes wh-pop {
+  from { opacity: 0; transform: translateY(60px) scale(0) rotate(var(--tilt, -14deg)); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  /* no celular a tela é estreita: cristais um pouco maiores */
+  .welcome-hero__gem {
+    height: calc(var(--s) * 1.45vmin);
+  }
+  .welcome-hero__line {
+    font-size: clamp(56px, 19vw, 120px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-video__line,
-  .hero-video__gem {
+  .welcome-hero__gem-in,
+  .welcome-hero__kicker,
+  .welcome-hero__letter {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+  .welcome-hero__gem-in {
+    transform: scale(calc(1 + 0.12 * var(--d))) rotate(var(--r));
+  }
+  .welcome-hero__gem img {
     animation: none;
   }
 }
 
-/* Celular: vídeo em pé (3:4) na largura toda; texto gigante em 3 linhas atrás do rapaz */
-@media (max-aspect-ratio: 1/1) {
-  .hero-video {
-    height: auto;
-    min-height: 0;
-    padding-top: 76px;
-  }
+/* Vídeo do rapaz com o cristal: só o vídeo, centrado numa secção branca */
+.feature-video {
+  display: flex;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 64px) 0;
+  background: #ffffff;
+}
 
-  .hero-video__stage {
-    position: relative;
-    inset: auto;
+.feature-video__video {
+  display: block;
+  width: min(100%, 1280px);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #ffffff;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .feature-video {
+    padding: 16px 0;
+  }
+  .feature-video__video {
+    width: 100%;
     aspect-ratio: 3 / 4;
   }
-
-  .hero-video__type {
-    height: 100%;
-  }
-  .hero-video__line--1 {
-    top: 41%;
-  }
-  .hero-video__line--2 {
-    top: 66%;
-  }
-
-  .hero-video__gem--1 { left: 5%; top: 5%; width: 26px; }
-  .hero-video__gem--4 { right: 6%; top: 7%; width: 30px; }
-  .hero-video__gem--2 { left: 3%; top: 78%; width: 20px; }
-  .hero-video__gem--5 { right: 4%; top: 74%; width: 22px; }
-  .hero-video__gem--3 { display: none; }
 }
 
 /* Hero com a foto da barbearia ao fundo, sem degradê branco no topo (corte limpo).

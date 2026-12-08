@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 // Pausa as animações em loop quando a área sai da tela (classe "is-paused" no CSS).
 // Assim o celular não gasta bateria/placa de vídeo com coisas que ninguém está vendo.
-const TARGETS = [".ticker", ".crystal-divider", ".footer__mark", ".hero-video__gems"];
+const TARGETS = [".ticker", ".crystal-divider", ".footer__mark"];
 
 export default function PauseOffscreen() {
   useEffect(() => {

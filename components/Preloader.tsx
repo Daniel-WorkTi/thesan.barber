@@ -2,18 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Tela de abertura: prepara a experiência antes de mostrar o site. Espera os recursos
-// essenciais — o vídeo do topo (pronto para tocar), as
-// fontes e a primeira tela — e mostra o progresso REAL deles. O que não é essencial
-// (foto do topo, galeria, Instagram, cristal 3D do rodapé) carrega depois, sob demanda.
-// Peso no número mostrado: vídeo 85%, página 10%, fontes 5%.
-// Nunca fica presa: um arquivo que falha conta como resolvido, cada parte tem um limite
-// de tempo e, no pior caso, o site abre em MAX_MS (o pôster do vídeo já está na tela).
+// Tela de abertura: espera a primeira tela e as fontes e mostra o progresso REAL deles
+// (página 70%, fontes 30%). O resto (fotos, vídeo, cristal 3D do rodapé) carrega depois.
+// Ao sair, avisa a abertura "Bem-vindo" (evento "intro:done") para os cristais subirem.
+// Nunca fica presa: cada parte tem um limite de tempo e, no pior caso, o site abre em MAX_MS.
 const MIN_MS = 700; // não "pisca" quando tudo já está em cache
 const PAGE_MAX_MS = 4000; // não depende só do evento "load" (pode demorar por um recurso lento)
 const MAX_MS = 8000; // rede muito lenta: entra no site mesmo assim
-// O vídeo do topo avisa (evento "hero:progress" = 1) quando já pode tocar.
-const HERO_ENOUGH = 1;
 
 export default function Preloader({ label }: { label: string }) {
   const [progress, setProgress] = useState(0);
@@ -25,7 +20,6 @@ export default function Preloader({ label }: { label: string }) {
     // abertura já vista nesta sessão: não repete (ver script no layout)
     // (o CSS já a esconde com .intro-seen; nada a fazer aqui)
     if (document.documentElement.classList.contains("intro-seen")) return;
-    let hero = document.querySelector(".hero-video") ? Math.min(1, (window.__heroProgress ?? 0) / HERO_ENOUGH) : 1;
     let page = document.readyState === "complete" ? 1 : 0;
     let fonts = 0;
     let finished = false;
@@ -41,25 +35,21 @@ export default function Preloader({ label }: { label: string }) {
       const wait = Math.max(0, MIN_MS - (performance.now() - startRef.current));
       leaveTimer = window.setTimeout(() => {
         setState("leaving");
+        window.dispatchEvent(new Event("intro:done"));
         leaveTimer = window.setTimeout(() => setState("gone"), 700);
       }, wait + 250);
     };
 
     const update = () => {
-      const p = hero * 0.85 + page * 0.1 + fonts * 0.05;
+      const p = page * 0.7 + fonts * 0.3;
       setProgress((prev) => Math.max(prev, p));
-      if (hero >= 1 && page && fonts) finish();
+      if (page && fonts) finish();
     };
 
-    const onHero = (e: Event) => {
-      hero = Math.min(1, (e as CustomEvent<number>).detail / HERO_ENOUGH);
-      update();
-    };
     const onLoad = () => {
       page = 1;
       update();
     };
-    window.addEventListener("hero:progress", onHero);
     window.addEventListener("load", onLoad);
     document.fonts.ready.then(() => {
       fonts = 1;
@@ -70,7 +60,6 @@ export default function Preloader({ label }: { label: string }) {
     update();
 
     return () => {
-      window.removeEventListener("hero:progress", onHero);
       window.removeEventListener("load", onLoad);
       window.clearTimeout(pageTimer);
       window.clearTimeout(maxTimer);
