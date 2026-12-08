@@ -19,7 +19,7 @@ export default function ServicesList({
   booking: Content["ui"]["booking"];
   cta: string;
 }) {
-  const [bookingFor, setBookingFor] = useState<string | null>(null);
+  const [bookingFor, setBookingFor] = useState<Item | null>(null);
 
   return (
     <>
@@ -31,11 +31,11 @@ export default function ServicesList({
               role="button"
               tabIndex={0}
               aria-label={`${cta}: ${s.name} (${s.price})`}
-              onClick={() => setBookingFor(s.name)}
+              onClick={() => setBookingFor(s)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
-                  setBookingFor(s.name);
+                  setBookingFor(s);
                 }
               }}
             >
@@ -56,7 +56,7 @@ export default function ServicesList({
         ))}
       </ol>
 
-      <BookingModal service={bookingFor} labels={booking} onClose={() => setBookingFor(null)} />
+      <BookingModal service={bookingFor?.name ?? null} serviceId={bookingFor?.bookingId} labels={booking} onClose={() => setBookingFor(null)} />
     </>
   );
 }

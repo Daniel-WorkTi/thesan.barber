@@ -70,8 +70,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <Eyebrow>{hero.eyebrow}</Eyebrow>
             </Reveal>
             <Reveal as="h1" delay={80} className="display">
-              {hero.title}
-              <br />
+              {/* cada frase começa numa linha nova (não fica "A" sozinho no fim da linha) */}
+              {hero.title.split(/(?<=\.)\s+/).map((t) => (
+                <span key={t}>
+                  {t}
+                  <br />
+                </span>
+              ))}
               <em>{hero.titleItalic}</em>
             </Reveal>
             <div className="hero__row">
@@ -194,77 +199,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
         <CrystalDivider />
 
-        {/* REVIEWS (avaliações reais do Google Maps) */}
-        <section className="section section--alt" id="reviews">
-          <div className="container">
-            <div className="reviews__top">
-              <Reveal>
-                <Eyebrow>{reviews.eyebrow}</Eyebrow>
-                <h2 className="heading">
-                  {reviews.title} <em>{reviews.titleItalic}</em>
-                </h2>
-              </Reveal>
-
-              {/* Selo do Google: nota, estrelas e botões */}
-              <Reveal delay={120} className="gcard">
-                <div className="gcard__brand">
-                  <GoogleG size={26} />
-                  <span>Google</span>
-                </div>
-                <div className="gcard__score">
-                  <strong>{reviews.score}</strong>
-                  <div>
-                    <Stars label={ui.fiveStars} google />
-                    <span>{reviews.countLabel}</span>
-                  </div>
-                </div>
-                <div className="gcard__actions">
-                  <a href={site.reviewsUrl} className="gbtn" target="_blank" rel="noreferrer">
-                    <GoogleG size={18} />
-                    {reviews.rateCta}
-                  </a>
-                  <a href={site.reviewsUrl} className="underline gcard__all" target="_blank" rel="noreferrer">
-                    {reviews.allCta} <Arrow />
-                  </a>
-                </div>
-              </Reveal>
-            </div>
-
-            {/* Trechos em destaque do resumo do Google */}
-            <Reveal as="ul" className="highlights">
-              {reviews.highlights.map((h) => (
-                <li key={h}>
-                  <span aria-hidden>“</span>
-                  {h}
-                </li>
-              ))}
-            </Reveal>
-
-            <div className="grid-3">
-              {reviews.items.map((r, i) => (
-                <Reveal key={r.author} delay={i * 80} className="review">
-                  <div className="review__head">
-                    <span className={`review__avatar review__avatar--${i % 3}`} aria-hidden>
-                      {r.author.charAt(0)}
-                    </span>
-                    <div className="review__who">
-                      <strong>{r.author}</strong>
-                      <span>{r.meta}</span>
-                    </div>
-                    <GoogleG size={18} className="review__g" />
-                  </div>
-                  <div className="review__rating">
-                    <Stars label={ui.fiveStars} google />
-                    <span>{r.date}</span>
-                  </div>
-                  <p>{r.quote}</p>
-                  {r.note && <span className="review__note">{r.note}</span>}
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* INSTAGRAM (perfil real @thesanbarber) */}
         <section className="section" id="instagram">
           <div className="container">
@@ -340,6 +274,77 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 {instagram.viewProfile} @{ig.handle} <Arrow />
               </a>
             </Reveal>
+          </div>
+        </section>
+
+        {/* REVIEWS (avaliações reais do Google Maps) */}
+        <section className="section section--alt" id="reviews">
+          <div className="container">
+            <div className="reviews__top">
+              <Reveal>
+                <Eyebrow>{reviews.eyebrow}</Eyebrow>
+                <h2 className="heading">
+                  {reviews.title} <em>{reviews.titleItalic}</em>
+                </h2>
+              </Reveal>
+
+              {/* Selo do Google: nota, estrelas e botões */}
+              <Reveal delay={120} className="gcard">
+                <div className="gcard__brand">
+                  <GoogleG size={26} />
+                  <span>Google</span>
+                </div>
+                <div className="gcard__score">
+                  <strong>{reviews.score}</strong>
+                  <div>
+                    <Stars label={ui.fiveStars} google />
+                    <span>{reviews.countLabel}</span>
+                  </div>
+                </div>
+                <div className="gcard__actions">
+                  <a href={site.reviewsUrl} className="gbtn" target="_blank" rel="noreferrer">
+                    <GoogleG size={18} />
+                    {reviews.rateCta}
+                  </a>
+                  <a href={site.reviewsUrl} className="underline gcard__all" target="_blank" rel="noreferrer">
+                    {reviews.allCta} <Arrow />
+                  </a>
+                </div>
+              </Reveal>
+            </div>
+
+            {/* Trechos em destaque do resumo do Google */}
+            <Reveal as="ul" className="highlights">
+              {reviews.highlights.map((h) => (
+                <li key={h}>
+                  <span aria-hidden>“</span>
+                  {h}
+                </li>
+              ))}
+            </Reveal>
+
+            <div className="grid-3">
+              {reviews.items.map((r, i) => (
+                <Reveal key={r.author} delay={i * 80} className="review">
+                  <div className="review__head">
+                    <span className={`review__avatar review__avatar--${i % 3}`} aria-hidden>
+                      {r.author.charAt(0)}
+                    </span>
+                    <div className="review__who">
+                      <strong>{r.author}</strong>
+                      <span>{r.meta}</span>
+                    </div>
+                    <GoogleG size={18} className="review__g" />
+                  </div>
+                  <div className="review__rating">
+                    <Stars label={ui.fiveStars} google />
+                    <span>{r.date}</span>
+                  </div>
+                  <p>{r.quote}</p>
+                  {r.note && <span className="review__note">{r.note}</span>}
+                </Reveal>
+              ))}
+            </div>
           </div>
         </section>
 

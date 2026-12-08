@@ -141,10 +141,10 @@ const en = {
 
   hero: {
     eyebrow: "Brazilian barbershop · Lisbon",
-    title: "Sharp cuts.",
-    titleItalic: "Brazilian soul.",
+    title: "Your style. Your identity.",
+    titleItalic: "Feel at home.",
     intro:
-      "Ten years behind the chair, a crisp fade, good music and a welcome that feels like home. Book online in under a minute.",
+      "More than a barbershop: a place where style, personality and experience meet. Precise cuts, attention to detail, good music and a space designed for everyone. Your next cut starts here.",
     image: "/images/hero/shop.webp",
     imageMobile: "/images/hero/shop-mobile.webp",
     imageAlt: "Inside The San Barber, a Brazilian barbershop in Lisbon: black barber chairs, round mirrors and green walls",
@@ -187,48 +187,56 @@ const en = {
     items: [
       {
         name: "Cut + Therapeutic Beard",
+        bookingId: "322571", // serviço no buk.pt
         description: "The full combo: a cut in your style and a beard lined up with a hot towel. Walk out ready for anything.",
         price: "€25",
         tag: "",
       },
       {
         name: "Haircut",
+        bookingId: "322572", // serviço no buk.pt
         description: "Clipper fade or scissor cut, shaped around your face and the way you wear your hair.",
         price: "€15",
         tag: "",
       },
       {
         name: "Therapeutic Beard",
+        bookingId: "322570", // serviço no buk.pt
         description: "Hot towel, a relaxing massage and a razor-sharp line. A proper break in the middle of your week.",
         price: "€12",
         tag: "",
       },
       {
         name: "Eyebrows",
+        bookingId: "324888", // serviço no buk.pt
         description: "Tidied with scissors and blade for a cleaner look that still feels natural.",
         price: "€3",
         tag: "",
       },
       {
         name: "Kids' Cut",
+        bookingId: "322573", // serviço no buk.pt
         description: "Patience, a car-shaped chair and cartoons on the TV. Scissors or clippers, with a light finish for little ones.",
         price: "€15",
         tag: "Kids",
       },
       {
         name: "Simple Cut",
+        bookingId: "324895", // serviço no buk.pt
         description: "All clipper, one guard. Quick, clean and easy for everyday life.",
         price: "€12",
         tag: "",
       },
       {
         name: "Hair System Consultation",
+        bookingId: "323492", // serviço no buk.pt
         description: "A free, no-strings chat to see whether a hair system is right for you.",
         price: "Free",
         tag: "Free",
       },
       {
         name: "Highlights or Platinum",
+        bookingId: "331090", // serviço no buk.pt
         description: "Priced after an assessment: every head of hair needs its own technique, time and products.",
         price: "On assessment",
         tag: "",
@@ -249,8 +257,8 @@ const en = {
 
   reviews: {
     eyebrow: "What people say on Google",
-    title: "Sit in the chair once,",
-    titleItalic: "you’ll be back.",
+    title: "In the words of those",
+    titleItalic: "who feel at home here.",
     score: "5.0",
     countLabel: "83 reviews on Google",
     rateCta: "Review us on Google",
@@ -303,7 +311,7 @@ const en = {
   },
 
   cta: {
-    eyebrow: "The SAW signature",
+    eyebrow: "The SAN signature",
     title: "Your cut",
     titleAccent: "speaks for you.",
     tagline: "Precision in every detail.",
@@ -389,10 +397,10 @@ const pt: Content = {
 
   hero: {
     eyebrow: "Barbearia brasileira · Lisboa",
-    title: "Corte na régua.",
-    titleItalic: "Vibe brasileira.",
+    title: "O teu estilo. A tua identidade.",
+    titleItalic: "Sente-se em casa.",
     intro:
-      "Dez anos de cadeira, degradê caprichado, música boa e aquele acolhimento que faz você se sentir em casa. Agende online em menos de um minuto.",
+      "Mais do que uma barbearia, um espaço onde estilo, personalidade e experiência se encontram. Cortes precisos, atenção ao detalhe, boa música e um ambiente pensado para todos. O teu próximo corte começa aqui.",
     image: "/images/hero/shop.webp",
     imageMobile: "/images/hero/shop-mobile.webp",
     imageAlt: "Interior da The San Barber, barbearia brasileira em Lisboa: cadeiras pretas, espelhos redondos e paredes verdes",
@@ -430,48 +438,56 @@ const pt: Content = {
     items: [
       {
         name: "Corte + Barba Terapêutica",
+        bookingId: "322571", // serviço no buk.pt
         description: "O combo completo: corte no seu estilo e barba alinhada com toalha quente. Você sai pronto para tudo.",
         price: "25 €",
         tag: "",
       },
       {
         name: "Corte",
+        bookingId: "322572", // serviço no buk.pt
         description: "Degradê na máquina ou corte na tesoura, desenhado para o formato do seu rosto e o seu jeito.",
         price: "15 €",
         tag: "",
       },
       {
         name: "Barba Terapêutica",
+        bookingId: "322570", // serviço no buk.pt
         description: "Toalha quente, massagem relaxante e contorno na navalha. Um respiro no meio da semana.",
         price: "12 €",
         tag: "",
       },
       {
         name: "Sobrancelha",
+        bookingId: "324888", // serviço no buk.pt
         description: "Limpeza com tesoura e lâmina para um olhar mais definido, sem perder a naturalidade.",
         price: "3 €",
         tag: "",
       },
       {
         name: "Corte Infantil",
+        bookingId: "322573", // serviço no buk.pt
         description: "Paciência, cadeira-carro e desenho na TV. Tesoura ou máquina, com acabamento leve para os pequenos.",
         price: "15 €",
         tag: "Crianças",
       },
       {
         name: "Corte Simples",
+        bookingId: "324895", // serviço no buk.pt
         description: "Tudo à máquina, com um só pente. Rápido, limpo e prático para o dia a dia.",
         price: "12 €",
         tag: "",
       },
       {
         name: "Avaliação Prótese Capilar",
+        bookingId: "323492", // serviço no buk.pt
         description: "Uma conversa 100% gratuita e sem compromisso para ver se a prótese capilar é para você.",
         price: "Grátis",
         tag: "Grátis",
       },
       {
         name: "Luzes ou Platinado",
+        bookingId: "331090", // serviço no buk.pt
         description: "Valor definido após avaliação: cada cabelo pede uma técnica, um tempo e produtos diferentes.",
         price: "Sob avaliação",
         tag: "",
@@ -492,8 +508,8 @@ const pt: Content = {
 
   reviews: {
     eyebrow: "O que dizem no Google",
-    title: "Quem senta uma vez",
-    titleItalic: "volta sempre.",
+    title: "A palavra de quem",
+    titleItalic: "já é da casa.",
     score: "5,0",
     countLabel: "83 avaliações no Google",
     rateCta: "Avaliar no Google",
@@ -545,7 +561,7 @@ const pt: Content = {
   },
 
   cta: {
-    eyebrow: "Assinatura The SAW",
+    eyebrow: "Assinatura The SAN",
     title: "O corte",
     titleAccent: "fala por você.",
     tagline: "Precisão no detalhe.",

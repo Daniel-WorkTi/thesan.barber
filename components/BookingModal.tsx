@@ -8,16 +8,19 @@ import { Arrow } from "./Icons";
 // O iframe só é criado quando a janela abre (o site continua leve até o clique).
 export default function BookingModal({
   service,
+  serviceId,
   labels,
   onClose,
 }: {
   service: string | null;
+  serviceId?: string; // abre o buk.pt já neste serviço (sem passar pela lista)
   labels: Content["ui"]["booking"];
   onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [loaded, setLoaded] = useState(false);
   const open = service !== null;
+  const url = (base: string) => (serviceId ? `${site.bookingUrl}/service/${serviceId}` : base);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -58,7 +61,7 @@ export default function BookingModal({
           {!loaded && <p className="booking__loading">{labels.loading}</p>}
           {open && (
             <iframe
-              src={site.bookingEmbedUrl}
+              src={url(site.bookingEmbedUrl)}
               title={labels.title}
               onLoad={() => setLoaded(true)}
               allow="payment"
@@ -66,7 +69,7 @@ export default function BookingModal({
           )}
         </div>
 
-        <a href={site.bookingUrl} className="booking__newtab" target="_blank" rel="noreferrer">
+        <a href={url(site.bookingUrl)} className="booking__newtab" target="_blank" rel="noreferrer">
           {labels.newTab} <Arrow />
         </a>
       </div>
