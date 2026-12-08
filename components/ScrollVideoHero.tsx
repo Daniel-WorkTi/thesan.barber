@@ -8,20 +8,20 @@ import type { Content } from "@/app/content";
 // O "vídeo" do topo é uma sequência de 120 imagens WebP desenhadas num <canvas>
 // (técnica das páginas de produto da Apple): desenhar uma imagem pronta é muito mais leve
 // do que pedir para o navegador pular de um ponto a outro de um vídeo a cada quadro de scroll.
-// - PC: 1600 px de largura, vídeo inteiro (public/hero-frames/v2/desktop)
-// - Celular: recorte central 810×1080 em pé, na resolução original do vídeo (v2/mobile)
+// - PC: 1280 px de largura, vídeo inteiro (public/hero-frames/v3/desktop)
+// - Celular: recorte central 3:4 em pé, 720×960 (v3/mobile)
 // Entre dois quadros, o canvas mistura os dois (transição contínua, sem "saltos").
 const FRAMES = 120;
 type FrameSet = "desktop" | "mobile";
 type Drawable = ImageBitmap | HTMLImageElement;
 const framePath = (set: FrameSet, i: number) =>
-  `/hero-frames/v2/${set}/${String(i + 1).padStart(3, "0")}.webp`;
+  `/hero-frames/v3/${set}/${String(i + 1).padStart(3, "0")}.webp`;
 
 // Memória: quantos quadros ficam descomprimidos ao mesmo tempo (janela em volta do scroll).
-// Celular: 14 × 810×1080×4 bytes ≈ 49 MB. PC: 12 × 1600×900×4 bytes ≈ 69 MB.
-// (A pasta "v2" muda quando os quadros mudarem: permite cache longo no navegador/CDN.)
+// Celular: 14 × 720×960×4 bytes ≈ 39 MB. PC: 12 × 1280×720×4 bytes ≈ 44 MB.
+// (A pasta "v3" muda quando os quadros mudarem: permite cache longo no navegador/CDN.)
 const CACHE = { mobile: 14, desktop: 12 };
-// Resolução máxima do canvas (os quadros têm 810/1600 px; mais do que isso só gasta)
+// Resolução máxima do canvas (os quadros têm 720/1280 px; mais do que isso só gasta)
 const DPR_MAX = { mobile: 2, desktop: 1.25 };
 const FETCH_CONCURRENCY = 6;
 
@@ -102,6 +102,8 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
     let drawn = -1;
     let pos = 0; // posição exata (com fração) pedida pelo scroll
     let drawnMix = -1;
+    let movedAt = 0; // último movimento do scroll
+    let settled = true; // parado: desenha o quadro exato, sem mistura
     let dirty = true; // algo mudou (scroll, quadro novo pronto, tamanho)
     let resized = true; // o canvas mudou de tamanho: redesenha mesmo se o quadro for igual
     let ready = false;
@@ -217,6 +219,8 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
     // posição com fração: o quadro base decide o que baixar/descomprimir; a fração, a mistura
     const setPos = (f: number) => {
       pos = f;
+      movedAt = performance.now();
+      settled = false;
       dirty = true;
       setCurrent(Math.floor(f));
     };
@@ -269,14 +273,21 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
     };
 
     const draw = () => {
+      // parou de rolar há 120 ms: redesenha uma vez com o quadro exato (sem "fantasma")
+      if (!settled && performance.now() - movedAt > 120) {
+        settled = true;
+        dirty = true;
+      }
       if (!dirty) return;
       dirty = false;
       // quadro de baixo e o seguinte; se os dois estão prontos, mistura pela fração do scroll
       const base = Math.min(FRAMES - 1, Math.floor(pos));
       const next = bitmaps.get(base + 1);
-      let mix = Math.round((pos - base) * 16) / 16; // 16 passos: invisível e poupa redesenhos
-      let idx = base;
-      if (!bitmaps.has(base) || (mix > 0 && !next)) {
+      // em movimento: mistura os dois quadros (parece desfoque de movimento natural);
+      // parado: só o quadro mais próximo, nítido
+      let mix = settled ? 0 : Math.round((pos - base) * 16) / 16; // 16 passos: poupa redesenhos
+      let idx = settled ? Math.min(FRAMES - 1, Math.round(pos)) : base;
+      if (!bitmaps.has(idx) || (mix > 0 && !next)) {
         idx = nearest(Math.round(pos));
         mix = 0;
       }
@@ -290,10 +301,12 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
       const ih = img.height;
       // PC: "contain" ancorado embaixo (a camiseta encosta na borda). Celular: "cover".
       const scale = portrait ? Math.max(W / iw, H / ih) : Math.min(W / iw, H / ih);
-      const dw = iw * scale;
-      const dh = ih * scale;
-      const dx = (W - dw) / 2;
-      const dy = H - dh;
+      // celular (cover): 2 px a mais e posição inteira, para não sobrar fio claro na borda
+      const extra = portrait ? 2 : 0;
+      const dw = Math.ceil(iw * scale) + extra;
+      const dh = Math.ceil(ih * scale) + extra;
+      const dx = Math.floor((W - dw) / 2);
+      const dy = H - dh + (portrait ? 1 : 0);
       c.fillStyle = "#fff";
       c.fillRect(0, 0, W, H);
       c.drawImage(img, dx, dy, dw, dh);
