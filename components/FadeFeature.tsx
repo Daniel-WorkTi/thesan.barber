@@ -3,7 +3,8 @@ import type { Content } from "@/app/content";
 
 // Secção "FADE.": cartão branco com contorno fino, um "recorte" em cima com o cristal verde
 // (o mesmo cristal girando do resto do site) a flutuar sobre a cabeça do avatar, o título gigante à esquerda e os 3 pontos do corte à
-// direita. No celular fica tudo empilhado e o cristal vai para cima da cabeça.
+// direita. No celular: cristal no topo, "FADE." grande com a cabeça passando à frente das
+// letras e os 3 pontos lado a lado embaixo.
 // Só HTML + CSS (sem JavaScript).
 
 function Gem({ className }: { className: string }) {
@@ -54,15 +55,12 @@ export default function FadeFeature({ fade }: { fade: Content["fade"] }) {
           ))}
         </ol>
 
-        <div className="fade__media">
-          <Gem className="fade__gem--head" />
-          <Image
-            src="/images/fade/avatar.webp"
-            alt={fade.imageAlt}
-            fill
-            sizes="(max-width: 1023px) 92vw, 46vw"
-            className="fade__image"
-          />
+        {/* PC: camiseta preta. Celular: foto em pé com camiseta branca, que some no branco */}
+        <div className="fade__media fade__media--desktop">
+          <Image src="/images/fade/avatar.webp" alt={fade.imageAlt} fill sizes="46vw" className="fade__image" />
+        </div>
+        <div className="fade__media fade__media--mobile">
+          <Image src="/images/fade/avatar-mobile.webp" alt={fade.imageAlt} fill sizes="100vw" className="fade__image" />
         </div>
       </div>
     </section>

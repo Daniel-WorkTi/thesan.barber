@@ -641,9 +641,6 @@ em {
   left: 50%;
   transform: translateX(-50%);
 }
-.fade__gem--head {
-  display: none;
-}
 @keyframes fade-ring {
   from { transform: scaleX(0.9); opacity: 0.6; }
   to { transform: scaleX(1.05); opacity: 1; }
@@ -757,8 +754,12 @@ em {
   }
 }
 
-/* Celular e tablet: tudo empilhado — topo, título, pontos e o avatar embaixo
-   com o cristal em cima da cabeça */
+.fade__media--mobile {
+  display: none;
+}
+
+/* Celular e tablet: cristal no topo, "FADE." grande centrado com a cabeça passando à frente
+   das letras, foto com camiseta branca que some no branco e os 3 pontos lado a lado embaixo */
 @media (max-width: 1023px) {
   .fade-sec {
     padding-inline: 16px;
@@ -766,64 +767,106 @@ em {
   .fade {
     display: flex;
     flex-direction: column;
+    align-items: center;
     height: auto;
-    padding: 28px 22px 0;
-    border-radius: 24px;
+    padding: 30px 22px 36px;
+    border-radius: 44px;
   }
   .fade__notch,
-  .fade__gem--notch {
+  .fade__tagline,
+  .fade__media--desktop {
     display: none;
   }
+  .fade__media--mobile {
+    display: block;
+  }
+
+  /* topo: texto pequeno à esquerda, marca à direita, cristal no meio */
   .fade__kicker,
-  .fade__brand,
-  .fade__left,
-  .fade__list,
-  .fade__media {
-    position: static;
-    transform: none;
+  .fade__brand {
+    top: 30px;
+    max-width: 34%;
+    font-size: 10px;
+    line-height: 1.6;
+    letter-spacing: 0.26em;
   }
   .fade__kicker {
-    font-size: 11px;
-    letter-spacing: 0.24em;
+    left: 26px;
   }
   .fade__brand {
-    order: -1;
-    margin-bottom: 14px;
-    font-size: 11px;
+    right: 26px;
+    font-size: 12px;
   }
+  .fade__gem--notch {
+    top: 22px;
+  }
+  .fade__gem--notch .fade__crystal {
+    transform: scale(0.95);
+    margin-top: 0;
+  }
+
   .fade__left {
-    margin-top: 28px;
+    position: static;
+    order: 1;
+    margin-top: 118px;
+    transform: none;
   }
   .fade__title {
-    font-size: clamp(88px, 30vw, 200px);
+    justify-content: center;
+    font-size: 28vw;
   }
-  .fade__tagline {
-    font-size: 11px;
-    letter-spacing: 0.3em;
-  }
-  .fade__list {
-    width: 100%;
-    margin-top: 22px;
-  }
-  .fade__list li {
-    font-size: 17px;
-  }
-  .fade__media {
+
+  /* a cabeça sobe por cima da parte de baixo das letras */
+  .fade__media--mobile {
     position: relative;
+    order: 2;
     left: auto;
+    bottom: auto;
+    z-index: 2;
     width: calc(100% + 44px);
     height: auto;
-    margin: 104px -22px -1px; /* espaço para o cristal sobre a cabeça */
+    aspect-ratio: 1033 / 1522;
+    margin: calc(-0.13 * (100vw - 32px) * 1522 / 1033 - 8vw) -22px 0;
+    transform: none;
   }
-  .fade__gem--head {
-    display: flex;
-    top: 0;
-    left: 52%;
-    transform: translate(-50%, -82%);
+  .fade__media--mobile .fade__image {
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 88%);
+    mask-image: linear-gradient(to bottom, #000 62%, transparent 88%);
   }
-  .fade__gem--head .fade__crystal {
-    transform: scale(0.9);
-    margin-top: 0;
+
+  /* 3 pontos lado a lado, por cima do fim da camiseta */
+  .fade__list {
+    position: relative;
+    order: 3;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    margin-top: -26%;
+    transform: none;
+  }
+  .fade__list li {
+    padding: 0 0 0 14px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.16em;
+  }
+  .fade__list li:first-child {
+    padding-left: 4px;
+  }
+  .fade__list li + li {
+    border-top: 0;
+    border-left: 1px solid var(--fl);
+  }
+  .fade__num {
+    display: block;
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0;
   }
 }
 
