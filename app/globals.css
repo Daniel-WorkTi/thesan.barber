@@ -637,7 +637,7 @@ em {
   opacity: 0.7;
 }
 .fade__gem--notch {
-  top: -34px;
+  top: -66px; /* cristal e anéis ficam dentro do recorte, acima da linha do "U" */
   left: 50%;
   transform: translateX(-50%);
 }
@@ -847,19 +847,26 @@ em {
     transform: none;
   }
   .fade__list li {
-    padding: 0 0 0 14px;
+    /* texto centrado na coluna; o padding esquerdo extra compensa o espaço que o
+       letter-spacing deixa depois da última letra */
+    padding: 0 4px 0 calc(4px + 0.16em);
+    text-align: center;
     font-family: var(--font-body);
     font-size: 12px;
     font-weight: 400;
     line-height: 1.5;
     letter-spacing: 0.16em;
   }
-  .fade__list li:first-child {
-    padding-left: 4px;
-  }
   .fade__list li + li {
     border-top: 0;
     border-left: 1px solid var(--fl);
+  }
+  @media (max-width: 389px) {
+    .fade__list li {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      padding-left: calc(4px + 0.1em);
+    }
   }
   .fade__num {
     display: block;
