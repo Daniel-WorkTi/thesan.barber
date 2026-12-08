@@ -5,23 +5,24 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Content } from "@/app/content";
 
-// O "vídeo" do topo é uma sequência de 100 imagens WebP desenhadas num <canvas>
+// O "vídeo" do topo é uma sequência de 120 imagens WebP desenhadas num <canvas>
 // (técnica das páginas de produto da Apple): desenhar uma imagem pronta é muito mais leve
 // do que pedir para o navegador pular de um ponto a outro de um vídeo a cada quadro de scroll.
-// - PC: 1280 px de largura, vídeo inteiro (public/hero-frames/v1/desktop)
-// - Celular: recorte central 540×720 em pé (public/hero-frames/v1/mobile)
-const FRAMES = 100;
+// - PC: 1600 px de largura, vídeo inteiro (public/hero-frames/v2/desktop)
+// - Celular: recorte central 810×1080 em pé, na resolução original do vídeo (v2/mobile)
+// Entre dois quadros, o canvas mistura os dois (transição contínua, sem "saltos").
+const FRAMES = 120;
 type FrameSet = "desktop" | "mobile";
 type Drawable = ImageBitmap | HTMLImageElement;
 const framePath = (set: FrameSet, i: number) =>
-  `/hero-frames/v1/${set}/${String(i + 1).padStart(3, "0")}.webp`;
+  `/hero-frames/v2/${set}/${String(i + 1).padStart(3, "0")}.webp`;
 
 // Memória: quantos quadros ficam descomprimidos ao mesmo tempo (janela em volta do scroll).
-// Celular: 20 × 540×720×4 bytes ≈ 31 MB. PC: 16 × 1280×720×4 bytes ≈ 59 MB.
-// (A pasta "v1" muda quando os quadros mudarem: permite cache longo no navegador/CDN.)
-const CACHE = { mobile: 20, desktop: 16 };
-// Resolução máxima do canvas (os quadros têm 540/1280 px; mais do que isso só gasta)
-const DPR_MAX = { mobile: 1.5, desktop: 1 };
+// Celular: 14 × 810×1080×4 bytes ≈ 49 MB. PC: 12 × 1600×900×4 bytes ≈ 69 MB.
+// (A pasta "v2" muda quando os quadros mudarem: permite cache longo no navegador/CDN.)
+const CACHE = { mobile: 14, desktop: 12 };
+// Resolução máxima do canvas (os quadros têm 810/1600 px; mais do que isso só gasta)
+const DPR_MAX = { mobile: 2, desktop: 1.25 };
 const FETCH_CONCURRENCY = 6;
 
 // Linha do tempo do scroll (0 a 1):
@@ -99,6 +100,8 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
     let current = 0; // quadro pedido pelo scroll
     let direction = 1; // sentido do scroll (prioriza os quadros "à frente")
     let drawn = -1;
+    let pos = 0; // posição exata (com fração) pedida pelo scroll
+    let drawnMix = -1;
     let dirty = true; // algo mudou (scroll, quadro novo pronto, tamanho)
     let resized = true; // o canvas mudou de tamanho: redesenha mesmo se o quadro for igual
     let ready = false;
@@ -211,6 +214,13 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
       }
     };
 
+    // posição com fração: o quadro base decide o que baixar/descomprimir; a fração, a mistura
+    const setPos = (f: number) => {
+      pos = f;
+      dirty = true;
+      setCurrent(Math.floor(f));
+    };
+
     const setCurrent = (f: number) => {
       if (f === current) return;
       direction = f > current ? 1 : -1;
@@ -261,9 +271,17 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
     const draw = () => {
       if (!dirty) return;
       dirty = false;
-      const idx = nearest(current);
+      // quadro de baixo e o seguinte; se os dois estão prontos, mistura pela fração do scroll
+      const base = Math.min(FRAMES - 1, Math.floor(pos));
+      const next = bitmaps.get(base + 1);
+      let mix = Math.round((pos - base) * 16) / 16; // 16 passos: invisível e poupa redesenhos
+      let idx = base;
+      if (!bitmaps.has(base) || (mix > 0 && !next)) {
+        idx = nearest(Math.round(pos));
+        mix = 0;
+      }
       if (idx < 0) return; // nada pronto ainda: o pôster continua visível
-      if (idx === drawn && !resized) return;
+      if (idx === drawn && mix === drawnMix && !resized) return;
       resized = false;
       const img = bitmaps.get(idx)!;
       const W = canvas.width;
@@ -279,6 +297,11 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
       c.fillStyle = "#fff";
       c.fillRect(0, 0, W, H);
       c.drawImage(img, dx, dy, dw, dh);
+      if (mix > 0 && next) {
+        c.globalAlpha = mix;
+        c.drawImage(next, dx, dy, dw, dh);
+        c.globalAlpha = 1;
+      }
 
       // No PC: esfuma as laterais e o topo para o branco. O fundo do vídeo já é branco.
       if (!portrait) {
@@ -301,6 +324,7 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
         c.fillRect(0, dy, W, fy);
       }
       drawn = idx;
+      drawnMix = mix;
       if (!ready) {
         ready = true;
         canvas.classList.add("is-ready"); // o canvas cobre o pôster
@@ -359,7 +383,7 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
         {
           f: FRAMES - 1,
           duration: VIDEO_END,
-          onUpdate: () => setCurrent(Math.round(state.f)),
+          onUpdate: () => setPos(state.f),
         },
         0,
       )
