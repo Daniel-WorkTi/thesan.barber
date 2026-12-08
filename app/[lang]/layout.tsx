@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond } from "next/font/google";
 import localFont from "next/font/local";
 import Preloader from "@/components/Preloader";
 import { defaultLocale, getContent, hasLocale, htmlLang, locales, ogLocale, site } from "../content";
@@ -22,13 +21,6 @@ const body = localFont({
     { path: "../fonts/satoshi-500.woff2", weight: "500" },
     { path: "../fonts/satoshi-700.woff2", weight: "700" },
   ],
-});
-// Serifada fina e elegante (itálico de alto contraste), usada nos destaques
-const script = Cormorant_Garamond({
-  variable: "--font-script",
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  style: ["italic"],
 });
 
 // Gera /pt e /en como páginas estáticas
@@ -80,7 +72,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   return (
-    <html lang={htmlLang[hasLocale(lang) ? lang : defaultLocale]} className={`${display.variable} ${body.variable} ${script.variable}`}
+    <html lang={htmlLang[hasLocale(lang) ? lang : defaultLocale]} className={`${display.variable} ${body.variable}`}
       suppressHydrationWarning // a classe "intro-seen" é adicionada pelo script abaixo, antes do React
     >
       <body>

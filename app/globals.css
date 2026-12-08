@@ -34,7 +34,7 @@
 
   --font-display: var(--font-general), system-ui, sans-serif;
   --font-body: var(--font-satoshi), system-ui, sans-serif;
-  --font-italic: var(--font-script), Georgia, serif;
+  --font-italic: var(--font-body); /* destaques: a mesma letra simples dos textos, fina */
 
   --pad-x: 40px;
   --max: 1120px;
@@ -84,9 +84,10 @@ p {
 
 em {
   font-family: var(--font-italic);
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-style: normal;
+  font-weight: 400; /* fina */
+  font-size: 0.86em; /* menor que o resto do título */
+  letter-spacing: -0.02em;
 }
 
 .container {
@@ -467,9 +468,9 @@ em {
 .welcome-hero__kicker {
   margin-bottom: 0.4em;
   font-family: var(--font-italic);
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(32px, 4.8vw, 72px);
+  font-weight: 400;
+  font-size: clamp(18px, 2vw, 28px);
+  letter-spacing: 0.02em;
   line-height: 1;
   color: var(--muted);
   opacity: 0;
@@ -1323,9 +1324,9 @@ html.is-locked {
 .reviews__top .heading em {
   display: block;
   font-family: var(--font-italic);
-  font-weight: 500;
-  font-size: 1.14em;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  font-size: 0.8em;
+  letter-spacing: -0.02em;
 }
 
 /* Selo do Google */
@@ -1881,8 +1882,8 @@ html.is-locked {
   gap: 18px;
   margin: 26px 0 16px;
   font-family: var(--font-italic);
-  font-size: clamp(30px, 3vw, 46px);
-  font-style: italic;
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 400;
   line-height: 1.1;
   color: var(--black);
 }
@@ -2032,9 +2033,8 @@ html.is-locked {
   padding-left: 22px;
   border-left: 1px solid rgba(255, 255, 255, 0.2);
   font-family: var(--font-italic);
-  font-size: clamp(24px, 2.2vw, 34px);
-  font-style: italic;
-  font-weight: 500;
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-weight: 400;
   line-height: 1.1;
   white-space: nowrap;
   color: var(--white);
@@ -2844,5 +2844,12 @@ html:not(.intro-seen):has(.preloader:not(.is-leaving)) {
   .carousel__track > .cut {
     flex-basis: 80vw;
     scroll-snap-align: center;
+  }
+}
+
+/* no celular, "Sente-se em casa." um pouco menor para caber numa linha */
+@media (max-width: 809px) {
+  .hero h1 em {
+    font-size: 0.68em;
   }
 }
