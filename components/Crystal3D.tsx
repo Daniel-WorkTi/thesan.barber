@@ -78,7 +78,10 @@ export default function Crystal3D({ className }: { className?: string }) {
     const hasWebGL = () => {
       try {
         const c = document.createElement("canvas");
-        return !!(c.getContext("webgl2") || c.getContext("webgl"));
+        const gl = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
+        // liberta já o contexto de teste para não ocupar um dos poucos contextos WebGL do browser
+        gl?.getExtension("WEBGL_lose_context")?.loseContext();
+        return !!gl;
       } catch {
         return false;
       }

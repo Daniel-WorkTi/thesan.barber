@@ -22,7 +22,7 @@ const framePath = (set: FrameSet, i: number) =>
 const CACHE = { mobile: 20, desktop: 16 };
 // Resolução máxima do canvas (os quadros têm 540/1280 px; mais do que isso só gasta)
 const DPR_MAX = { mobile: 1.5, desktop: 1 };
-const FETCH_CONCURRENCY = 4;
+const FETCH_CONCURRENCY = 6;
 
 // Linha do tempo do scroll (0 a 1):
 // 0 → VIDEO_END: sequência; FADE_START → VIDEO_END: fade para branco;
@@ -55,6 +55,8 @@ const STORY_FADE = 0.05;
 declare global {
   interface Window {
     __heroProgress?: number;
+    // downloads começados pelo script do layout, antes do React (ver app/[lang]/layout.tsx)
+    __heroPrefetch?: { set: FrameSet; blobs: Record<number, Promise<Blob> | null | undefined> };
   }
 }
 const report = (p: number) => {
@@ -79,7 +81,7 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
 
     // ---------- Motor da sequência ----------
     // 1. Baixa os arquivos (comprimidos, ~10 KB cada) começando pelos quadros mais perto da
-    //    posição atual do scroll, 4 de cada vez. Os arquivos ficam guardados (100 × ~10 KB).
+    //    posição atual do scroll, 6 de cada vez. Os arquivos ficam guardados (100 × ~10 KB).
     // 2. Só DESCOMPRIME (imagem pronta para desenhar, ~1,5–3,5 MB cada) uma janela de quadros
     //    em volta da posição atual; os que se afastam são liberados da memória.
     // 3. Desenha só quando o quadro muda. Enquanto nenhum quadro está pronto, o pôster
@@ -126,11 +128,15 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
         fetching.add(i);
         const mySet = set;
         const signal = abort.signal;
-        fetch(framePath(set, i), { signal })
-          .then((r) => {
+        // aproveita o download já começado pelo script do layout (só serve uma vez)
+        const pre = window.__heroPrefetch;
+        const early = pre?.set === set ? pre.blobs[i] : null;
+        if (pre) pre.blobs[i] = null;
+        (early ??
+          fetch(framePath(set, i), { signal }).then((r) => {
             if (!r.ok) throw new Error(String(r.status));
             return r.blob();
-          })
+          }))
           .then((b) => {
             if (mySet !== set) return;
             blobs[i] = b;

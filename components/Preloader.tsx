@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // Tela de abertura: prepara a experiência antes de mostrar o site. Espera os recursos
-// essenciais — os 100 arquivos da animação do topo (+ o 1º quadro pronto na tela), as
+// essenciais — o início da animação do topo (HERO_ENOUGH dos arquivos + o 1º quadro pronto na tela), as
 // fontes e a primeira tela — e mostra o progresso REAL deles. O que não é essencial
 // (foto do topo, galeria, Instagram, cristal 3D do rodapé) carrega depois, sob demanda.
 // Peso no número mostrado: animação 85%, página 10%, fontes 5%.
@@ -11,7 +11,10 @@ import { useEffect, useRef, useState } from "react";
 // de tempo e, no pior caso, o site abre em MAX_MS (o pôster da animação já está na tela).
 const MIN_MS = 700; // não "pisca" quando tudo já está em cache
 const PAGE_MAX_MS = 4000; // não depende só do evento "load" (pode demorar por um recurso lento)
-const MAX_MS = 12000; // rede muito lenta: entra no site mesmo assim
+const MAX_MS = 8000; // rede muito lenta: entra no site mesmo assim
+// Parte da animação que precisa estar baixada para abrir. Os quadros chegam pela ordem do
+// scroll (do 1º em diante); o resto continua a baixar por trás, à frente da pessoa.
+const HERO_ENOUGH = 0.4;
 
 export default function Preloader({ label }: { label: string }) {
   const [progress, setProgress] = useState(0);
@@ -23,7 +26,7 @@ export default function Preloader({ label }: { label: string }) {
     // abertura já vista nesta sessão: não repete (ver script no layout)
     // (o CSS já a esconde com .intro-seen; nada a fazer aqui)
     if (document.documentElement.classList.contains("intro-seen")) return;
-    let hero = document.querySelector(".scroll-hero") ? (window.__heroProgress ?? 0) : 1;
+    let hero = document.querySelector(".scroll-hero") ? Math.min(1, (window.__heroProgress ?? 0) / HERO_ENOUGH) : 1;
     let page = document.readyState === "complete" ? 1 : 0;
     let fonts = 0;
     let finished = false;
@@ -50,7 +53,7 @@ export default function Preloader({ label }: { label: string }) {
     };
 
     const onHero = (e: Event) => {
-      hero = (e as CustomEvent<number>).detail;
+      hero = Math.min(1, (e as CustomEvent<number>).detail / HERO_ENOUGH);
       update();
     };
     const onLoad = () => {
