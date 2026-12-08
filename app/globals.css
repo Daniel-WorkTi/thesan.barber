@@ -2592,6 +2592,11 @@ html.is-locked {
   animation-delay: -1s;
 }
 
+/* parado enquanto os cristais estão escondidos (durante a animação do topo) */
+.scroll-hero__gems:not(.is-active) img {
+  animation-play-state: paused;
+}
+
 @keyframes gem-float {
   from {
     transform: translateY(-6%) rotate(-4deg);

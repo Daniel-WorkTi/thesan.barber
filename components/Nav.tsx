@@ -11,7 +11,12 @@ export default function Nav({ lang, nav, ui }: { lang: Locale; nav: Content["nav
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    // só avisa o React quando o estado muda (passou/voltou dos 40px), não a cada pixel
+    let last: boolean | null = null;
+    const onScroll = () => {
+      const now = window.scrollY > 40;
+      if (now !== last) setScrolled((last = now));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

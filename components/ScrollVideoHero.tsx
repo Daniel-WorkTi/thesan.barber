@@ -342,7 +342,9 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
           trigger: section,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.35, // acompanha o dedo de perto, com só um pouco de suavização
+          // Toque: a rolagem nativa do celular já tem inércia suave, então segue o dedo quase
+          // direto (0.15 s). Mouse/roda: a roda anda "aos saltos", 0.35 s suaviza sem atrasar.
+          scrub: window.matchMedia("(pointer: coarse)").matches ? 0.15 : 0.35,
         },
       });
 
@@ -357,6 +359,15 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
       )
         .fromTo(white, { opacity: 0 }, { opacity: 1, duration: VIDEO_END - FADE_START }, FADE_START)
         .set(tl, {}, 1); // garante que a linha do tempo vai até 1
+
+      // O balanço contínuo dos cristais só roda no trecho em que eles aparecem
+      const gemsBox = section.querySelector<HTMLElement>(".scroll-hero__gems");
+      ScrollTrigger.create({
+        trigger: section,
+        start: () => `top+=${(section.offsetHeight - window.innerHeight) * GEMS_START} top`,
+        end: "bottom top",
+        toggleClass: { targets: gemsBox!, className: "is-active" },
+      });
 
       // Cristais: surgem de baixo, sobem e crescem como se viessem na direção de quem rola a página
       gsap.utils.toArray<HTMLElement>(".scroll-hero__gem", section).forEach((el, i) => {
@@ -411,9 +422,8 @@ export default function ScrollVideoHero({ story, welcome }: { story: Content["st
     <section ref={sectionRef} className="scroll-hero">
       <div className="scroll-hero__sticky">
         {/* Pôster: 1º quadro, visível na hora (e se algo falhar). Só baixa a versão da tela. */}
-        <picture className="scroll-hero__poster" aria-hidden>
+        <picture className="scroll-hero__poster">
           <source media="(max-aspect-ratio: 1/1)" srcSet={framePath("mobile", 0)} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={framePath("desktop", 0)} alt="" fetchPriority="high" decoding="async" />
         </picture>
         <canvas ref={canvasRef} className="scroll-hero__video" aria-hidden />

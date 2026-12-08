@@ -2,6 +2,20 @@
 
 import { useEffect, useRef, type ElementType, type ReactNode } from "react";
 
+// Um único IntersectionObserver para todos os <Reveal> da página (antes era um por elemento,
+// ~40 observadores). Cada elemento entra uma vez e deixa de ser observado.
+let shared: IntersectionObserver | null = null;
+const observer = () =>
+  (shared ??= new IntersectionObserver(
+    (entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("is-visible");
+        shared!.unobserve(e.target);
+      }),
+    { rootMargin: "0px 0px -10% 0px" },
+  ));
+
 // Fade + subida suave quando o elemento entra na tela (equivalente às animações "appear" do Framer).
 export default function Reveal({
   children,
@@ -19,17 +33,9 @@ export default function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("is-visible");
-          io.disconnect();
-        }
-      },
-      { rootMargin: "0px 0px -10% 0px" },
-    );
+    const io = observer();
     io.observe(el);
-    return () => io.disconnect();
+    return () => io.unobserve(el);
   }, []);
 
   return (
