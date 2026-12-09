@@ -827,21 +827,23 @@ em {
     order: 3;
     z-index: 3;
     display: grid;
+    /* 3 colunas iguais, da margem do "THE ART OF BARBERING" até a do "THE SAN" */
     grid-template-columns: repeat(3, 1fr);
-    width: 100%;
-    margin-top: -26%;
+    align-self: stretch;
+    width: auto;
+    margin: -26% 4px 0;
     transform: none;
   }
   .fade__list li {
-    /* texto centrado na coluna; o padding esquerdo extra compensa o espaço que o
-       letter-spacing deixa depois da última letra */
-    padding: 0 4px 0 calc(4px + 0.16em);
+    padding: 0 4px;
     text-align: center;
+    white-space: pre; /* cada ponto em exatamente 2 linhas */
     font-family: var(--font-body);
     font-size: 12px;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.5;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
+    color: var(--black);
   }
   .fade__list li + li {
     border-top: 0;
@@ -849,9 +851,8 @@ em {
   }
   @media (max-width: 389px) {
     .fade__list li {
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      padding-left: calc(4px + 0.1em);
+      font-size: 10px;
+      letter-spacing: 0.06em;
     }
   }
   .fade__num {
@@ -864,28 +865,45 @@ em {
   }
 }
 
-/* Variante "PRÓTESE.": modo escuro (cartão preto, letras brancas), título mais comprido,
-   foto em pé (a mesma no PC e no celular), um parágrafo e o botão de avaliação */
+/* Variante "PRÓTESE.": título mais comprido, a mesma foto de perfil no PC e no celular,
+   um parágrafo e o botão de avaliação. No PC é escura (cartão preto, letras brancas);
+   no celular fica branca como a FADE. */
 .fade-sec--long {
-  --fbg: #0b0b0b;
-  --fl: rgba(255, 255, 255, 0.16);
-  --fade-ar: 1 / 1;
-  --fade-arm: 1 / 1;
-  --fade-pull: calc(-0.07 * (100vw - 32px) - 7vw);
+  --fade-ar: 1428 / 2000;
+  --fade-arm: 1428 / 2000;
+  --fade-pull: calc(-0.06 * (100vw - 32px) * 2000 / 1428 - 5vw);
   padding-bottom: clamp(56px, 6vw, 96px);
 }
 .fade-sec--long .fade {
   height: clamp(680px, 54vw, 900px);
 }
-.fade-sec--long .fade__kicker,
-.fade-sec--long .fade__brand,
-.fade-sec--long .fade__tagline,
-.fade-sec--long .fade__list li {
-  color: rgba(255, 255, 255, 0.92);
-}
 .fade-sec--long .fade__title {
   font-size: clamp(64px, 7vw, 124px);
-  color: var(--white);
+}
+/* PC: cada ponto numa linha só */
+@media (min-width: 1024px) {
+  .fade-sec--long .fade__list li {
+    white-space: nowrap;
+    font-size: clamp(14px, 1.3vw, 21px);
+  }
+}
+@media (min-width: 1024px) {
+  .fade-sec--long {
+    --fbg: #0b0b0b;
+    --fl: rgba(255, 255, 255, 0.16);
+  }
+  .fade-sec--long .fade__kicker,
+  .fade-sec--long .fade__brand,
+  .fade-sec--long .fade__tagline,
+  .fade-sec--long .fade__list li {
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .fade-sec--long .fade__title {
+    color: var(--white);
+  }
+  .fade-sec--long .fade__copy {
+    color: rgba(255, 255, 255, 0.68);
+  }
 }
 .fade-sec--long .fade__left {
   width: min(32%, 460px);
@@ -894,7 +912,7 @@ em {
   left: 54%;
   height: 88%;
 }
-/* a foto corta no ombro (direita) e embaixo: as bordas somem no preto */
+/* a foto corta no ombro (direita) e embaixo: as bordas somem no fundo */
 .fade-sec--long .fade__media--desktop .fade__image {
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 80%, transparent 97%),
     linear-gradient(to bottom, #000 78%, transparent 99%);
@@ -908,7 +926,7 @@ em {
   font-family: var(--font-body);
   font-size: clamp(14px, 1.1vw, 16px);
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.68);
+  color: var(--muted);
 }
 .fade__cta {
   display: inline-flex;
