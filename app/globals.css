@@ -963,9 +963,10 @@ em {
   }
   .fade-sec--long .fade__copy {
     order: 4;
-    margin-top: 28px;
+    align-self: stretch;
+    margin: 28px 4px 0; /* mesma margem do "THE ART OF BARBERING" */
     font-size: 15px;
-    text-align: center;
+    text-align: left;
   }
   .fade-sec--long .fade__cta {
     order: 5;
