@@ -162,6 +162,20 @@ const en = {
     tagline: "Precision is everything.",
     points: ["Natural texture", "Precise fade", "Sharp line-up"],
     imageAlt: "Young man in profile with a short textured cut and a skin fade on the sides",
+    image: "/images/fade/avatar.webp",
+    imageMobile: "/images/fade/avatar-mobile.webp",
+  },
+
+  // Secção "PRÓTESE." (mesmo cartão da FADE, logo depois dela)
+  hair: {
+    kicker: "The art of barbering — 02",
+    brand: "The San",
+    title: "Hair",
+    tagline: "Hair systems that look natural.",
+    points: ["Natural look", "Undetectable", "Made for you"],
+    imageAlt: "Man with a natural-looking hair system brushing his hair",
+    image: "/images/protese/avatar.webp",
+    imageMobile: "/images/protese/avatar-mobile.webp",
   },
 
   ticker: ["Fades", "Haircuts", "Beard therapy", "Kids' cuts", "Eyebrows", "Highlights & platinum", "Hair systems", "Brazilian vibe"],
@@ -444,6 +458,19 @@ const pt: Content = {
     tagline: "Precision is everything.",
     points: ["Textura natural", "Degradê preciso", "Contorno definido"],
     imageAlt: "Jovem de perfil com corte curto texturizado e degradê rente nas laterais",
+    image: "/images/fade/avatar.webp",
+    imageMobile: "/images/fade/avatar-mobile.webp",
+  },
+
+  hair: {
+    kicker: "The art of barbering — 02",
+    brand: "The San",
+    title: "Prótese",
+    tagline: "Prótese capilar com aspecto natural.",
+    points: ["Aspecto natural", "Indetectável", "Feita para você"],
+    imageAlt: "Homem com prótese capilar de aspecto natural penteando o cabelo",
+    image: "/images/protese/avatar.webp",
+    imageMobile: "/images/protese/avatar-mobile.webp",
   },
 
   ticker: ["Degradê", "Cortes", "Barba terapêutica", "Corte infantil", "Sobrancelha", "Luzes e platinado", "Prótese capilar", "Vibe brasileira"],

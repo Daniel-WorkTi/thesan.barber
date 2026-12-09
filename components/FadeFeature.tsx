@@ -26,9 +26,18 @@ function Gem({ className }: { className: string }) {
   );
 }
 
-export default function FadeFeature({ fade }: { fade: Content["fade"] }) {
+// Usado duas vezes: "FADE." e "PRÓTESE." (variant "long" = título mais comprido, letras menores)
+export default function FadeFeature({
+  fade,
+  id,
+  variant,
+}: {
+  fade: Content["fade"];
+  id: string;
+  variant?: "long";
+}) {
   return (
-    <section className="fade-sec" aria-labelledby="fade-title">
+    <section className={`fade-sec${variant ? ` fade-sec--${variant}` : ""}`} aria-labelledby={`${id}-title`}>
       <div className="fade">
         <span className="fade__notch" aria-hidden="true" />
         <Gem className="fade__gem--notch" />
@@ -37,7 +46,7 @@ export default function FadeFeature({ fade }: { fade: Content["fade"] }) {
         <p className="fade__brand">{fade.brand}</p>
 
         <div className="fade__left">
-          <h2 id="fade-title" className="fade__title">
+          <h2 id={`${id}-title`} className="fade__title">
             {fade.title}
             <span className="sr-only">.</span>
             <span className="fade__dot" aria-hidden="true" />
@@ -55,10 +64,10 @@ export default function FadeFeature({ fade }: { fade: Content["fade"] }) {
 
         {/* PC: camiseta preta. Celular: foto em pé com camiseta branca, que some no branco */}
         <div className="fade__media fade__media--desktop">
-          <Image src="/images/fade/avatar.webp" alt={fade.imageAlt} fill sizes="46vw" className="fade__image" />
+          <Image src={fade.image} alt={fade.imageAlt} fill sizes="46vw" className="fade__image" />
         </div>
         <div className="fade__media fade__media--mobile">
-          <Image src="/images/fade/avatar-mobile.webp" alt={fade.imageAlt} fill sizes="100vw" className="fade__image" />
+          <Image src={fade.imageMobile} alt={fade.imageAlt} fill sizes="100vw" className="fade__image" />
         </div>
       </div>
     </section>

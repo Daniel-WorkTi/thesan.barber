@@ -35,7 +35,7 @@ const HERO_MOBILE_SIZES = "150vw";
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const { ui, nav, hero, welcome, fade, ticker, intro, services, gallery, reviews, instagram, cta, footer } = getContent(lang);
+  const { ui, nav, hero, welcome, fade, hair, ticker, intro, services, gallery, reviews, instagram, cta, footer } = getContent(lang);
   const ig = site.instagram;
 
   // Foto do hero com versões diferentes (art direction): no celular, um recorte vertical
@@ -122,20 +122,31 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
         {/* INTRO */}
         <section className="section" id="about">
-          <div className="container split">
-            <Reveal>
+          {/* PC: título e o fim do texto à esquerda; começo do texto e números à direita.
+              Celular: tudo numa coluna, na ordem de leitura. */}
+          <div className="container split story">
+            <Reveal className="story__head">
               <Eyebrow>{intro.eyebrow}</Eyebrow>
               <h2 className="heading">
                 {intro.titleStart} <em>{intro.titleItalic}</em> {intro.titleEnd}
               </h2>
             </Reveal>
-            <Reveal delay={120}>
-              {intro.copy.map((t) => (
+            <Reveal delay={120} className="story__a">
+              {intro.copy.slice(0, 2).map((t) => (
+                <p key={t} className="copy">
+                  {t}
+                </p>
+              ))}
+            </Reveal>
+            <Reveal delay={180} className="story__b">
+              {intro.copy.slice(2).map((t) => (
                 <p key={t} className="copy">
                   {t}
                 </p>
               ))}
               <p className="copy copy--signature">{intro.signature}</p>
+            </Reveal>
+            <Reveal delay={240} className="story__stats">
               <div className="stats">
                 {intro.stats.map((s) => (
                   <div key={s.label}>
@@ -201,7 +212,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </section>
 
         {/* FADE. (avatar com o cristal + os 3 pontos do corte) */}
-        <FadeFeature fade={fade} />
+        <FadeFeature fade={fade} id="fade" />
+        <FadeFeature fade={hair} id="hair" variant="long" />
 
         <CrystalDivider />
 

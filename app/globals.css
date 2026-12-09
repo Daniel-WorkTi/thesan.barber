@@ -728,7 +728,7 @@ em {
   left: 53%;
   z-index: 1;
   height: 90%;
-  aspect-ratio: 1263 / 1246;
+  aspect-ratio: var(--fade-ar, 1263 / 1246);
   transform: translateX(-50%);
 }
 .fade__image {
@@ -812,8 +812,8 @@ em {
     z-index: 2;
     width: calc(100% + 44px);
     height: auto;
-    aspect-ratio: 1033 / 1522;
-    margin: calc(-0.13 * (100vw - 32px) * 1522 / 1033 - 8vw) -22px 0;
+    aspect-ratio: var(--fade-arm, 1033 / 1522);
+    margin: var(--fade-pull, calc(-0.13 * (100vw - 32px) * 1522 / 1033 - 8vw)) -22px 0;
     transform: none;
   }
   .fade__media--mobile .fade__image {
@@ -861,6 +861,22 @@ em {
     font-size: 22px;
     font-weight: 600;
     letter-spacing: 0;
+  }
+}
+
+/* Variante "PRÓTESE.": título mais comprido (letras menores) e outras proporções de foto */
+.fade-sec--long {
+  --fade-ar: 1 / 1;
+  --fade-arm: 1428 / 2000;
+  --fade-pull: calc(-0.06 * (100vw - 32px) * 2000 / 1428 - 5vw);
+  padding-top: clamp(40px, 4vw, 70px);
+}
+.fade-sec--long .fade__title {
+  font-size: clamp(64px, 7.4vw, 128px);
+}
+@media (max-width: 1023px) {
+  .fade-sec--long .fade__title {
+    font-size: 17vw;
   }
 }
 
@@ -1156,6 +1172,17 @@ em {
   gap: 80px;
   align-items: start;
 }
+
+/* "Nossa história" no PC: o fim do texto continua por baixo do título */
+.story {
+  grid-template-rows: auto auto 1fr;
+  row-gap: 40px;
+}
+.story__head { grid-column: 1; grid-row: 1; }
+.story__a { grid-column: 2; grid-row: 1 / 3; }
+.story__b { grid-column: 1; grid-row: 2 / 4; }
+.story__stats { grid-column: 2; grid-row: 3; }
+.story .stats { margin-top: 0; }
 
 .stats {
   display: grid;
@@ -2584,6 +2611,17 @@ html.is-locked {
 
 /* ---------- Mobile ---------- */
 @media (max-width: 809px) {
+  .story {
+    grid-template-rows: none;
+    row-gap: 0;
+  }
+  .story > * {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .story__a + .story__b {
+    margin-top: -16px; /* os parágrafos seguem com o espaçamento normal entre eles */
+  }
   :root {
     --pad-x: 20px;
   }
