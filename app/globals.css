@@ -864,19 +864,98 @@ em {
   }
 }
 
-/* Variante "PRÓTESE.": título mais comprido (letras menores) e outras proporções de foto */
+/* Variante "PRÓTESE.": modo escuro (cartão preto, letras brancas), título mais comprido,
+   foto em pé (a mesma no PC e no celular), um parágrafo e o botão de avaliação */
 .fade-sec--long {
+  --fbg: #0b0b0b;
+  --fl: rgba(255, 255, 255, 0.16);
   --fade-ar: 1 / 1;
-  --fade-arm: 1428 / 2000;
-  --fade-pull: calc(-0.06 * (100vw - 32px) * 2000 / 1428 - 5vw);
-  padding-top: clamp(40px, 4vw, 70px);
+  --fade-arm: 1 / 1;
+  --fade-pull: calc(-0.07 * (100vw - 32px) - 7vw);
+  padding-bottom: clamp(56px, 6vw, 96px);
+}
+.fade-sec--long .fade {
+  height: clamp(680px, 54vw, 900px);
+}
+.fade-sec--long .fade__kicker,
+.fade-sec--long .fade__brand,
+.fade-sec--long .fade__tagline,
+.fade-sec--long .fade__list li {
+  color: rgba(255, 255, 255, 0.92);
 }
 .fade-sec--long .fade__title {
-  font-size: clamp(64px, 7.4vw, 128px);
+  font-size: clamp(64px, 7vw, 124px);
+  color: var(--white);
 }
+.fade-sec--long .fade__left {
+  width: min(32%, 460px);
+}
+.fade-sec--long .fade__media {
+  left: 54%;
+  height: 88%;
+}
+/* a foto corta no ombro (direita) e embaixo: as bordas somem no preto */
+.fade-sec--long .fade__media--desktop .fade__image {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 80%, transparent 97%),
+    linear-gradient(to bottom, #000 78%, transparent 99%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 80%, transparent 97%),
+    linear-gradient(to bottom, #000 78%, transparent 99%);
+  mask-composite: intersect;
+}
+.fade__copy {
+  margin: clamp(18px, 2vw, 28px) 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.68);
+}
+.fade__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: clamp(20px, 2vw, 30px);
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+.fade__cta:hover {
+  background: var(--accent-hover);
+}
+
 @media (max-width: 1023px) {
+  .fade-sec--long .fade {
+    height: auto;
+  }
+  /* no celular a ordem é: título, foto, 3 pontos, parágrafo e botão */
+  .fade-sec--long .fade__left {
+    display: contents;
+  }
   .fade-sec--long .fade__title {
+    order: 1;
+    margin-top: 118px;
     font-size: 17vw;
+  }
+  .fade-sec--long .fade__copy {
+    order: 4;
+    margin-top: 28px;
+    font-size: 15px;
+    text-align: center;
+  }
+  .fade-sec--long .fade__cta {
+    order: 5;
+    margin-top: 22px;
+  }
+  .fade-sec--long .fade__media {
+    left: auto;
+    height: auto;
   }
 }
 

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Content } from "@/app/content";
+import { site, type Content } from "@/app/content";
 
 // Secção "FADE.": cartão branco com contorno fino, um "recorte" em cima com o cristal verde
 // (o mesmo cristal girando do resto do site) a flutuar sobre a cabeça do avatar, o título gigante à esquerda e os 3 pontos do corte à
@@ -32,7 +32,7 @@ export default function FadeFeature({
   id,
   variant,
 }: {
-  fade: Content["fade"];
+  fade: Content["fade"] & { copy?: string; cta?: string };
   id: string;
   variant?: "long";
 }) {
@@ -52,6 +52,12 @@ export default function FadeFeature({
             <span className="fade__dot" aria-hidden="true" />
           </h2>
           <p className="fade__tagline">{fade.tagline}</p>
+          {fade.copy && <p className="fade__copy">{fade.copy}</p>}
+          {fade.cta && (
+            <a href={site.bookingUrl} className="fade__cta" target="_blank" rel="noreferrer">
+              {fade.cta} <span aria-hidden="true">→</span>
+            </a>
+          )}
         </div>
 
         <ol className="fade__list">
