@@ -142,6 +142,17 @@ em {
   line-height: 1.6;
 }
 
+/* vários parágrafos seguidos (ex.: "Nossa história") */
+.copy + .copy {
+  margin-top: 1em;
+}
+
+/* frase de assinatura no fim do texto */
+.copy--signature {
+  color: var(--black);
+  font-weight: 500;
+}
+
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;

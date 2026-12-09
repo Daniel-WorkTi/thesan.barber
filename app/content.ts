@@ -168,11 +168,17 @@ const en = {
 
   intro: {
     eyebrow: "Our story",
-    titleStart: "Ten years of craft,",
-    titleItalic: "Brazilian",
-    titleEnd: "at heart.",
-    copy:
-      "San has spent the last 10 years behind the chair, and he brought to Lisbon what the job taught him: a barbershop is about more than hair. It’s where you slow down, laugh, hear good music and look in the mirror standing a little taller. The San was born from that — the sharp technique of someone who cuts every day, and the Brazilian warmth of someone who welcomes you like family.",
+    titleStart: "More than a haircut.",
+    titleItalic: "An experience",
+    titleEnd: "with identity.",
+    copy: [
+      "The San Barber was born in 2020 from a passion for barbering, with the purpose of offering much more than a service: an experience of care, identity and self-esteem.",
+      "We are a space for men and boys, 100% inclusive, where every appointment is thought through individually, respecting each client’s style, personality and needs.",
+      "Our work goes beyond traditional cuts. We also work with hair systems, offering personalised solutions for anyone looking to regain confidence, value their image and feel good about themselves.",
+      "We believe every person has their own identity, and that taking care of your appearance is also a form of expression.",
+      "We bring together technique, creativity, professionalism and warmth in a space ready to welcome everyone with attention and excellence.",
+    ],
+    signature: "The San Barber. Your style, your identity, our essence.",
     stats: [
       { value: "10", label: "Years behind the chair" },
       { value: "5.0", label: "Google rating" },
@@ -444,11 +450,17 @@ const pt: Content = {
 
   intro: {
     eyebrow: "Nossa história",
-    titleStart: "Dez anos de cadeira,",
-    titleItalic: "coração",
-    titleEnd: "brasileiro.",
-    copy:
-      "Há 10 anos o San vive atrás da cadeira, e trouxe para Lisboa o que o ofício ensinou: barbearia não é só cabelo. É o lugar onde você desacelera, conversa, ouve uma boa música e se olha no espelho com outra postura. A The San nasceu disso — a técnica afiada de quem corta todos os dias e o acolhimento brasileiro de quem recebe você como se fosse de casa.",
+    titleStart: "Mais que um corte.",
+    titleItalic: "Uma experiência",
+    titleEnd: "com identidade.",
+    copy: [
+      "A The San Barber nasceu da paixão pela barbearia em 2020 e junto com o propósito de oferecer muito mais do que um serviço: uma experiência de cuidado, identidade e autoestima.",
+      "Somos um espaço dedicado ao público masculino adulto e infantil, 100% inclusivo, onde cada atendimento é pensado de forma individual, respeitando o estilo, a personalidade e as necessidades de cada cliente.",
+      "Nossa atuação vai além dos cortes tradicionais. Trabalhamos também com prótese capilar, oferecendo soluções personalizadas para quem busca recuperar a confiança, valorizar sua imagem e se sentir bem consigo mesmo.",
+      "Acreditamos que cada pessoa tem sua própria identidade e que cuidar da aparência é também uma forma de expressão.",
+      "Unimos técnica, criatividade, profissionalismo e acolhimento em um ambiente preparado para receber todos com atenção e excelência.",
+    ],
+    signature: "The San Barber. Seu estilo, sua identidade, nossa essência.",
     stats: [
       { value: "10", label: "Anos de experiência" },
       { value: "5,0", label: "Nota no Google" },

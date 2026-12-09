@@ -130,7 +130,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </h2>
             </Reveal>
             <Reveal delay={120}>
-              <p className="copy">{intro.copy}</p>
+              {intro.copy.map((t) => (
+                <p key={t} className="copy">
+                  {t}
+                </p>
+              ))}
+              <p className="copy copy--signature">{intro.signature}</p>
               <div className="stats">
                 {intro.stats.map((s) => (
                   <div key={s.label}>
