@@ -83,6 +83,8 @@ export const site = {
 const en = {
   meta: {
     title: "The San Barber · Brazilian Barbershop in Lisbon",
+    // título que aparece quando o link é partilhado (WhatsApp, Instagram, Facebook)
+    shareTitle: "The San Barber · Results that speak for themselves",
     description:
       "Brazilian barbershop in Lisbon, 10 years behind the chair. Sharp fades, hot towel beards and kids' cuts in São Domingos de Benfica. 5.0 on Google.",
     keywords: [
@@ -415,6 +417,7 @@ export type Content = typeof en;
 const pt: Content = {
   meta: {
     title: "The San Barber · Barbearia Brasileira em Lisboa",
+    shareTitle: "The San Barber · Resultado que fala por si",
     description:
       "Barbearia brasileira em Lisboa, 10 anos de experiência. Degradê na régua, barba com toalha quente e corte infantil em São Domingos de Benfica. Nota 5,0.",
     keywords: [

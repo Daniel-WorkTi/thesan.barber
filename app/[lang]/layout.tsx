@@ -60,13 +60,13 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       type: "website",
       url: `/${locale}`,
       siteName: site.name,
-      title: meta.title,
+      title: meta.shareTitle,
       description: meta.description,
       locale: ogLocale[locale],
       alternateLocale: locales.filter((l) => l !== locale).map((l) => ogLocale[l]),
       images: [ogImage],
     },
-    twitter: { card: "summary_large_image", title: meta.title, description: meta.description, images: [ogImage] },
+    twitter: { card: "summary_large_image", title: meta.shareTitle, description: meta.description, images: [ogImage] },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
     other: {
       // SEO local (Bing, Apple Maps e outros buscadores ainda leem estas tags)
