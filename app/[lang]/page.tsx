@@ -67,6 +67,24 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </picture>
           <div className="hero__shade" />
           <div className="hero__content">
+            {/* Gancho para a prótese capilar: um único cartão discreto que leva à secção */}
+            <Reveal className="hero__promo-wrap">
+              <a href="#protese" className="hero__promo">
+                <span className="hero__promo-pics" aria-hidden>
+                  {hero.promo.pics.map((src) => (
+                    <Image key={src} src={src} alt="" width={44} height={44} sizes="44px" />
+                  ))}
+                </span>
+                <span className="hero__promo-text">
+                  <span className="hero__promo-label">{hero.promo.label}</span>
+                  <strong>{hero.promo.title}</strong>
+                  <span className="hero__promo-cta">{hero.promo.cta}</span>
+                </span>
+                <span className="hero__promo-arrow" aria-hidden>
+                  <Arrow />
+                </span>
+              </a>
+            </Reveal>
             <Reveal>
               <Eyebrow>{hero.eyebrow}</Eyebrow>
             </Reveal>
@@ -84,7 +102,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               <Reveal as="p" delay={160} className="hero__intro">
                 {hero.intro}
               </Reveal>
-              <Reveal delay={220} className="btn-row">
+              <Reveal delay={220} className="btn-row hero__btns">
                 <a href={site.bookingUrl} className="btn btn--primary" target="_blank" rel="noreferrer">
                   {ui.bookChair} <Arrow />
                 </a>

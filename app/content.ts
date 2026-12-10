@@ -150,6 +150,19 @@ const en = {
     image: "/images/hero/shop.webp",
     imageMobile: "/images/hero/shop-mobile.webp",
     imageAlt: "Inside The San Barber, a Brazilian barbershop in Lisbon: black barber chairs, round mirrors and green walls",
+    // Chamada no topo que leva à secção da prótese capilar
+    promo: {
+      label: "New",
+      title: "Hair systems",
+      cta: "See the before & after",
+      // fotos redondas de resultados reais (depois)
+      pics: [
+        "/images/protese/caso1-depois.webp",
+        "/images/protese/caso4-depois.webp",
+        "/images/protese/caso3-depois.webp",
+        "/images/protese/caso1-antes.webp",
+      ],
+    },
     meta: ["5.0 on Google · 83 reviews", "R. Francisco Baía 14C · Lisbon", "Tue–Sat 09:00–20:00 · Sun 10:00–15:00"],
   },
 
@@ -211,7 +224,7 @@ const en = {
     kitAlt: "The San hair system kit: hair system, spray, adhesive and brushes in a black box",
     resultLead: "The result?",
     result: "More freedom to live your look with confidence.",
-    cta: "Book your free consultation",
+    cta: "Free consultation",
   },
 
   ticker: ["Fades", "Haircuts", "Beard therapy", "Kids' cuts", "Eyebrows", "Highlights & platinum", "Hair systems", "Brazilian vibe"],
@@ -240,7 +253,7 @@ const en = {
   // tag: selo opcional na foto ("" = sem selo).
   services: {
     eyebrow: "Services & prices",
-    title: "You know the price before you sit down.",
+    title: "Clear prices, no surprises.",
     photosLabel: "Cuts at The San Barber",
     photos: [
       { image: "/images/servicos/01.webp", alt: "Young man with a textured fringe cut at The San Barber, Lisbon" },
@@ -483,6 +496,19 @@ const pt: Content = {
     image: "/images/hero/shop.webp",
     imageMobile: "/images/hero/shop-mobile.webp",
     imageAlt: "Interior da The San Barber, barbearia brasileira em Lisboa: cadeiras pretas, espelhos redondos e paredes verdes",
+    // Chamada no topo que leva à secção da prótese capilar
+    promo: {
+      label: "Novo",
+      title: "Prótese capilar",
+      cta: "Veja o antes e depois",
+      // fotos redondas de resultados reais (depois)
+      pics: [
+        "/images/protese/caso1-depois.webp",
+        "/images/protese/caso4-depois.webp",
+        "/images/protese/caso3-depois.webp",
+        "/images/protese/caso1-antes.webp",
+      ],
+    },
     meta: ["Nota 5,0 no Google · 83 avaliações", "R. Francisco Baía 14C · Lisboa", "Ter–Sáb 09:00–20:00 · Dom 10:00–15:00"],
   },
 
@@ -541,7 +567,7 @@ const pt: Content = {
     kitAlt: "Kit de prótese capilar The San: prótese, spray, cola e escovas numa caixa preta",
     resultLead: "O resultado?",
     result: "Mais liberdade para viver o seu visual com confiança.",
-    cta: "Agende a sua avaliação gratuita",
+    cta: "Avaliação gratuita",
   },
 
   ticker: ["Degradê", "Cortes", "Barba terapêutica", "Corte infantil", "Sobrancelha", "Luzes e platinado", "Prótese capilar", "Vibe brasileira"],
@@ -568,7 +594,7 @@ const pt: Content = {
 
   services: {
     eyebrow: "Serviços e preços",
-    title: "Você sabe o preço antes de sentar.",
+    title: "Preços claros, sem surpresas.",
     photosLabel: "Cortes na The San Barber",
     photos: [
       { image: "/images/servicos/01.webp", alt: "Jovem com corte de franja texturizada na The San Barber, Lisboa" },
