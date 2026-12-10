@@ -135,6 +135,7 @@ const en = {
     { label: "Our story", href: "#about" },
     { label: "Prices", href: "#services" },
     { label: "Cuts", href: "#gallery" },
+    { label: "Hair systems", href: "#protese" },
     { label: "Reviews", href: "#reviews" },
   ],
 
@@ -154,30 +155,61 @@ const en = {
   // Boas-vindas grandes no topo (letras entram uma a uma, com cristais subindo)
   welcome: { kicker: "Welcome to", lines: ["The San", "Barber"] },
 
-  // Secção "FADE." (avatar com o cristal, entre a galeria e o Instagram)
-  fade: {
-    kicker: "The art of barbering — 01",
-    brand: "The San",
-    title: "Fade",
-    tagline: "Precision is everything.",
-    points: ["Natural\ntexture", "Precise\nfade", "Sharp\nline-up"],
-    imageAlt: "Young man in profile with a short textured cut and a skin fade on the sides",
-    image: "/images/fade/avatar.webp",
-    imageMobile: "/images/fade/avatar-mobile.webp",
-  },
-
-  // Secção "PRÓTESE." (mesmo cartão da FADE, logo depois dela)
-  hair: {
-    kicker: "The art of barbering — 02",
-    brand: "The San",
-    title: "Hair",
-    tagline: "Hair systems that look natural.",
-    copy: "Receding hairline, thinning crown, a cap that never comes off. We know how much hair loss gets to you — in photos, at work, in the mirror every morning. At The San, your hair system is matched to your face, cut and blended into your own hair so no one can tell. No surgery, no waiting: you leave the chair with your hair back and your head held high.",
-    cta: "Book a free consultation",
-    points: ["Natural\nlook", "Truly\nundetectable", "Made\nfor you"],
-    imageAlt: "Man with a natural-looking hair system brushing his hair",
-    image: "/images/protese/escova.webp",
-    imageMobile: "/images/protese/escova.webp",
+  // Secção "Prótese capilar" (entre a galeria e o Instagram): antes/depois real,
+  // como funciona em 3 passos e um cartão escuro com manutenção e durabilidade
+  protese: {
+    eyebrow: "Hair systems",
+    titleStart: "Hair",
+    titleItalic: "systems.",
+    tagline: "Natural look, confidence and a new version of yourself.",
+    copy: "An aesthetic solution for anyone dealing with hair loss, a receding hairline, baldness or thinning hair. It gives you a natural, personalised look that respects each person's style and features.",
+    before: "Before",
+    after: "After",
+    cases: [
+      { before: "/images/protese/caso4-antes.webp", after: "/images/protese/caso4-depois.webp", beforeAlt: "Client with a deep receding hairline, the hair system line drawn on his forehead during the consultation at The San", afterAlt: "The same client with a natural curly hair system and a fade on the sides" },
+      { before: "/images/protese/caso1-antes.webp", after: "/images/protese/caso1-depois.webp", beforeAlt: "Client with long hair and a deep receding hairline", afterAlt: "The same client with a hair system, short hair styled back, smiling in the barbershop" },
+      { before: "/images/protese/caso3-antes.webp", after: "/images/protese/caso3-depois.webp", beforeAlt: "Young client with very little hair on top", afterAlt: "The same client with a hair system, textured fringe and a natural look" },
+    ],
+    casesLabel: "Hair system results: before and after",
+    videosTitle: "See the result on video",
+    videosCopy: "Real transformations done here at The San. Press play to watch.",
+    videosCta: "See more on Instagram",
+    videos: [
+      { id: "DdJ3eZatJWJ", title: "From straight to curly: a client on his second hair system" },
+      { id: "DIeMQTbOCTr", title: "Hybrid hair system with a lace front for a more natural look" },
+    ],
+    howTitle: "How does it work?",
+    howCopy: "It all starts with a personalised consultation: we look at what you need, choose the right hair system and handle the preparation, application and cut for a natural, seamless result.",
+    steps: [
+      {
+        title: "Personal consultation",
+        text: "We look at your case and recommend the best solution.",
+        image: "/images/protese/nuca-antes.webp",
+        alt: "Back of a man's head with thinning hair on the crown, during the consultation",
+      },
+      {
+        title: "Choosing your system",
+        text: "Colour, texture, density and the right model for your style.",
+        image: "/images/protese/amostras.webp",
+        alt: "Hair samples in several shades used to choose the hair system",
+      },
+      {
+        title: "Application and cut",
+        text: "Secure fixing, a natural finish and a look that matches who you are.",
+        image: "/images/protese/base.webp",
+        alt: "Hair system with a fine lace base and natural hair",
+      },
+    ],
+    careTitle: "Maintenance and durability",
+    careCopy: "To keep it secure, clean and looking its best, we recommend maintenance every 15 to 20 days. A hair system usually lasts 6 to 8 months and can reach 1 year, depending on care and use.",
+    care: [
+      { value: "15–20", unit: "days", label: "Recommended maintenance" },
+      { value: "6–8", unit: "months", label: "Average durability, up to 1 year" },
+    ],
+    kitAlt: "The San hair system kit: hair system, spray, adhesive and brushes in a black box",
+    resultLead: "The result?",
+    result: "More freedom to live your look with confidence.",
+    cta: "Book your free consultation",
   },
 
   ticker: ["Fades", "Haircuts", "Beard therapy", "Kids' cuts", "Eyebrows", "Highlights & platinum", "Hair systems", "Brazilian vibe"],
@@ -435,6 +467,7 @@ const pt: Content = {
     { label: "Nossa história", href: "#about" },
     { label: "Preços", href: "#services" },
     { label: "Cortes", href: "#gallery" },
+    { label: "Prótese", href: "#protese" },
     { label: "Avaliações", href: "#reviews" },
   ],
 
@@ -453,28 +486,59 @@ const pt: Content = {
 
   welcome: { kicker: "Bem-vindo à", lines: ["The San", "Barber"] },
 
-  fade: {
-    kicker: "The art of barbering — 01",
-    brand: "The San",
-    title: "Fade",
-    tagline: "Precision is everything.",
-    points: ["Textura\nnatural", "Degradê\npreciso", "Contorno\ndefinido"],
-    imageAlt: "Jovem de perfil com corte curto texturizado e degradê rente nas laterais",
-    image: "/images/fade/avatar.webp",
-    imageMobile: "/images/fade/avatar-mobile.webp",
-  },
-
-  hair: {
-    kicker: "The art of barbering — 02",
-    brand: "The San",
-    title: "Prótese",
-    tagline: "Prótese capilar com aspecto natural.",
-    copy: "Entradas a aparecer, a coroa cada vez mais rala, aquele boné que já não sai da cabeça. Sabemos o quanto a queda de cabelo mexe com a confiança — nas fotos, no trabalho, no espelho de todas as manhãs. Na The San, a prótese capilar é escolhida para o seu rosto, cortada e integrada ao seu cabelo para que ninguém perceba. Sem cirurgia e sem espera: você sai da cadeira com o cabelo de volta e a cabeça erguida.",
-    cta: "Agendar avaliação gratuita",
-    points: ["Aspecto\nnatural", "Totalmente\nindetectável", "Feita\npara você"],
-    imageAlt: "Homem com prótese capilar de aspecto natural penteando o cabelo",
-    image: "/images/protese/escova.webp",
-    imageMobile: "/images/protese/escova.webp",
+  protese: {
+    eyebrow: "Prótese capilar",
+    titleStart: "Prótese",
+    titleItalic: "capilar.",
+    tagline: "Naturalidade, confiança e uma nova versão de si mesmo.",
+    copy: "É uma solução estética para quem enfrenta queda de cabelo, entradas, calvície ou perda de densidade capilar. Proporciona um visual natural e personalizado, respeitando o estilo e as características de cada pessoa.",
+    before: "Antes",
+    after: "Depois",
+    cases: [
+      { before: "/images/protese/caso4-antes.webp", after: "/images/protese/caso4-depois.webp", beforeAlt: "Cliente com entradas fundas, com a linha da prótese desenhada na testa durante a avaliação na The San", afterAlt: "O mesmo cliente com prótese capilar de caracóis naturais e degradê nas laterais" },
+      { before: "/images/protese/caso1-antes.webp", after: "/images/protese/caso1-depois.webp", beforeAlt: "Cliente com cabelo comprido e entradas fundas", afterAlt: "O mesmo cliente com prótese capilar, cabelo curto penteado para trás, a sorrir na barbearia" },
+      { before: "/images/protese/caso3-antes.webp", after: "/images/protese/caso3-depois.webp", beforeAlt: "Cliente jovem com pouco cabelo no topo da cabeça", afterAlt: "O mesmo cliente com prótese capilar, franja texturizada e aspecto natural" },
+    ],
+    casesLabel: "Resultados de prótese capilar: antes e depois",
+    videosTitle: "Veja o resultado em vídeo",
+    videosCopy: "Transformações reais feitas aqui na The San. Carregue no play para ver.",
+    videosCta: "Ver mais no Instagram",
+    videos: [
+      { id: "DdJ3eZatJWJ", title: "Do liso ao enrolado: cliente na segunda prótese capilar" },
+      { id: "DIeMQTbOCTr", title: "Prótese capilar híbrida, com tela na frente para mais naturalidade" },
+    ],
+    howTitle: "Como funciona?",
+    howCopy: "Tudo começa com uma avaliação personalizada, onde analisamos as necessidades do cliente, escolhemos a prótese ideal e realizamos a preparação, aplicação e corte para alcançar um resultado harmonioso e natural.",
+    steps: [
+      {
+        title: "Avaliação personalizada",
+        text: "Analisamos o seu caso e indicamos a melhor solução.",
+        image: "/images/protese/nuca-antes.webp",
+        alt: "Nuca de um homem com o cabelo ralo no topo, na avaliação",
+      },
+      {
+        title: "Escolha da prótese",
+        text: "Definição de cor, textura, densidade e modelo ideal para o seu estilo.",
+        image: "/images/protese/amostras.webp",
+        alt: "Amostras de cabelo em vários tons para escolher a prótese",
+      },
+      {
+        title: "Aplicação e corte",
+        text: "Fixação segura, acabamento natural e um visual alinhado à sua identidade.",
+        image: "/images/protese/base.webp",
+        alt: "Prótese capilar com base de tela fina e cabelo natural",
+      },
+    ],
+    careTitle: "Manutenção e durabilidade",
+    careCopy: "Para preservar a fixação, higiene e aparência, recomendamos manutenções a cada 15 a 20 dias. A durabilidade da prótese pode variar entre 6 e 8 meses, podendo chegar a 1 ano, dependendo dos cuidados e do tipo de utilização.",
+    care: [
+      { value: "15–20", unit: "dias", label: "Manutenção recomendada" },
+      { value: "6–8", unit: "meses", label: "Durabilidade média, até 1 ano" },
+    ],
+    kitAlt: "Kit de prótese capilar The San: prótese, spray, cola e escovas numa caixa preta",
+    resultLead: "O resultado?",
+    result: "Mais liberdade para viver o seu visual com confiança.",
+    cta: "Agende a sua avaliação gratuita",
   },
 
   ticker: ["Degradê", "Cortes", "Barba terapêutica", "Corte infantil", "Sobrancelha", "Luzes e platinado", "Prótese capilar", "Vibe brasileira"],

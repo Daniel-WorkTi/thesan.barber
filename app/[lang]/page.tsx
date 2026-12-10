@@ -6,7 +6,6 @@ import CrystalDivider from "@/components/CrystalDivider";
 import Crystal3D from "@/components/Crystal3D";
 import CtaSign from "@/components/CtaSign";
 import WelcomeHero from "@/components/WelcomeHero";
-import FadeFeature from "@/components/FadeFeature";
 import PauseOffscreen from "@/components/PauseOffscreen";
 import ServicesList from "@/components/ServicesList";
 import Carousel from "@/components/Carousel";
@@ -35,7 +34,7 @@ const HERO_MOBILE_SIZES = "150vw";
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const { ui, nav, hero, welcome, fade, hair, ticker, intro, services, gallery, reviews, instagram, cta, footer } = getContent(lang);
+  const { ui, nav, hero, welcome, protese, ticker, intro, services, gallery, reviews, instagram, cta, footer } = getContent(lang);
   const ig = site.instagram;
 
   // Foto do hero com versões diferentes (art direction): no celular, um recorte vertical
@@ -211,9 +210,123 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           </div>
         </section>
 
-        {/* FADE. (avatar com o cristal + os 3 pontos do corte) */}
-        <FadeFeature fade={fade} id="fade" />
-        <FadeFeature fade={hair} id="hair" variant="long" />
+        <CrystalDivider />
+
+        {/* PRÓTESE CAPILAR: antes/depois real, como funciona e manutenção */}
+        <section className="section section--alt prot" id="protese" aria-labelledby="protese-title">
+          <div className="container">
+            {/* PC: título à esquerda, texto e botão à direita. Celular: uma coluna */}
+            <div className="prot__top">
+              <Reveal className="prot__head">
+                <Eyebrow>{protese.eyebrow}</Eyebrow>
+                <h2 id="protese-title" className="heading prot__title">
+                  {protese.titleStart} <em>{protese.titleItalic}</em>
+                </h2>
+                <p className="prot__tagline">{protese.tagline}</p>
+              </Reveal>
+              <Reveal delay={120} className="prot__intro">
+                <p className="copy">{protese.copy}</p>
+                <a href={site.bookingUrl} className="btn btn--primary" target="_blank" rel="noreferrer">
+                  {protese.cta} <Arrow />
+                </a>
+              </Reveal>
+            </div>
+
+            {/* antes/depois: o "depois" grande e o "antes" no recorte do canto (cantos invertidos),
+                no mesmo estilo dos cards da galeria */}
+            <Reveal className="prot__cases">
+              <Carousel label={protese.casesLabel}>
+                {protese.cases.map((c) => (
+                  <article key={c.after} className="cut prot-case">
+                    <div className="cut__media">
+                      <Image src={c.after} alt={c.afterAlt} fill sizes="(max-width: 809px) 80vw, (max-width: 1199px) 34vw, 380px" quality={85} className="cut__image" />
+                    </div>
+                    <span className="prot-case__tag prot-case__tag--after">{protese.after}</span>
+                    <span className="cut__notch prot-case__notch">
+                      <span className="prot-case__before">
+                        <Image src={c.before} alt={c.beforeAlt} fill sizes="(max-width: 809px) 32vw, 150px" quality={85} />
+                        <span className="prot-case__tag">{protese.before}</span>
+                      </span>
+                    </span>
+                  </article>
+                ))}
+              </Carousel>
+            </Reveal>
+
+            {/* vídeos reais do Instagram da The San (player oficial do Instagram, recortado
+                só no vídeo; o vídeo só carrega quando a pessoa chega perto) */}
+            <div className="prot__videos">
+              <Reveal className="prot__videos-head">
+                <h3 className="prot__h3">{protese.videosTitle}</h3>
+                <p className="copy">{protese.videosCopy}</p>
+                <a href={site.instagramUrl} className="btn btn--secondary" target="_blank" rel="noreferrer">
+                  <Instagram size={16} /> {protese.videosCta}
+                </a>
+              </Reveal>
+              <div className="prot__reels">
+                {protese.videos.map((v, i) => (
+                  <Reveal key={v.id} delay={i * 100} className="prot__reel">
+                    <iframe
+                      src={`https://www.instagram.com/reel/${v.id}/embed/`}
+                      title={v.title}
+                      loading="lazy"
+                      scrolling="no"
+                      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    />
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+
+            <div className="prot__how">
+              <Reveal className="prot__how-head">
+                <h3 className="prot__h3">{protese.howTitle}</h3>
+                <p className="copy">{protese.howCopy}</p>
+              </Reveal>
+              <ol className="prot__steps">
+                {protese.steps.map((st, i) => (
+                  <Reveal as="li" key={st.title} delay={i * 80} className="prot__step">
+                    <span className="prot__thumb">
+                      <Image src={st.image} alt={st.alt} fill sizes="96px" />
+                    </span>
+                    <div>
+                      <span className="prot__num">0{i + 1}.</span>
+                      <h4>{st.title}</h4>
+                      <p>{st.text}</p>
+                    </div>
+                  </Reveal>
+                ))}
+              </ol>
+            </div>
+
+            {/* cartão escuro: manutenção, durabilidade e o convite final */}
+            <Reveal className="prot__care">
+              <div className="prot__kit">
+                <Image src="/images/protese/kit.webp" alt={protese.kitAlt} fill sizes="(max-width: 809px) 100vw, 520px" quality={85} />
+              </div>
+              <div className="prot__care-body">
+                <h3 className="prot__h3">{protese.careTitle}</h3>
+                <p className="prot__care-copy">{protese.careCopy}</p>
+                <dl className="prot__facts">
+                  {protese.care.map((c) => (
+                    <div key={c.label}>
+                      <dt>{c.label}</dt>
+                      <dd>
+                        <strong>{c.value}</strong> {c.unit}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="prot__result">
+                  <span>{protese.resultLead}</span> {protese.result}
+                </p>
+                <a href={site.bookingUrl} className="btn btn--primary" target="_blank" rel="noreferrer">
+                  {protese.cta} <Arrow />
+                </a>
+              </div>
+            </Reveal>
+          </div>
+        </section>
 
         <CrystalDivider />
 

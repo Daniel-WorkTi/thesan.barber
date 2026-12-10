@@ -563,418 +563,439 @@ em {
   }
 }
 
-/* ---------- Secção "FADE." (avatar com o cristal) ---------- */
-/* Cartão branco com contorno fino e um "recorte" em U no meio do topo, onde o cristal flutua.
-   O recorte é desenhado com 3 peças: o fundo branco que apaga a linha do topo, o "U" (::before)
-   e as duas curvas que ligam a linha do topo ao U (::after, dois degradês circulares). */
-.fade-sec {
-  --fl: #d6d8d5; /* cor da linha do cartão */
-  --fbg: var(--white);
-  --R: 36px; /* curva entre o topo e o recorte */
-  --nw: 190px; /* largura do recorte */
-  --nh: 86px; /* profundidade do recorte */
-  padding: clamp(56px, 7vw, 110px) var(--pad-x) clamp(40px, 5vw, 80px);
-  background: var(--fbg);
+/* ---------- Secção "Prótese capilar" ---------- */
+/* PC: título à esquerda, texto à direita e embaixo 3 cards antes/depois; depois "Como funciona?" com 3 passos
+   e um cartão escuro com manutenção e durabilidade. Celular: tudo numa coluna. */
+.prot__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: end;
 }
 
-.fade {
-  position: relative;
-  max-width: 1600px;
-  height: clamp(540px, 50vw, 820px);
-  margin: 0 auto;
-  border: 1px solid var(--fl);
-  border-radius: 32px;
+.prot__title {
+  font-size: clamp(48px, 6vw, 80px);
 }
 
-.fade__notch {
-  position: absolute;
-  top: -1px;
-  left: 50%;
-  z-index: 1;
-  width: var(--nw);
-  height: var(--nh);
-  transform: translateX(-50%);
-  background: var(--fbg);
-}
-.fade__notch::before {
-  content: "";
-  position: absolute;
-  inset: calc(var(--R) - 1px) 0 0;
-  border: 1px solid var(--fl);
-  border-top: 0;
-  border-radius: 0 0 calc(var(--nw) / 2) calc(var(--nw) / 2) / 0 0 calc(var(--nh) - var(--R)) calc(var(--nh) - var(--R));
-}
-.fade__notch::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: calc(-1 * var(--R));
-  right: calc(-1 * var(--R));
-  height: var(--R);
-  background:
-    radial-gradient(circle at 0 100%, var(--fbg) calc(var(--R) - 1px), var(--fl) calc(var(--R) - 1px), var(--fl) var(--R), var(--fbg) calc(var(--R) + 0.5px)) left top / var(--R) var(--R) no-repeat,
-    radial-gradient(circle at 100% 100%, var(--fbg) calc(var(--R) - 1px), var(--fl) calc(var(--R) - 1px), var(--fl) var(--R), var(--fbg) calc(var(--R) + 0.5px)) right top / var(--R) var(--R) no-repeat;
-}
-
-/* cristal com os anéis de luz */
-.fade__gem {
-  position: absolute;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 64px;
-  pointer-events: none;
-}
-.fade__crystal {
-  transform: scale(1.2);
-  transform-origin: 50% 100%;
-  margin-top: 19px; /* compensa a escala para cima */
-}
-.fade__gem--notch {
-  top: -54px; /* o cristal fica dentro do recorte, acima da linha do "U" */
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.fade__kicker,
-.fade__brand,
-.fade__tagline {
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--text);
-}
-.fade__kicker {
-  position: absolute;
-  top: 56px;
-  left: 4.5%;
-  z-index: 2;
-}
-.fade__brand {
-  position: absolute;
-  top: 56px;
-  right: 4.5%;
-  z-index: 2;
-  font-weight: 700;
-  letter-spacing: 0.42em;
-}
-
-.fade__left {
-  position: absolute;
-  top: 50%;
-  left: 4.5%;
-  z-index: 2;
-  transform: translateY(-50%);
-}
-.fade__title {
-  display: flex;
-  align-items: flex-end;
-  margin: 0;
-  font-family: var(--font-condensed), var(--font-display);
-  font-weight: 400;
-  font-size: clamp(96px, 11.5vw, 200px);
-  line-height: 0.82;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: var(--black);
-}
-.fade__dot {
-  display: inline-block;
-  width: 0.17em;
-  height: 0.17em;
-  margin: 0 0 0.02em 0.06em;
-  background: var(--accent);
-}
-.fade__tagline {
-  margin-top: clamp(20px, 2.4vw, 36px);
-  letter-spacing: 0.38em;
-}
-
-.fade__list {
-  position: absolute;
-  top: 50%;
-  right: 4.5%;
-  z-index: 2;
-  width: min(26%, 400px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  transform: translateY(-50%);
-}
-.fade__list li {
-  padding: clamp(14px, 1.6vw, 24px) 0;
+.prot__tagline {
+  margin: 22px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(16px, 1.55vw, 24px);
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.14em;
+  line-height: 1.6;
   text-transform: uppercase;
   color: var(--text);
-}
-.fade__list li + li {
-  border-top: 1px solid var(--fl);
-}
-.fade__num {
-  margin-right: 0.35em;
-  color: var(--accent);
+  text-wrap: balance;
 }
 
-/* avatar: encostado embaixo, a camiseta passa por cima da linha do cartão */
-.fade__media {
-  position: absolute;
-  bottom: -1px;
-  left: 53%;
-  z-index: 1;
-  height: 90%;
-  aspect-ratio: var(--fade-ar, 1263 / 1246);
-  transform: translateX(-50%);
-}
-.fade__image {
-  object-fit: contain;
-  object-position: 50% 100%;
-  /* a foto termina reta à direita (no ombro): esse corte some suavemente */
-  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+.prot__intro .btn {
+  margin-top: 28px;
 }
 
+/* antes / depois: 3 cards grandes lado a lado (carrossel no celular).
+   A foto "depois" ocupa o card; o "antes" fica no recorte do canto inferior direito,
+   com os cantos invertidos iguais aos cards da galeria. */
+.prot__cases {
+  margin-top: 64px;
+}
 
-.fade__media--mobile {
+.prot .carousel__track > .prot-case {
+  flex: 0 0 calc((100% - 2 * 20px) / 3);
+}
+
+.cut.prot-case {
+  --cut-bg: var(--bg-2); /* cor do fundo desta secção */
+  --cut-radius: 30px;
+  aspect-ratio: 4 / 5;
+}
+
+@media (max-width: 809px) {
+  .cut.prot-case {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+.prot .carousel .prot-case .cut__image {
+  object-position: 50% 30%;
+}
+
+/* sem a sombra escura embaixo: a miniatura já faz o contraste */
+.prot-case .cut__media::after {
   display: none;
 }
 
-/* Celular e tablet: cristal no topo, "FADE." grande centrado com a cabeça passando à frente
-   das letras, foto com camiseta branca que some no branco e os 3 pontos lado a lado embaixo */
-@media (max-width: 1023px) {
-  .fade-sec {
-    padding-inline: 16px;
-    padding-bottom: 92px; /* espaço para o cristal do divisor não encostar no cartão */
-  }
-  .fade {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: auto;
-    padding: 30px 22px 36px;
-    border-radius: 44px;
-  }
-  .fade__notch,
-  .fade__tagline,
-  .fade__media--desktop {
+.prot-case__notch {
+  padding: 12px 0 0 12px;
+}
+
+/* no PC os 3 cards cabem todos: sem os pontinhos do carrossel */
+@media (min-width: 810px) {
+  .prot .carousel__dots {
     display: none;
   }
-  .fade__media--mobile {
-    display: block;
-  }
-
-  /* topo: texto pequeno à esquerda, marca à direita, cristal no meio */
-  .fade__kicker,
-  .fade__brand {
-    top: 30px;
-    max-width: 34%;
-    font-size: 10px;
-    line-height: 1.6;
-    letter-spacing: 0.26em;
-  }
-  .fade__kicker {
-    left: 26px;
-  }
-  .fade__brand {
-    right: 26px;
-    font-size: 12px;
-  }
-  .fade__gem--notch {
-    top: 22px;
-  }
-  .fade__gem--notch .fade__crystal {
-    transform: scale(0.95);
-    margin-top: 0;
-  }
-
-  .fade__left {
-    position: static;
-    order: 1;
-    margin-top: 118px;
-    transform: none;
-  }
-  .fade__title {
-    justify-content: center;
-    font-size: 28vw;
-  }
-
-  /* a cabeça sobe por cima da parte de baixo das letras */
-  .fade__media--mobile {
-    position: relative;
-    order: 2;
-    left: auto;
-    bottom: auto;
-    z-index: 2;
-    width: calc(100% + 44px);
-    height: auto;
-    aspect-ratio: var(--fade-arm, 1033 / 1522);
-    margin: var(--fade-pull, calc(-0.13 * (100vw - 32px) * 1522 / 1033 - 8vw)) -22px 0;
-    transform: none;
-  }
-  .fade__media--mobile .fade__image {
-    -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 88%);
-    mask-image: linear-gradient(to bottom, #000 62%, transparent 88%);
-  }
-
-  /* 3 pontos lado a lado, por cima do fim da camiseta */
-  .fade__list {
-    position: relative;
-    order: 3;
-    z-index: 3;
-    display: grid;
-    /* 3 colunas iguais, da margem do "THE ART OF BARBERING" até a do "THE SAN" */
-    grid-template-columns: repeat(3, 1fr);
-    align-self: stretch;
-    width: auto;
-    margin: -26% 4px 0;
-    transform: none;
-  }
-  .fade__list li {
-    padding: 0 4px;
-    text-align: center;
-    white-space: pre; /* cada ponto em exatamente 2 linhas */
-    font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: 0.14em;
-    color: var(--black);
-  }
-  .fade__list li + li {
-    border-top: 0;
-    border-left: 1px solid var(--fl);
-  }
-  @media (max-width: 389px) {
-    .fade__list li {
-      font-size: 10px;
-      letter-spacing: 0.06em;
-    }
-  }
-  .fade__num {
-    display: block;
-    margin: 0 0 6px;
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: 0;
-  }
 }
 
-/* Variante "PRÓTESE.": título mais comprido, a mesma foto de perfil no PC e no celular,
-   um parágrafo e o botão de avaliação. No PC é escura (cartão preto, letras brancas);
-   no celular fica branca como a FADE. */
-.fade-sec--long {
-  --fade-ar: 1428 / 2000;
-  --fade-arm: 1428 / 2000;
-  --fade-pull: calc(-0.06 * (100vw - 32px) * 2000 / 1428 - 5vw);
-  padding-bottom: clamp(56px, 6vw, 96px);
+.prot-case__before {
+  position: relative;
+  display: block;
+  width: clamp(104px, 9.5vw, 140px);
+  aspect-ratio: 3 / 4;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--bg-3);
 }
-.fade-sec--long .fade {
-  height: clamp(680px, 54vw, 900px);
+
+.prot-case__before img {
+  object-fit: cover;
 }
-.fade-sec--long .fade__title {
-  font-size: clamp(64px, 7vw, 124px);
-}
-/* PC: cada ponto numa linha só */
-@media (min-width: 1024px) {
-  .fade-sec--long .fade__list li {
-    white-space: nowrap;
-    font-size: clamp(14px, 1.3vw, 21px);
-  }
-}
-@media (min-width: 1024px) {
-  .fade-sec--long {
-    --fbg: #0b0b0b;
-    --fl: rgba(255, 255, 255, 0.16);
-  }
-  .fade-sec--long .fade__kicker,
-  .fade-sec--long .fade__brand,
-  .fade-sec--long .fade__tagline,
-  .fade-sec--long .fade__list li {
-    color: rgba(255, 255, 255, 0.92);
-  }
-  .fade-sec--long .fade__title {
-    color: var(--white);
-  }
-  .fade-sec--long .fade__copy {
-    color: rgba(255, 255, 255, 0.68);
-  }
-}
-.fade-sec--long .fade__left {
-  width: min(32%, 460px);
-}
-.fade-sec--long .fade__media {
-  left: 54%;
-  height: 88%;
-}
-/* a foto corta no ombro (direita) e embaixo: as bordas somem no fundo */
-.fade-sec--long .fade__media--desktop .fade__image {
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 80%, transparent 97%),
-    linear-gradient(to bottom, #000 78%, transparent 99%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 80%, transparent 97%),
-    linear-gradient(to bottom, #000 78%, transparent 99%);
-  mask-composite: intersect;
-}
-.fade__copy {
-  margin: clamp(18px, 2vw, 28px) 0 0;
-  font-family: var(--font-body);
-  font-size: clamp(14px, 1.1vw, 16px);
-  line-height: 1.65;
-  color: var(--muted);
-}
-.fade__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: clamp(20px, 2vw, 30px);
-  padding: 14px 22px;
+
+/* etiquetas ANTES / DEPOIS */
+.prot-case__tag {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  padding: 6px 12px;
   border-radius: 999px;
+  background: rgba(11, 11, 10, 0.82);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.prot-case__tag--after {
+  left: 18px;
+  top: 18px;
+  bottom: auto;
+  transform: none;
+  padding: 9px 16px;
+  font-size: 11px;
   background: var(--accent);
   color: var(--on-accent);
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  transition: background 0.2s;
-}
-.fade__cta:hover {
-  background: var(--accent-hover);
 }
 
-@media (max-width: 1023px) {
-  .fade-sec--long .fade {
-    height: auto;
+/* vídeos: texto à esquerda e 2 reels lado a lado (também no celular) */
+.prot__videos {
+  margin-top: 112px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.prot__videos-head .btn {
+  margin-top: 28px;
+}
+
+.prot__reels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* moldura 9:16 que mostra só o vídeo do player do Instagram: o cabeçalho (54px),
+   o rodapé e as faixas pretas dos lados ficam fora do recorte */
+.prot__reel {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--black);
+  container-type: inline-size;
+}
+
+.prot__reel iframe {
+  position: absolute;
+  top: -54px;
+  left: -21.1111cqw;
+  width: 142.2222cqw;
+  height: calc(177.7778cqw + 54px + 240px);
+  border: 0;
+}
+
+@media (max-width: 1199px) {
+  .prot__videos {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
-  /* no celular a ordem é: título, foto, 3 pontos, parágrafo e botão */
-  .fade-sec--long .fade__left {
-    display: contents;
+  .prot__videos-head {
+    max-width: 640px;
   }
-  .fade-sec--long .fade__title {
-    order: 1;
-    margin-top: 118px;
-    font-size: 17vw;
+}
+
+@media (max-width: 809px) {
+  .prot__videos {
+    margin-top: 72px;
   }
-  .fade-sec--long .fade__copy {
-    order: 4;
-    align-self: stretch;
-    margin: 28px 4px 0; /* mesma margem do "THE ART OF BARBERING" */
+  .prot__reels {
+    gap: 10px;
+  }
+  .prot__reel {
+    border-radius: 20px;
+  }
+}
+
+/* como funciona */
+.prot__how {
+  margin-top: 112px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.prot__h3 {
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.prot__how-head .copy {
+  font-size: 16px;
+}
+
+.prot__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.prot__step {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--bg);
+}
+
+.prot__thumb {
+  position: relative;
+  display: block;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 22px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg-3);
+}
+
+.prot__thumb img {
+  object-fit: cover;
+}
+
+.prot__num {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: #5fae0e; /* verde mais escuro: lê melhor no fundo claro */
+}
+
+.prot__step h4 {
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.prot__step p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* cartão escuro */
+.prot__care {
+  margin-top: 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  border-radius: 32px;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+}
+
+.prot__kit {
+  position: relative;
+  min-height: 460px;
+  background: #e9eae8;
+}
+
+.prot__kit img {
+  object-fit: cover;
+}
+
+.prot__care-body {
+  padding: 56px;
+}
+
+.prot__care-copy {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.prot__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 32px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* as duas colunas iguais: número e legenda centrados em cada metade */
+.prot__facts > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 24px 12px;
+  text-align: center;
+}
+
+.prot__facts > div + div {
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.prot__facts dt {
+  text-wrap: balance;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.prot__facts dd {
+  order: -1; /* número em cima, legenda embaixo */
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 15px;
+}
+
+/* número numa linha e a unidade (dias / meses) logo abaixo, igual nas duas colunas */
+.prot__facts strong {
+  display: block;
+  line-height: 1;
+  margin-bottom: 4px;
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--green);
+}
+
+.prot__result {
+  margin-bottom: 28px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.prot__result span {
+  color: var(--green);
+}
+
+/* tablet: "Como funciona?" em cima dos passos */
+@media (max-width: 1199px) {
+  .prot__how {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .prot__how-head {
+    max-width: 640px;
+  }
+}
+
+/* celular: uma coluna */
+@media (max-width: 809px) {
+  .prot__top {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .prot .carousel__track > .prot-case {
+    flex-basis: 80vw;
+  }
+  .prot__cases {
+    margin-top: 40px;
+  }
+  .prot__how {
+    margin-top: 72px;
+  }
+  .prot__h3 {
+    font-size: 26px;
+  }
+  .prot__steps {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  /* passo: foto redonda à esquerda, texto à direita */
+  .prot__step {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 18px;
+    align-items: center;
+    padding: 18px;
+    border-radius: 20px;
+  }
+  .prot__thumb {
+    width: 72px;
+    height: 72px;
+    margin: 0;
+  }
+  .prot__num {
+    margin-bottom: 4px;
     font-size: 15px;
-    text-align: left;
   }
-  .fade-sec--long .fade__cta {
-    order: 5;
-    margin-top: 22px;
+  .prot__step h4 {
+    font-size: 17px;
+    margin-bottom: 4px;
   }
-  .fade-sec--long .fade__media {
-    left: auto;
-    height: auto;
+  .prot__step p {
+    font-size: 14px;
+  }
+  .prot__care {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+    border-radius: 24px;
+  }
+  .prot__kit {
+    min-height: 0;
+    aspect-ratio: 566 / 470;
+  }
+  .prot__care-body {
+    padding: 28px 22px 32px;
+  }
+  .prot__facts > div {
+    padding: 20px 8px;
+  }
+  .prot__facts strong {
+    font-size: 34px;
+  }
+  .prot__facts dt {
+    font-size: 13px;
+  }
+  .prot__result {
+    font-size: 20px;
+  }
+  .prot__care-body .btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 
@@ -3173,5 +3194,43 @@ html:not(.intro-seen):has(.preloader:not(.is-leaving)) {
 @media (max-width: 809px) {
   .hero h1 em {
     font-size: 0.68em;
+  }
+}
+
+/* Menu com 5 links: no tablet/PC pequeno os links deixam de ficar presos ao centro
+   e ocupam só o espaço entre o logo e os botões (não encostam no PT/EN) */
+.nav__links a {
+  white-space: nowrap;
+}
+@media (max-width: 1199px) {
+  .nav__links {
+    position: static;
+    transform: none;
+    flex: 1;
+    justify-content: center;
+    gap: 22px;
+    margin: 0 16px;
+  }
+  .nav__links a {
+    letter-spacing: 0.1em;
+  }
+}
+
+/* Prótese no celular: colunas nunca mais largas que a tela; o botão comprido
+   ocupa a largura toda e pode quebrar em 2 linhas nos telemóveis pequenos */
+@media (max-width: 809px) {
+  .prot__top,
+  .prot__care {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prot .btn {
+    width: 100%;
+    justify-content: center;
+    height: auto;
+    min-height: 48px;
+    padding: 14px 22px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.4;
   }
 }
