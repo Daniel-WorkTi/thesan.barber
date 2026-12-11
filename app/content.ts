@@ -192,7 +192,7 @@ const en = {
     videosCta: "See more on Instagram",
     videos: [
       { id: "DdJ3eZatJWJ", title: "From straight to curly: a client on his second hair system" },
-      { id: "DIeMQTbOCTr", title: "Hybrid hair system with a lace front for a more natural look" },
+      { id: "C_bN5b_y07x", title: "Hair system maintenance and application, step by step" },
     ],
     howTitle: "How does it work?",
     howCopy: "It all starts with a personalised consultation: we look at what you need, choose the right hair system and handle the preparation, application and cut for a natural, seamless result.",
@@ -535,7 +535,7 @@ const pt: Content = {
     videosCta: "Ver mais no Instagram",
     videos: [
       { id: "DdJ3eZatJWJ", title: "Do liso ao enrolado: cliente na segunda prótese capilar" },
-      { id: "DIeMQTbOCTr", title: "Prótese capilar híbrida, com tela na frente para mais naturalidade" },
+      { id: "C_bN5b_y07x", title: "Manutenção e aplicação da prótese capilar" },
     ],
     howTitle: "Como funciona?",
     howCopy: "Tudo começa com uma avaliação personalizada, onde analisamos as necessidades do cliente, escolhemos a prótese ideal e realizamos a preparação, aplicação e corte para alcançar um resultado harmonioso e natural.",
