@@ -244,7 +244,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
               </Reveal>
               <Reveal delay={120} className="prot__intro">
                 <p className="copy">{protese.copy}</p>
-                <a href={site.bookingUrl} className="btn btn--primary" target="_blank" rel="noreferrer">
+                <a href={site.protesBookingUrl} className="btn btn--primary" target="_blank" rel="noreferrer">
                   {protese.cta} <Arrow />
                 </a>
               </Reveal>
@@ -338,7 +338,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 <p className="prot__result">
                   <span>{protese.resultLead}</span> {protese.result}
                 </p>
-                <a href={site.bookingUrl} className="btn btn--primary" target="_blank" rel="noreferrer">
+                <a href={site.protesBookingUrl} className="btn btn--primary" target="_blank" rel="noreferrer">
                   {protese.cta} <Arrow />
                 </a>
               </div>

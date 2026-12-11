@@ -32,8 +32,9 @@ export const site = {
   logoAlt: "The San Barber — barbearia brasileira em Lisboa",
   barber: "San",
   bookingUrl: "https://buk.pt/the-san-barber",
-  // Página de marcação do buk.pt aberta dentro do site (janela sobre a página). O buk.pt não aceita
-  // pré-selecionar serviço pelo link, então o cliente escolhe o serviço no 1º passo do calendário.
+  // Marcação direta do serviço "Avaliação Prótese capilar" (gratuito) no buk.pt
+  protesBookingUrl: "https://buk.pt/the-san-barber/service/323492",
+  // Página de marcação do buk.pt aberta dentro do site (janela sobre a página).
   bookingEmbedUrl: "https://buk.pt/the-san-barber",
   // Dados reais do Google Maps (The San barber, Lisboa)
   phone: "+351 933 362 928",
